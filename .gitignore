@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 .env.example
+cloudflare.json
+.env.local
+*.miniflare*
+node_modules/cloudflare/*
