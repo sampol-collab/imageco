@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CompressorWorkbench from '../../components/CompressorWorkbench';
+import AdSlot from '../../components/AdSlot.astro';
+import {
+  SITE_CONFIG,
+  TARGET_SIZE_PRESETS_KB,
+  formatPresetLabel,
+  formatPresetSlug,
+} from '../../config/site';
+import {
+  NON_ENGLISH_LOCALES,
+  getLocaleConfig,
+  localizePath,
+  type LocaleCode,
+} from '../../i18n/locales';
+import { HOME_CONTENT } from '../../i18n/homeAndTools';
+import { getLocalizedGuideArticles } from '../../i18n/guidesI18n';
+import { getExtensionsUi } from '../../i18n/extensionsUi';
+import {
+  buildFAQPageSchema,
+  buildHowToSchema,
+  buildSoftwareAppSchema,
+} from '../../lib/seo/structuredData';
+
+export function getStaticPaths() {
+  return NON_ENGLISH_LOCALES.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }));
+}
+
+interface Props {
+  lang: LocaleCode;
+}
+
+const { lang } = Astro.props;
+const localeConfig = getLocaleConfig(lang);
+const copy = HOME_CONTENT[lang];
+const extUi = getExtensionsUi(lang);
+const guides = getLocalizedGuideArticles(lang).slice(0, 3);
+const canonicalPath = localizePath('/', lang);
+
+const schemas = [
+  buildSoftwareAppSchema({
+    name: copy.softwareName,
+    description: copy.description,
+    url: `${SITE_CONFIG.domain}${canonicalPath}`,
+    inLanguage: localeConfig.bcp47,
+  }),
+  buildFAQPageSchema(copy.faqs, localeConfig.bcp47),
+  buildHowToSchema({
+    name: copy.howToHeading,
+    description: copy.howToIntro,
+    steps: copy.steps.map((s) => ({ name: s.title, text: s.desc })),
+    inLanguage: localeConfig.bcp47,
+  }),
+];
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  canonicalPath={canonicalPath}
+  locale={lang}
+  structuredData={schemas}
+>
+  {/* Hero & Immediately Accessible Compression Tool */}
+  <section class="border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] pt-8 pb-12 sm:pt-10 sm:pb-14">
+    <div class="max-w-[1200px] mx-auto px-6 space-y-6">
+      <div class="max-w-3xl space-y-3">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-[#C2410C] dark:text-[#FB923C]">
+          {copy.eyebrow}
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-[1.12]">
+          {copy.h1}
+        </h1>
+        <p class="text-base sm:text-lg text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          {copy.subtitle}
+        </p>
+      </div>
+
+      {/* Main Interactive Workbench */}
+      <CompressorWorkbench
+        client:load
+        initialMode="target-size"
+        initialTargetKb={100}
+        locale={lang}
+      />
+
+      {/* Direct Target-Size Shortcut Links */}
+      <div class="pt-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-[#57534E] dark:text-[#A8A29E] me-1">
+            {copy.targetSizePagesLabel}
+          </span>
+          {TARGET_SIZE_PRESETS_KB.map((kb) => (
+            <a
+              href={localizePath(formatPresetSlug(kb), lang)}
+              class="px-3 py-1 rounded-full border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums transition-colors duration-150"
+            >
+              {formatPresetLabel(kb)}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Separated AdSense Leaderboard Slot */}
+  <AdSlot slotName="home-below-workbench" format="leaderboard" />
+
+  {/* Key Benefits */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl p-6 bg-[#F5F5F4] dark:bg-[#1C1917]">
+      {copy.benefits.map((b) => (
+        <div class="space-y-1.5">
+          <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{b.title}</h2>
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{b.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* How to Compress Images (AEO Step-by-Step) */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-3">
+        <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-tight">
+          {copy.howToHeading}
+        </h2>
+        <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          {copy.howToIntro}
+        </p>
+        <div class="pt-2">
+          <a
+            href={localizePath('/compress-image', lang)}
+            class="text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4"
+          >
+            {copy.howToCta} &rarr;
+          </a>
+        </div>
+      </div>
+
+      <ol class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {copy.steps.map((step) => (
+          <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+            <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">{step.tag}</span>
+            <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{step.title}</h3>
+            <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{step.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {/* Supported Formats */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <div class="space-y-6">
+      <div class="max-w-2xl space-y-2">
+        <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {copy.formatsHeading}
+        </h2>
+        <p class="text-base text-[#57534E] dark:text-[#A8A29E]">
+          {copy.formatsSubheading}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {copy.formatCards.map((card) => (
+          <a
+            href={localizePath(card.href, lang)}
+            class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] hover:border-[#C2410C] hover:shadow-[0_4px_16px_rgba(28,25,23,0.06)] transition-all duration-150 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2 block"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{card.title}</h3>
+              <span class="text-xs font-mono text-[#16A34A] dark:text-[#4ADE80] font-semibold">{copy.supportedBadge}</span>
+            </div>
+            <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{card.desc}</p>
+          </a>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
+        <a
+          href={localizePath('/compress-svg', lang)}
+          class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#1C1917] dark:text-[#F5F5F4] font-semibold transition-colors"
+        >
+          {extUi.navSvgOptimizer}
+        </a>
+        <a
+          href={localizePath('/compress-avif', lang)}
+          class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#1C1917] dark:text-[#F5F5F4] font-semibold transition-colors"
+        >
+          {extUi.navAvifCompressor}
+        </a>
+        <a
+          href={localizePath('/image-compression-ratio-calculator', lang)}
+          class="px-3 py-1.5 rounded-lg border border-[#C2410C]/40 bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] font-semibold transition-colors"
+        >
+          {extUi.navRatioCalculator} &rarr;
+        </a>
+      </div>
+
+      <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+        {copy.formatsNote}
+      </p>
+    </div>
+  </section>
+
+  {/* Batch Processing & Image Resizer Split */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-3">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {copy.batchTitle}
+        </h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          {copy.batchDesc}
+        </p>
+        <a
+          href={localizePath('/bulk-image-compressor', lang)}
+          class="inline-flex items-center text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4"
+        >
+          {copy.batchCta} &rarr;
+        </a>
+      </div>
+
+      <div class="p-6 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-3">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {copy.resizerTitle}
+        </h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          {copy.resizerDesc}
+        </p>
+        <a
+          href={localizePath('/image-resizer', lang)}
+          class="inline-flex items-center text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4"
+        >
+          {copy.resizerCta} &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Separated AdSense Mid-Content Slot */}
+  <AdSlot slotName="home-mid-content" format="in-article" />
+
+  {/* GEO / AEO Reference Comparison Table + Guides */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60 space-y-8">
+    <div class="space-y-2 max-w-3xl">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {copy.referenceHeading}
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E]">
+        {copy.referenceSubheading}
+      </p>
+    </div>
+
+    <div class="overflow-x-auto border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#FAFAF9] dark:bg-[#1C1917]">
+      <table class="w-full text-start text-sm border-collapse">
+        <thead class="bg-[#F5F5F4] dark:bg-[#292524] border-b border-[#D6D3D1] dark:border-[#3F3A36] text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
+          <tr>
+            {copy.tableHeaders.map((header) => (
+              <th class="py-3 px-4">{header}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] text-[#57534E] dark:text-[#A8A29E]">
+          {copy.tableRows.map((row) => (
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{row[0]}</td>
+              <td class="py-3 px-4">{row[1]}</td>
+              <td class="py-3 px-4">{row[2]}</td>
+              <td class="py-3 px-4">{row[3]}</td>
+              <td class="py-3 px-4 font-mono tabular-nums">{row[4]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {guides.map((guide) => (
+        <a
+          href={localizePath(`/guides/${guide.slug}`, lang)}
+          class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] hover:border-[#C2410C] hover:shadow-[0_4px_16px_rgba(28,25,23,0.06)] transition-all duration-150 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2 block"
+        >
+          <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+            {guide.category} · {guide.readTime}
+          </p>
+          <h3 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-snug">{guide.title}</h3>
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] line-clamp-3">{guide.directAnswer}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {/* AEO Frequently Asked Questions */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <div class="max-w-3xl space-y-6">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {copy.faqHeading}
+      </h2>
+      <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+        {copy.faqs.map((item) => (
+          <details class="group p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-base text-[#1C1917] dark:text-[#F5F5F4]">
+              <span>{item.q}</span>
+              <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Use-Case & Internal Links Hub */}
+  <section class="max-w-[1200px] mx-auto px-6 py-8 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] mb-4">
+      {copy.workflowsHeading}
+    </h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm">
+      {copy.workflowLinks.map((link) => (
+        <a
+          href={localizePath(link.href, lang)}
+          class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href={localizePath('/image-compression-ratio-calculator', lang)}
+        class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]"
+      >
+        {extUi.navRatioCalculator}
+      </a>
+      <a
+        href={localizePath('/compress-images-for-online-application', lang)}
+        class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]"
+      >
+        {extUi.navOnlineApplications}
+      </a>
+      <a
+        href={localizePath('/compress-camera-photos', lang)}
+        class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]"
+      >
+        {extUi.navCameraPhotos}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

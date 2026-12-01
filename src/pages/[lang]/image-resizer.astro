@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ImageResizerTool from '../../components/ImageResizerTool';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE_CONFIG } from '../../config/site';
+import {
+  NON_ENGLISH_LOCALES,
+  getLocaleConfig,
+  localizePath,
+  type LocaleCode,
+} from '../../i18n/locales';
+import { TOOL_PAGES_CONTENT } from '../../i18n/homeAndTools';
+import { getUi } from '../../i18n/ui';
+import {
+  buildBreadcrumbSchema,
+  buildFAQPageSchema,
+  buildSoftwareAppSchema,
+} from '../../lib/seo/structuredData';
+
+export function getStaticPaths() {
+  return NON_ENGLISH_LOCALES.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }));
+}
+
+interface Props {
+  lang: LocaleCode;
+}
+
+const { lang } = Astro.props;
+const localeConfig = getLocaleConfig(lang);
+const pageCopy = TOOL_PAGES_CONTENT[lang].imageResizer;
+const commonUi = getUi(lang).common;
+const canonicalPath = localizePath('/image-resizer', lang);
+
+const breadcrumbs = [
+  { name: commonUi.home, url: localizePath('/', lang) },
+  { name: pageCopy.breadcrumb, url: canonicalPath },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildSoftwareAppSchema({
+    name: pageCopy.softwareName,
+    description: pageCopy.description,
+    url: `${SITE_CONFIG.domain}${canonicalPath}`,
+    inLanguage: localeConfig.bcp47,
+  }),
+  buildFAQPageSchema(pageCopy.faqs, localeConfig.bcp47),
+];
+---
+
+<BaseLayout
+  title={pageCopy.title}
+  description={pageCopy.description}
+  canonicalPath={canonicalPath}
+  locale={lang}
+  structuredData={schemas}
+>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-8">
+    <div>
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.h1}
+      </h1>
+      <p class="mt-2 text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl">
+        {pageCopy.intro}
+      </p>
+    </div>
+
+    <ImageResizerTool client:load locale={lang} />
+
+    <AdSlot slotName="resizer-below-tool" format="leaderboard" />
+
+    <section class="max-w-4xl space-y-5 pt-4">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.sectionHeading}
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        {pageCopy.sectionBody}
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a
+          href={localizePath('/compress-image-to-100kb', lang)}
+          class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]"
+        >
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{pageCopy.card1Title}</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">{pageCopy.card1Desc}</p>
+        </a>
+        <a
+          href={localizePath('/image-optimizer', lang)}
+          class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]"
+        >
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{pageCopy.card2Title}</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">{pageCopy.card2Desc}</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-4xl space-y-4 pt-2">
+      <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+        {pageCopy.faqs.map((faq) => (
+          <details class="group p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
+              <span>{faq.q}</span>
+              <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

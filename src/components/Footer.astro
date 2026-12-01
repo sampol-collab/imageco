@@ -1,0 +1,134 @@
+---
+import {
+  SUPPORTED_LOCALES,
+  localizePath,
+  type LocaleCode,
+} from '../i18n/locales';
+import { SITE_CONFIG } from '../config/site';
+import { getUi } from '../i18n/ui';
+import { getExtensionsUi } from '../i18n/extensionsUi';
+
+interface Props {
+  locale?: LocaleCode;
+  basePath?: string;
+}
+
+const { locale = 'en', basePath = '/' } = Astro.props;
+const ui = getUi(locale).footer;
+const extUi = getExtensionsUi(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] mt-16 transition-colors duration-150">
+  <div class="max-w-[1200px] mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2 space-y-3">
+        <a href={localizePath('/', locale)} class="inline-flex items-center gap-2.5 text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          <img
+            src="/favicon-96x96.png"
+            alt="ImageCompressPlus logo"
+            width="28"
+            height="28"
+            class="w-7 h-7 rounded-md shrink-0"
+          />
+          <span>ImageCompressPlus</span>
+        </a>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] max-w-sm leading-relaxed">
+          {ui.description}
+        </p>
+        <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+          {ui.tagline}
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{ui.toolsHeading}</h3>
+        <ul class="space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+          <li><a href={localizePath('/compress-image', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.compressImage}</a></li>
+          <li><a href={localizePath('/bulk-image-compressor', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.bulkCompressor}</a></li>
+          <li><a href={localizePath('/image-resizer', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.imageResizer}</a></li>
+          <li><a href={localizePath('/image-optimizer', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.webOptimizer}</a></li>
+          <li><a href={localizePath('/compress-jpg', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.jpgCompressor}</a></li>
+          <li><a href={localizePath('/compress-jpeg', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.jpegCompressor}</a></li>
+          <li><a href={localizePath('/compress-png', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.pngCompressor}</a></li>
+          <li><a href={localizePath('/compress-webp', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.webpCompressor}</a></li>
+          <li><a href={localizePath('/compress-svg', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{extUi.navSvgOptimizer}</a></li>
+          <li><a href={localizePath('/compress-avif', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{extUi.navAvifCompressor}</a></li>
+          <li><a href={localizePath('/image-compression-ratio-calculator', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{extUi.navRatioCalculator}</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{ui.targetsHeading}</h3>
+        <ul class="space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+          <li><a href={localizePath('/compress-image-to-20kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to20kb}</a></li>
+          <li><a href={localizePath('/compress-image-to-50kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to50kb}</a></li>
+          <li><a href={localizePath('/compress-image-to-100kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to100kb}</a></li>
+          <li><a href={localizePath('/compress-image-to-200kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to200kb}</a></li>
+          <li><a href={localizePath('/compress-image-to-500kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to500kb}</a></li>
+          <li><a href={localizePath('/compress-image-to-1mb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to1mb}</a></li>
+          <li><a href={localizePath('/compress-image-for-website', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.forWebsite}</a></li>
+          <li><a href={localizePath('/compress-image-for-email', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.forEmail}</a></li>
+          <li><a href={localizePath('/compress-images-for-online-application', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{extUi.navOnlineApplications}</a></li>
+          <li><a href={localizePath('/compress-camera-photos', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{extUi.navCameraPhotos}</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{ui.resourcesHeading}</h3>
+        <ul class="space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+          <li><a href={localizePath('/guides', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.guides}</a></li>
+          <li><a href={localizePath('/compress-image-without-losing-quality', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.keepQuality}</a></li>
+          <li><a href={localizePath('/compress-image-without-uploading', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.privacyArch}</a></li>
+          <li><a href="/about" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.about}</a></li>
+          <li><a href="/contact" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.contact}</a></li>
+          <li><a href="/privacy-policy" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.privacy}</a></li>
+          <li><a href="/terms" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.terms}</a></li>
+          <li><a href="/disclaimer" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.disclaimer}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    {/* Crawlable Multilingual Links Bar */}
+    <div class="mt-8 pt-6 border-t border-[#D6D3D1] dark:border-[#3F3A36] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+      <span class="font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{ui.languagesHeading}:</span>
+      {SUPPORTED_LOCALES.map((loc) => {
+        const href = localizePath(basePath, loc.code);
+        const isCurrent = loc.code === locale;
+        return (
+          <a
+            href={href}
+            hreflang={loc.hreflang}
+            lang={loc.bcp47}
+            class={
+              isCurrent
+                ? 'font-semibold text-[#C2410C] dark:text-[#FB923C] underline underline-offset-4'
+                : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#C2410C] dark:hover:text-[#FB923C]'
+            }
+          >
+            {loc.nativeName}
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="mt-6 pt-6 border-t border-[#D6D3D1] dark:border-[#3F3A36] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#78716C] dark:text-[#A8A29E]">
+      <p>&copy; {year} ImageCompressPlus. {ui.copyrightSuffix}</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacy-policy" class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.privacy}</a>
+        <a href="/terms" class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.terms}</a>
+        <a href="/disclaimer" class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.disclaimer}</a>
+        <a href="/sitemap-index.xml" class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.sitemap}</a>
+        {(SITE_CONFIG.analytics.enabled || SITE_CONFIG.adsense.enabled) && (
+          <button
+            id="open-consent-preferences"
+            type="button"
+            class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4] underline underline-offset-2 cursor-pointer"
+          >
+            Cookie Settings
+          </button>
+        )}
+      </div>
+    </div>
+  </div>
+</footer>

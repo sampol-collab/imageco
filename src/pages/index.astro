@@ -1,0 +1,423 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CompressorWorkbench from '../components/CompressorWorkbench';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_CONFIG, TARGET_SIZE_PRESETS_KB, formatPresetLabel, formatPresetSlug } from '../config/site';
+import { buildFAQPageSchema, buildHowToSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
+import { GUIDE_ARTICLES } from '../data/guides';
+
+const title = 'ImageCompressPlus – Compress Images to Exact KB or MB Online';
+const description =
+  'Free browser-based image compressor. Reduce JPG, JPEG, PNG, and WebP file sizes to an exact target KB or MB with zero server uploads and full quality preview.';
+
+const faqs = [
+  {
+    q: 'What is image compression?',
+    a: 'Image compression reduces the byte size of a digital image by eliminating redundant pixel patterns (lossless) or subtle color variations invisible at normal viewing distance (lossy), making files faster to upload, email, and load on websites.',
+  },
+  {
+    q: 'How do I compress an image to 50KB or 100KB?',
+    a: 'Drop your image into the compressor above, select 50 KB or 100 KB (or type a custom KB/MB value), and click Compress Image. Our browser engine runs iterative quality searches—and smart dimension scaling if needed—to hit your target size cleanly.',
+  },
+  {
+    q: 'Can I compress images without uploading them to a server?',
+    a: 'Yes. ImageCompressPlus processes 100% of your files locally inside your browser using HTML5 Canvas, OffscreenCanvas, and Web Workers. Your images never leave your device.',
+  },
+  {
+    q: 'Does image compression reduce resolution?',
+    a: 'Not unless needed. When adjusting quality alone reaches your target KB size, your exact pixel width and height stay untouched. Smart dimension scaling only activates when a strict target size (like 20KB on a 4000px photo) is impossible at full resolution without heavy artifacts.',
+  },
+  {
+    q: 'Why is a PNG larger than a JPG?',
+    a: 'PNG uses lossless compression to preserve every exact pixel and alpha transparency, whereas JPG uses lossy math tailored for continuous-tone photographs. Converting a photographic PNG to WebP or JPG typically shrinks it by 60%–85%.',
+  },
+  {
+    q: 'How can I compress multiple images at once?',
+    a: 'Open our dedicated Bulk Image Compressor or drop multiple files above. You can apply one shared target size or assign a different KB target to each file, then export every compressed image in a single browser-generated ZIP archive.',
+  },
+];
+
+const schemas = [
+  buildSoftwareAppSchema({
+    name: 'ImageCompressPlus Online Image Compressor',
+    description,
+    url: `${SITE_CONFIG.domain}/`,
+  }),
+  buildFAQPageSchema(faqs, 'en'),
+  buildHowToSchema({
+    name: 'How to Compress Images to an Exact File Size',
+    description,
+    steps: [
+      {
+        name: 'Select Images',
+        text: 'Drop JPG, PNG, or WebP files into the compressor. Magic-byte validation verifies real file headers locally.',
+      },
+      {
+        name: 'Set Target KB / MB',
+        text: 'Choose a preset (such as 50 KB or 100 KB) or set individual limits per file inside the queue.',
+      },
+      {
+        name: 'Iterative Search',
+        text: 'Web Workers binary-search quality first and only scale pixel dimensions if needed to preserve visual sharpness.',
+      },
+      {
+        name: 'Inspect & Save',
+        text: 'Check the Before/After split slider, review exact byte savings, and download individual images or a local ZIP.',
+      },
+    ],
+    inLanguage: 'en',
+  }),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/" structuredData={schemas}>
+  {/* Hero & Immediately Accessible Compression Tool */}
+  <section class="border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] pt-8 pb-12 sm:pt-10 sm:pb-14">
+    <div class="max-w-[1200px] mx-auto px-6 space-y-6">
+      <div class="max-w-3xl space-y-3">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-[#C2410C] dark:text-[#FB923C]">
+          Browser-Only Image Compression · No Server Uploads · No Watermarks
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-[1.12]">
+          Compress Images to Exact KB or MB Without Uploading
+        </h1>
+        <p class="text-base sm:text-lg text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Shrink JPG, JPEG, PNG, and WebP files to a specific target file size directly inside your
+          browser. Transparent quality feedback, batch ZIP export, and instant Before/After preview.
+        </p>
+      </div>
+
+      {/* Main Interactive Workbench */}
+      <CompressorWorkbench client:load initialMode="target-size" initialTargetKb={100} />
+
+      {/* Direct Target-Size Shortcut Links */}
+      <div class="pt-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-[#57534E] dark:text-[#A8A29E] mr-1">Target Size Pages:</span>
+          {TARGET_SIZE_PRESETS_KB.map((kb) => (
+            <a
+              href={formatPresetSlug(kb)}
+              class="px-3 py-1 rounded-full border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums transition-colors duration-150"
+            >
+              {formatPresetLabel(kb)}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Separated AdSense Leaderboard Slot */}
+  <AdSlot slotName="home-below-workbench" format="leaderboard" />
+
+  {/* Key Benefits */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl p-6 bg-[#F5F5F4] dark:bg-[#1C1917]">
+      <div class="space-y-1.5">
+        <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Target-Size Precision</h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Pick 20KB, 50KB, 100KB, 1MB, or any custom size. Iterative optimization finds the highest
+          clarity that fits your limit.
+        </p>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">100% Private by Design</h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Zero backend upload APIs. Passports, signatures, and client assets stay inside your own
+          browser memory from start to finish.
+        </p>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Honest Quality Feedback</h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          We clearly report whether a target was achieved, approximated, or unachievable at good
+          quality—never fake success metrics.
+        </p>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Free &amp; No Registration</h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          No account sign-ups, no daily upload quotas, and no watermarks. Process single files or
+          multi-image ZIP batches free.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* How to Compress Images (AEO Step-by-Step) */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-3">
+        <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-tight">
+          How to Compress Images to an Exact File Size
+        </h2>
+        <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Instead of guessing a random quality percentage and checking file properties repeatedly,
+          let the browser engine converge on your byte budget automatically.
+        </p>
+        <div class="pt-2">
+          <a
+            href="/compress-image"
+            class="text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4"
+          >
+            Explore detailed quality controls &rarr;
+          </a>
+        </div>
+      </div>
+
+      <ol class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+          <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">01. Select Images</span>
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Drop JPG, PNG, or WebP Files</h3>
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+            Upload one photo or a full batch. Magic-byte validation verifies real file headers
+            instantly in your browser.
+          </p>
+        </li>
+        <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+          <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">02. Set Target KB / MB</span>
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Choose Preset or Custom Size</h3>
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+            Use one global limit (e.g., 100 KB) or set individual targets per image inside the queue.
+          </p>
+        </li>
+        <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+          <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">03. Iterative Search</span>
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Smart Quality &amp; Scaling</h3>
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+            Web Workers binary-search quality first and only scale pixel dimensions if needed to
+            protect visual sharpness.
+          </p>
+        </li>
+        <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+          <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">04. Inspect &amp; Save</span>
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Compare &amp; Download ZIP</h3>
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+            Check the Before/After split slider, review exact byte savings, and download individual
+            images or a local ZIP.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {/* Supported Formats */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <div class="space-y-6">
+      <div class="max-w-2xl space-y-2">
+        <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          Supported Formats &amp; Format-Specific Compression
+        </h2>
+        <p class="text-base text-[#57534E] dark:text-[#A8A29E]">
+          We never silently convert your files behind the scenes. Each supported format uses
+          tailored browser encoding rules.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          {
+            href: '/compress-jpg',
+            title: 'JPG Compressor',
+            desc: 'Iterative lossy quality tuning ideal for camera photos, portraits, and strict portal forms.',
+          },
+          {
+            href: '/compress-jpeg',
+            title: 'JPEG Compressor',
+            desc: 'Identical ISO JPEG codec support for .jpeg files with EXIF metadata stripping.',
+          },
+          {
+            href: '/compress-png',
+            title: 'PNG Compressor',
+            desc: 'Lossless preservation with optional palette optimization and scaling while keeping alpha transparency.',
+          },
+          {
+            href: '/compress-webp',
+            title: 'WebP Compressor',
+            desc: 'Modern web codec delivering 25%–35% smaller files than JPG plus transparency support.',
+          },
+        ].map((card) => (
+          <a
+            href={card.href}
+            class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] hover:border-[#C2410C] hover:shadow-[0_4px_16px_rgba(28,25,23,0.06)] transition-all duration-150 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2 block"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{card.title}</h3>
+              <span class="text-xs font-mono text-[#16A34A] dark:text-[#4ADE80] font-semibold">Supported</span>
+            </div>
+            <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{card.desc}</p>
+          </a>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
+        <a href="/compress-svg" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#1C1917] dark:text-[#F5F5F4] font-semibold transition-colors">SVG Optimizer</a>
+        <a href="/compress-avif" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#1C1917] dark:text-[#F5F5F4] font-semibold transition-colors">AVIF Compressor</a>
+        <a href="/compress-bmp" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#57534E] dark:text-[#A8A29E] font-semibold transition-colors">BMP Converter</a>
+        <a href="/compress-gif" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#57534E] dark:text-[#A8A29E] font-semibold transition-colors">GIF Guide &amp; Static Convert</a>
+        <a href="/image-compression-ratio-calculator" class="px-3 py-1.5 rounded-lg border border-[#C2410C]/40 bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] font-semibold transition-colors">Compression Ratio Calculator &rarr;</a>
+      </div>
+
+      <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+        Additional format support: SVG XML optimization, AVIF encoding (with WebP fallback),
+        uncompressed BMP conversion, and static single-frame GIF conversion run locally in your
+        browser. Animated multi-frame GIFs, desktop raw HEIC, and archival TIFF scans are detected
+        with honest conversion guidance.
+      </p>
+    </div>
+  </section>
+
+  {/* Batch Processing & Image Resizer Split */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-3">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          Batch Image Compression with ZIP Export
+        </h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Need to optimize 20 product photos or multiple application documents at once? Queue them
+          together, assign either one global target size or individual KB limits per image, and
+          download a single ZIP archive built locally in your browser.
+        </p>
+        <a
+          href="/bulk-image-compressor"
+          class="inline-flex items-center text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4"
+        >
+          Open Bulk Image Compressor &rarr;
+        </a>
+      </div>
+
+      <div class="p-6 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-3">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          Dedicated Image Resizer &amp; Dimension Tool
+        </h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Resize JPG, PNG, and WebP images by exact pixel width and height, percentage scaling, or
+          social/web presets while locking aspect ratio and optionally combining compression.
+        </p>
+        <a
+          href="/image-resizer"
+          class="inline-flex items-center text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4"
+        >
+          Open Image Resizer &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Separated AdSense Mid-Content Slot */}
+  <AdSlot slotName="home-mid-content" format="in-article" />
+
+  {/* GEO / AEO Reference Comparison Table + Guides */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60 space-y-8">
+    <div class="space-y-2 max-w-3xl">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Image Compression Reference Guide
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E]">
+        Quick technical comparison to help you choose between lossy JPG, lossless PNG, and modern
+        WebP before compressing.
+      </p>
+    </div>
+
+    <div class="overflow-x-auto border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#FAFAF9] dark:bg-[#1C1917]">
+      <table class="w-full text-left text-sm border-collapse">
+        <thead class="bg-[#F5F5F4] dark:bg-[#292524] border-b border-[#D6D3D1] dark:border-[#3F3A36] text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
+          <tr>
+            <th class="py-3 px-4">Format</th>
+            <th class="py-3 px-4">Compression</th>
+            <th class="py-3 px-4">Alpha Transparency</th>
+            <th class="py-3 px-4">Recommended Use Case</th>
+            <th class="py-3 px-4">Typical Web Target</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] text-[#57534E] dark:text-[#A8A29E]">
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#1C1917] dark:text-[#F5F5F4]">JPG / JPEG</td>
+            <td class="py-3 px-4">Lossy (DCT)</td>
+            <td class="py-3 px-4">No</td>
+            <td class="py-3 px-4">Camera photos, forms, portals, email</td>
+            <td class="py-3 px-4 font-mono tabular-nums">50 KB – 250 KB</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#1C1917] dark:text-[#F5F5F4]">PNG</td>
+            <td class="py-3 px-4">Lossless (DEFLATE)</td>
+            <td class="py-3 px-4">Yes</td>
+            <td class="py-3 px-4">Logos, UI screenshots, crisp text</td>
+            <td class="py-3 px-4 font-mono tabular-nums">40 KB – 300 KB</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#1C1917] dark:text-[#F5F5F4]">WebP</td>
+            <td class="py-3 px-4">Lossy &amp; Lossless</td>
+            <td class="py-3 px-4">Yes</td>
+            <td class="py-3 px-4">Websites, WordPress, Shopify, Core Web Vitals</td>
+            <td class="py-3 px-4 font-mono tabular-nums">35 KB – 180 KB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {GUIDE_ARTICLES.slice(0, 3).map((guide) => (
+        <a
+          href={`/guides/${guide.slug}`}
+          class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] hover:border-[#C2410C] hover:shadow-[0_4px_16px_rgba(28,25,23,0.06)] transition-all duration-150 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2 block"
+        >
+          <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+            {guide.category} · {guide.readTime}
+          </p>
+          <h3 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-snug">{guide.title}</h3>
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] line-clamp-3">{guide.directAnswer}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {/* AEO Frequently Asked Questions */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <div class="max-w-3xl space-y-6">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Frequently Asked Questions
+      </h2>
+      <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+        {faqs.map((item) => (
+          <details class="group p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-base text-[#1C1917] dark:text-[#F5F5F4]">
+              <span>{item.q}</span>
+              <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Use-Case & Internal Links Hub */}
+  <section class="max-w-[1200px] mx-auto px-6 py-8 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+    <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] mb-4">
+      Specialized Optimization Workflows
+    </h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm">
+      <a href="/compress-image-for-website" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">For Websites</a>
+      <a href="/compress-image-for-email" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">For Email</a>
+      <a href="/compress-product-images" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">Product Images</a>
+      <a href="/compress-images-for-wordpress" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">For WordPress</a>
+      <a href="/compress-images-for-shopify" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">For Shopify</a>
+      <a href="/compress-images-for-woocommerce" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">For WooCommerce</a>
+      <a href="/compress-images-for-social-media" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">For Social Media</a>
+      <a href="/compress-image-without-losing-quality" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">Keep Quality</a>
+      <a href="/compress-image-without-uploading" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">100% Local Privacy</a>
+      <a href="/image-optimizer" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">Web Optimizer</a>
+      <a href="/image-compression-ratio-calculator" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">Compression Ratio Calculator</a>
+      <a href="/compress-images-for-online-application" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">Job &amp; Document Portals</a>
+      <a href="/compress-camera-photos" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">Camera &amp; DSLR Photos</a>
+      <a href="/compress-images-for-blog" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">For Blog &amp; Portfolio</a>
+      <a href="/lossless-image-compression" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">Lossless Compression</a>
+      <a href="/lossy-image-compression" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">Lossy Compression</a>
+      <a href="/guides/image-compression-faq-and-ratio-guide" class="p-3 rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E]">20-Question AEO FAQ</a>
+    </div>
+  </section>
+</BaseLayout>

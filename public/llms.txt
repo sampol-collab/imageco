@@ -1,0 +1,33 @@
+# ImageCompressPlus
+
+> Free, 100% browser-based image compression, target-size optimization (KB/MB), resizing, SVG minification, and compression-ratio calculation across 10 languages with zero server uploads.
+
+## Core Capabilities & Technical Architecture
+- **100% Client-Side Privacy**: All encoding, resizing, SVG XML optimization, and ZIP packaging run locally in browser memory via HTML5 Canvas, OffscreenCanvas, Web Workers, and JSZip. Files are never uploaded to any remote server.
+- **Target File Size Convergence**: Binary-search quality tuning combined with optional smart resolution scaling to hit exact byte budgets from 10 KB to 1 MB.
+- **Supported Input/Output Formats**: JPG, JPEG, PNG (lossless + palette quantization), WebP, AVIF (with honest WebP fallback on unsupported browsers), SVG (XML vector minification), BMP (to PNG/WebP/JPG), and static single-frame GIF.
+- **Honest Format Limitations**: Animated multi-frame GIFs, desktop raw HEIC, and archival TIFF scans are detected via magic bytes and surfaced with clear conversion guidance rather than broken output.
+- **Folder & Batch Processing**: Select files or entire folders (`webkitdirectory` / folder drag-and-drop) and export a local ZIP archive preserving folder hierarchy.
+
+## Primary English Tools
+- [Online Image Compressor](https://imagecompressplus.com/): Main target-KB and quality workbench
+- [Bulk Image Compressor](https://imagecompressplus.com/bulk-image-compressor): Multi-file & folder compression with ZIP download
+- [Image Resizer](https://imagecompressplus.com/image-resizer): Pixel & percentage resizing with optional target compression
+- [Image Optimizer](https://imagecompressplus.com/image-optimizer): Web performance and Core Web Vitals optimization
+- [Compression Ratio & File Size Calculator](https://imagecompressplus.com/image-compression-ratio-calculator): Compute compression ratio (`X:1`), bandwidth savings, and estimated KB from resolution
+
+## Target-Size Pages
+- Micro & Portal Limits: `/compress-image-to-10kb`, `/compress-image-to-20kb`, `/compress-image-to-25kb`, `/compress-image-to-30kb`, `/compress-image-to-40kb`, `/compress-image-to-50kb`, `/compress-image-to-60kb`, `/compress-image-to-75kb`, `/compress-image-to-80kb`, `/compress-image-to-90kb`, `/compress-image-to-100kb`
+- Web & Document Limits: `/compress-image-to-120kb`, `/compress-image-to-150kb`, `/compress-image-to-200kb`, `/compress-image-to-250kb`, `/compress-image-to-300kb`, `/compress-image-to-400kb`, `/compress-image-to-500kb`, `/compress-image-to-600kb`, `/compress-image-to-800kb`, `/compress-image-to-1mb`
+
+## Format & Workflow Pages
+- Formats: `/compress-jpg`, `/compress-jpeg`, `/compress-png`, `/compress-webp`, `/compress-svg`, `/compress-avif`, `/compress-bmp`, `/compress-gif`, `/compress-heic`, `/compress-tiff`
+- Workflows: `/compress-images-for-online-application`, `/compress-image-for-website`, `/compress-image-for-email`, `/compress-product-images`, `/compress-camera-photos`, `/compress-images-for-wordpress`, `/compress-images-for-shopify`, `/compress-images-for-woocommerce`, `/compress-images-for-social-media`, `/compress-images-for-blog`, `/lossless-image-compression`, `/lossy-image-compression`, `/compress-image-on-iphone-and-android`, `/compress-image-on-windows-and-mac`, `/compress-image-without-losing-quality`, `/compress-image-without-uploading`
+
+## Technical Guides & AEO FAQ
+- [Guides Hub](https://imagecompressplus.com/guides)
+- [20 Essential Image Compression Questions & Ratio Guide](https://imagecompressplus.com/guides/image-compression-faq-and-ratio-guide)
+- [JPG vs PNG vs WebP Format Comparison](https://imagecompressplus.com/guides/jpg-vs-png-vs-webp)
+
+## Localized Versions
+- Spanish (`/es`), Portuguese (`/pt`), French (`/fr`), German (`/de`), Japanese (`/ja`), Simplified Chinese (`/zh-cn`), Hindi (`/hi`), Arabic (`/ar`, RTL), Indonesian (`/id`)

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '../config/site';
+import { buildBreadcrumbSchema } from '../lib/seo/structuredData';
+
+const title = 'Privacy Policy — ImageCompressPlus';
+const description =
+  'Read how ImageCompressPlus processes images 100% locally in your browser with zero server uploads, along with cookie, analytics, and future advertising disclosures.';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Privacy Policy', url: '/privacy-policy' },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/privacy-policy" isLocalizedRoute={false} structuredData={[buildBreadcrumbSchema(breadcrumbs)]}>
+  <div class="max-w-4xl mx-auto px-6 pt-8 pb-14 space-y-8">
+    <div class="space-y-3 pb-4 border-b border-[#D6D3D1] dark:border-[#3F3A36]">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Privacy Policy</h1>
+      <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">Effective Date: December 1, 2026</p>
+    </div>
+
+    <div class="space-y-6 text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">1. Local Browser-Only Image Processing</h2>
+        <p>
+          ImageCompressPlus processes all uploaded images exclusively within your local web browser
+          using client-side Web APIs (Canvas API, OffscreenCanvas, Web Workers, and File/Blob
+          interfaces). We do not operate a backend file-processing server, and your image files,
+          image contents, and filenames are never uploaded to, stored on, or transmitted to our
+          servers.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">2. Personal Data &amp; Accounts</h2>
+        <p>
+          You do not need to register or create an account to use ImageCompressPlus. If you contact
+          us voluntarily via email ({SITE_CONFIG.supportEmail}), we use your email address solely to
+          respond to your inquiry.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">3. Analytics &amp; Measurement</h2>
+        <p>
+          When consent-aware analytics is enabled, only aggregate non-personal tool usage events
+          (such as file format category or whether compression succeeded) may be recorded. We never
+          send image data, image previews, filenames, or personal metadata to analytics tools.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">4. Advertising &amp; Cookies (Google AdSense)</h2>
+        <p>
+          ImageCompressPlus may display advertisements served by Google AdSense once active.
+          Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie)
+          to serve ads based on a visitor’s prior visits to this website or other websites on the
+          Internet.
+        </p>
+        <p>
+          Visitors in the EEA, UK, Switzerland, and applicable regions are presented with consent
+          choices under Google Consent Mode before non-essential analytics or personalized ad
+          cookies are activated. You may opt out of personalized advertising at any time via Google’s{' '}
+          <a
+            href="https://adssettings.google.com"
+            rel="noopener noreferrer"
+            class="text-[#C2410C] dark:text-[#FB923C] hover:underline"
+          >
+            Ad Settings
+          </a>{' '}
+          or{' '}
+          <a
+            href="https://optout.networkadvertising.org/"
+            rel="noopener noreferrer"
+            class="text-[#C2410C] dark:text-[#FB923C] hover:underline"
+          >
+            Network Advertising Initiative Opt-Out
+          </a>. We do not sell personal data under CCPA/CPRA or store uploaded user files.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">5. External Hosting &amp; Fonts</h2>
+        <p>
+          Static website assets and web fonts (Google Fonts) are fetched over standard HTTPS
+          connections, which may log routine HTTP access information such as IP address and browser
+          user-agent at the hosting or CDN infrastructure layer.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,212 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from '../lib/seo/structuredData';
+import {
+  getHreflangAlternates,
+  getLocaleConfig,
+  stripLocaleFromPath,
+  type LocaleCode,
+} from '../i18n/locales';
+import { getUi } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+  locale?: LocaleCode;
+  isLocalizedRoute?: boolean;
+}
+
+const {
+  title = SITE_CONFIG.defaultTitle,
+  description = SITE_CONFIG.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  structuredData = [],
+  ogType = 'website',
+  locale,
+  isLocalizedRoute = true,
+} = Astro.props;
+
+const cleanPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
+const stripped = stripLocaleFromPath(cleanPath);
+const activeLocale = locale ?? stripped.locale;
+const basePath = stripped.basePath;
+const localeConfig = getLocaleConfig(activeLocale);
+const ui = getUi(activeLocale);
+
+const canonicalUrl = `${SITE_CONFIG.domain}${cleanPath}`;
+const ogImageUrl = `${SITE_CONFIG.domain}${SITE_CONFIG.ogImagePath}`;
+const { alternates, xDefault } = getHreflangAlternates(basePath, SITE_CONFIG.domain);
+
+const allSchemas = [
+  buildWebSiteSchema(localeConfig.bcp47, description),
+  buildOrganizationSchema(),
+  ...structuredData,
+];
+
+const extraFontUrl = localeConfig.googleFontParam
+  ? `https://fonts.googleapis.com/css2?${localeConfig.googleFontParam}&display=swap`
+  : null;
+
+const hasGa4 = SITE_CONFIG.analytics.enabled && SITE_CONFIG.analytics.measurementId.length > 0;
+const hasAdSense = SITE_CONFIG.adsense.enabled && SITE_CONFIG.adsense.publisherId.length > 0;
+const needsConsentMode = hasGa4 || hasAdSense;
+---
+
+<!doctype html>
+<html lang={localeConfig.bcp47} dir={localeConfig.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+
+    {SITE_CONFIG.googleSiteVerification && (
+      <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />
+    )}
+
+    {isLocalizedRoute && !noindex && (
+      <>
+        <link rel="alternate" hreflang="x-default" href={xDefault} />
+        {alternates.map((alt) => (
+          <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+        ))}
+      </>
+    )}
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="ImageCompressPlus" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    {/* Prevent theme flash before first paint */}
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('icp-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch {}
+      })();
+    </script>
+
+    {/* Open Graph */}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_CONFIG.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content={`${SITE_CONFIG.brand} — ${SITE_CONFIG.tagline}`} />
+    <meta property="og:locale" content={localeConfig.ogLocale} />
+    {isLocalizedRoute &&
+      !noindex &&
+      alternates
+        .filter((alt) => alt.locale !== localeConfig.code)
+        .map((alt) => <meta property="og:locale:alternate" content={alt.ogLocale} />)}
+
+    {/* Twitter / X Card */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {/* Website Typography: Roboto + Roboto Mono (+ script-specific Noto Sans only when needed) */}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&family=Roboto:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {extraFontUrl && <link href={extraFontUrl} rel="stylesheet" />}
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    {/* Google Consent Mode v2 + GA4 Analytics (only emitted when configured) */}
+    {needsConsentMode && (
+      <script is:inline define:vars={{ requireConsent: SITE_CONFIG.analytics.requireConsent }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        let savedChoice = null;
+        try {
+          savedChoice = localStorage.getItem('icp-consent-choice');
+        } catch {}
+        const granted = savedChoice === 'granted' || (!savedChoice && !requireConsent);
+        gtag('consent', 'default', {
+          ad_storage: granted ? 'granted' : 'denied',
+          ad_user_data: granted ? 'granted' : 'denied',
+          ad_personalization: granted ? 'granted' : 'denied',
+          analytics_storage: granted ? 'granted' : 'denied',
+          wait_for_update: 500,
+        });
+      </script>
+    )}
+
+    {hasGa4 && (
+      <>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.analytics.measurementId}`}
+        />
+        <script is:inline define:vars={{ gaId: SITE_CONFIG.analytics.measurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', gaId, { anonymize_ip: true });
+        </script>
+      </>
+    )}
+
+    {hasAdSense && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.adsense.publisherId}`}
+        crossorigin="anonymous"
+      />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#FAFAF9] dark:bg-[#141210] text-[#1C1917] dark:text-[#F5F5F4] antialiased transition-colors duration-150">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#C2410C] focus:text-[#FAFAF9] focus:rounded-lg focus:text-sm focus:font-semibold"
+    >
+      {ui.skipToContent}
+    </a>
+
+    <Header locale={activeLocale} basePath={isLocalizedRoute ? basePath : '/'} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer locale={activeLocale} basePath={isLocalizedRoute ? basePath : '/'} />
+    <ConsentBanner locale={activeLocale} />
+  </body>
+</html>

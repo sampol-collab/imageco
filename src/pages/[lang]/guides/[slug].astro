@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { SITE_CONFIG } from '../../../config/site';
+import type { GuideArticle } from '../../../data/guides';
+import {
+  NON_ENGLISH_LOCALES,
+  getLocaleConfig,
+  localizePath,
+  type LocaleCode,
+} from '../../../i18n/locales';
+import { getLocalizedGuideArticles } from '../../../i18n/guidesI18n';
+import { getUi } from '../../../i18n/ui';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFAQPageSchema,
+} from '../../../lib/seo/structuredData';
+
+export function getStaticPaths() {
+  const paths: { params: { lang: string; slug: string }; props: { lang: LocaleCode; article: GuideArticle } }[] = [];
+
+  for (const lang of NON_ENGLISH_LOCALES) {
+    const articles = getLocalizedGuideArticles(lang);
+    for (const article of articles) {
+      paths.push({
+        params: { lang, slug: article.slug },
+        props: { lang, article },
+      });
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  lang: LocaleCode;
+  article: GuideArticle;
+}
+
+const { lang, article } = Astro.props;
+const localeConfig = getLocaleConfig(lang);
+const commonUi = getUi(lang).common;
+const canonicalPath = localizePath(`/guides/${article.slug}`, lang);
+
+const breadcrumbs = [
+  { name: commonUi.home, url: localizePath('/', lang) },
+  { name: commonUi.guides, url: localizePath('/guides', lang) },
+  { name: article.title, url: canonicalPath },
+];
+
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildArticleSchema({
+    headline: article.title,
+    description: article.metaDescription,
+    url: `${SITE_CONFIG.domain}${canonicalPath}`,
+    datePublished: article.publishedDate,
+    dateModified: article.publishedDate,
+    inLanguage: localeConfig.bcp47,
+  }),
+];
+
+if (article.faqs && article.faqs.length > 0) {
+  schemas.push(buildFAQPageSchema(article.faqs, localeConfig.bcp47));
+}
+---
+
+<BaseLayout
+  title={`${article.title} | ImageCompressPlus`}
+  description={article.metaDescription}
+  canonicalPath={canonicalPath}
+  locale={lang}
+  ogType="article"
+  structuredData={schemas}
+>
+  <article class="max-w-4xl mx-auto px-6 pt-8 pb-14 space-y-8">
+    <header class="space-y-4 pb-6 border-b border-[#D6D3D1] dark:border-[#3F3A36]">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+        {article.category} · {article.readTime} · {commonUi.updated} {article.publishedDate}
+      </p>
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-tight">
+        {article.title}
+      </h1>
+      <div class="p-4 rounded-xl border border-[#C2410C]/30 bg-[#F5F5F4] dark:bg-[#1C1917] text-sm sm:text-base text-[#1C1917] dark:text-[#F5F5F4] leading-relaxed">
+        <strong class="font-semibold text-[#C2410C] dark:text-[#FB923C]">{commonUi.quickAnswer} </strong>
+        {article.directAnswer}
+      </div>
+    </header>
+
+    <div class="space-y-8">
+      {article.sections.map((section) => (
+        <section class="space-y-3">
+          <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+            {section.heading}
+          </h2>
+          {section.paragraphs.map((p) => (
+            <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{p}</p>
+          ))}
+          {section.bullets && (
+            <ul class="list-disc pl-5 space-y-2 text-base text-[#57534E] dark:text-[#A8A29E]">
+              {section.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+
+    {article.table && (
+      <section class="space-y-3 pt-2">
+        <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{article.table.caption}</h2>
+        <div class="overflow-x-auto border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#FAFAF9] dark:bg-[#1C1917]">
+          <table class="w-full text-start text-sm border-collapse">
+            <thead class="bg-[#F5F5F4] dark:bg-[#292524] border-b border-[#D6D3D1] dark:border-[#3F3A36] text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
+              <tr>
+                {article.table.headers.map((h) => (
+                  <th class="py-3 px-4">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] text-[#57534E] dark:text-[#A8A29E]">
+              {article.table.rows.map((row) => (
+                <tr>
+                  {row.map((cell, idx) => (
+                    <td class={`py-3 px-4 ${idx === 0 ? 'font-semibold text-[#1C1917] dark:text-[#F5F5F4]' : ''}`}>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {article.faqs && article.faqs.length > 0 && (
+      <section class="space-y-4 pt-2">
+        <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {article.faqsHeading || commonUi.guides}
+        </h2>
+        <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+          {article.faqs.map((faq) => (
+            <details class="group p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-[#1C1917] dark:text-[#F5F5F4] text-start">
+                <span>{faq.q}</span>
+                <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed text-start">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <AdSlot slotName={`guide-${article.slug}-bottom`} format="in-article" className="px-0" />
+
+    <footer class="pt-6 border-t border-[#D6D3D1] dark:border-[#3F3A36] space-y-3">
+      <h2 class="text-base font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{commonUi.relatedToolsAndGuides}</h2>
+      <div class="flex flex-wrap gap-3 text-sm">
+        {article.relatedLinks.map((link) => (
+          <a
+            href={link.href}
+            class="px-3.5 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] font-semibold"
+          >
+            {link.label} &rarr;
+          </a>
+        ))}
+      </div>
+    </footer>
+  </article>
+</BaseLayout>

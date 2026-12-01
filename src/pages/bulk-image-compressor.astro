@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CompressorWorkbench from '../components/CompressorWorkbench';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_CONFIG } from '../config/site';
+import { buildBreadcrumbSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
+
+const title = 'Bulk Image Compressor — Compress Multiple Images & Download ZIP';
+const description =
+  'Batch-compress multiple JPG, PNG, and WebP images locally in your browser. Assign shared or per-image KB targets and export all results as a ZIP archive.';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Bulk Image Compressor', url: '/bulk-image-compressor' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildSoftwareAppSchema({
+    name: 'ImageCompressPlus Bulk Image Compressor',
+    description,
+    url: `${SITE_CONFIG.domain}/bulk-image-compressor`,
+  }),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/bulk-image-compressor" structuredData={schemas}>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-8">
+    <div>
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Bulk Image Compressor with Local ZIP Export
+      </h1>
+      <p class="mt-2 text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl">
+        Drop multiple JPG, JPEG, PNG, or WebP images at once. Set one common target size or click
+        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Set individual target</strong> on any queued image, then download everything in a
+        single ZIP file generated inside your browser.
+      </p>
+    </div>
+
+    <CompressorWorkbench
+      client:load
+      initialMode="target-size"
+      initialTargetKb={150}
+      headingHint="Multi-file Web Worker queue"
+      isBulkPage={true}
+    />
+
+    <AdSlot slotName="bulk-below-tool" format="leaderboard" />
+
+    <section class="max-w-4xl space-y-5 pt-4">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        How Browser-Based Batch Compression Stays Fast
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        Processing dozens of megapixel photos sequentially on the main browser thread can freeze
+        scrolling and buttons. ImageCompressPlus runs compression jobs inside background Web
+        Workers with controlled concurrency (two images at a time) and releases temporary bitmap
+        memory immediately after each file finishes.
+      </p>
+      <ul class="list-disc pl-5 space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+        <li>Individual progress tracking and one-click cancellation mid-batch.</li>
+        <li>Per-file target KB overrides when mixing thumbnails, portraits, and banners.</li>
+        <li>Total original size, compressed size, and cumulative byte savings readout.</li>
+        <li>Zero server uploads—large batches never wait on slow upload bandwidth.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

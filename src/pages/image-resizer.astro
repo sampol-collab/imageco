@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ImageResizerTool from '../components/ImageResizerTool';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_CONFIG } from '../config/site';
+import { buildBreadcrumbSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
+
+const title = 'Online Image Resizer — Resize JPG, PNG & WebP by Pixels or %';
+const description =
+  'Resize JPG, JPEG, PNG, and WebP images by exact width and height, percentage, or web presets in your browser. Lock aspect ratio and combine with compression.';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Image Resizer', url: '/image-resizer' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildSoftwareAppSchema({
+    name: 'ImageCompressPlus Image Resizer',
+    description,
+    url: `${SITE_CONFIG.domain}/image-resizer`,
+  }),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/image-resizer" structuredData={schemas}>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-8">
+    <div>
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Online Image Resizer
+      </h1>
+      <p class="mt-2 text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl">
+        Change pixel width and height, scale by percentage, lock aspect ratio, and optionally
+        compress JPG, PNG, or WebP output—all inside your browser without uploading files.
+      </p>
+    </div>
+
+    <ImageResizerTool client:load />
+
+    <AdSlot slotName="resizer-below-tool" format="leaderboard" />
+
+    <section class="max-w-4xl space-y-5 pt-4">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Resizing vs. Compressing: Honest Quality Trade-Offs
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        Downscaling a 4000×3000px camera image to 1200×900px permanently discards surplus pixels,
+        which shrinks file size dramatically and makes images fit web layouts cleanly. Upscaling a
+        small image beyond its original dimensions cannot invent new sharp detail and may look
+        soft—always start from the highest-resolution original available.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="/compress-image-to-100kb" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Target a File Size Instead?</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Compress directly to 50KB, 100KB, or custom KB.</p>
+        </a>
+        <a href="/image-optimizer" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Optimize for Websites</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Strip EXIF metadata and export WebP for Core Web Vitals.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

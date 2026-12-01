@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../lib/seo/structuredData';
+
+const title = 'About ImageCompressPlus — Browser-First Image Compression';
+const description =
+  'Learn about ImageCompressPlus, our mission to make target-size image compression fast, transparent, and 100% browser-based without server uploads.';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'About', url: '/about' },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/about" isLocalizedRoute={false} structuredData={[buildBreadcrumbSchema(breadcrumbs)]}>
+  <div class="max-w-4xl mx-auto px-6 pt-8 pb-14 space-y-8">
+    <div class="space-y-3">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        About ImageCompressPlus
+      </h1>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        ImageCompressPlus was built to solve a practical everyday problem: compressing images to
+        specific KB or MB limits cleanly, honestly, and privately inside your own web browser.
+      </p>
+    </div>
+
+    <section class="space-y-4 text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Why We Built a Specialist Tool</h2>
+      <p>
+        Most online utilities ask users to guess an arbitrary quality slider or upload personal
+        photos, passport scans, and business assets to remote servers just to hit a 50KB or 100KB
+        form requirement.
+      </p>
+      <p>
+        We designed ImageCompressPlus around three core engineering principles:
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>
+          <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Target-Size Accuracy:</strong> Instead of guessing quality once, our iterative
+          compression engine searches for the highest visual clarity that fits your KB/MB limit.
+        </li>
+        <li>
+          <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Architectural Privacy:</strong> Every pixel operation runs locally through browser
+          APIs (HTML5 Canvas, OffscreenCanvas, and Web Workers). No backend server ever receives
+          your images.
+        </li>
+        <li>
+          <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Technical Honesty:</strong> When a target size cannot be reached without severe
+          quality loss or format conversion (such as squeezing a 4K PNG into 10KB), we explain why
+          clearly instead of silently distorting or converting your file.
+        </li>
+      </ul>
+    </section>
+
+    <section class="pt-4 border-t border-[#D6D3D1] dark:border-[#3F3A36] flex flex-wrap gap-4 text-sm">
+      <a href="/compress-image" class="text-[#C2410C] dark:text-[#FB923C] font-semibold hover:underline">Open Compressor &rarr;</a>
+      <a href="/privacy-policy" class="text-[#C2410C] dark:text-[#FB923C] font-semibold hover:underline">Read Privacy Policy &rarr;</a>
+      <a href="/contact" class="text-[#C2410C] dark:text-[#FB923C] font-semibold hover:underline">Contact Us &rarr;</a>
+    </section>
+  </div>
+</BaseLayout>

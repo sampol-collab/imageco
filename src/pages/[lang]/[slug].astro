@@ -1,0 +1,375 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CompressorWorkbench from '../../components/CompressorWorkbench';
+import AdSlot from '../../components/AdSlot.astro';
+import {
+  SITE_CONFIG,
+  TARGET_SIZE_PRESETS_KB,
+  formatPresetLabel,
+  formatPresetSlug,
+} from '../../config/site';
+import {
+  buildBreadcrumbSchema,
+  buildFAQPageSchema,
+  buildHowToSchema,
+  buildSoftwareAppSchema,
+} from '../../lib/seo/structuredData';
+import { TARGET_SIZE_PROFILES, type TargetSizeProfile } from '../../data/targetSizes';
+import { FORMAT_PAGE_PROFILES, type FormatPageProfile } from '../../data/formatPages';
+import { USE_CASE_PROFILES, type UseCaseProfile } from '../../data/useCasePages';
+import {
+  NON_ENGLISH_LOCALES,
+  getLocaleConfig,
+  localizePath,
+  type LocaleCode,
+} from '../../i18n/locales';
+import { TARGET_SIZE_LABELS, getLocalizedTargetSizeProfile } from '../../i18n/targetSizesI18n';
+import {
+  FORMAT_USECASE_LABELS,
+  getLocalizedFormatProfile,
+  getLocalizedUseCaseProfile,
+} from '../../i18n/formatsAndUseCasesI18n';
+import { getUi } from '../../i18n/ui';
+import { getExtensionsUi } from '../../i18n/extensionsUi';
+
+type RouteEntry =
+  | { kind: 'target'; lang: LocaleCode; data: TargetSizeProfile }
+  | { kind: 'format'; lang: LocaleCode; data: FormatPageProfile }
+  | { kind: 'usecase'; lang: LocaleCode; data: UseCaseProfile };
+
+export function getStaticPaths() {
+  const paths: { params: { lang: string; slug: string }; props: RouteEntry }[] = [];
+
+  for (const lang of NON_ENGLISH_LOCALES) {
+    for (const profile of TARGET_SIZE_PROFILES) {
+      const localized = getLocalizedTargetSizeProfile(profile.slug, lang) ?? profile;
+      paths.push({
+        params: { lang, slug: profile.slug },
+        props: { kind: 'target', lang, data: localized },
+      });
+    }
+
+    for (const profile of FORMAT_PAGE_PROFILES) {
+      const localized = getLocalizedFormatProfile(profile.slug, lang) ?? profile;
+      paths.push({
+        params: { lang, slug: profile.slug },
+        props: { kind: 'format', lang, data: localized },
+      });
+    }
+
+    for (const profile of USE_CASE_PROFILES) {
+      const localized = getLocalizedUseCaseProfile(profile.slug, lang) ?? profile;
+      paths.push({
+        params: { lang, slug: profile.slug },
+        props: { kind: 'usecase', lang, data: localized },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const props = Astro.props as RouteEntry;
+const { lang } = props;
+const slug = Astro.params.slug!;
+const canonicalPath = localizePath(`/${slug}`, lang);
+const localeConfig = getLocaleConfig(lang);
+const commonUi = getUi(lang).common;
+const targetLabels = TARGET_SIZE_LABELS[lang];
+const formatUseLabels = FORMAT_USECASE_LABELS[lang];
+const extUi = getExtensionsUi(lang);
+
+const title = props.data.title;
+const description = props.data.metaDescription;
+const h1 = props.data.h1;
+
+const breadcrumbs = [
+  { name: commonUi.home, url: localizePath('/', lang) },
+  {
+    name: h1,
+    url: canonicalPath,
+  },
+];
+
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildSoftwareAppSchema({
+    name: `${SITE_CONFIG.brand} – ${h1}`,
+    description,
+    url: `${SITE_CONFIG.domain}${canonicalPath}`,
+    inLanguage: localeConfig.bcp47,
+  }),
+  buildFAQPageSchema(props.data.faqs, localeConfig.bcp47),
+];
+
+if (props.kind === 'target') {
+  schemas.push(
+    buildHowToSchema({
+      name: targetLabels.howToCompress(props.data.label),
+      description,
+      steps: props.data.steps.map((s, i) => ({ name: `${i + 1}`, text: s })),
+      inLanguage: localeConfig.bcp47,
+    }),
+  );
+}
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  locale={lang}
+  structuredData={schemas}
+>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-10">
+    {/* Header & Direct AEO Answer */}
+    <div class="space-y-4">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {h1}
+      </h1>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl leading-relaxed">
+        {props.data.directAnswer}
+      </p>
+    </div>
+
+    {/* Pre-configured Interactive Workbench */}
+    {props.kind === 'target' && (
+      <CompressorWorkbench
+        client:load
+        initialMode="target-size"
+        initialTargetKb={props.data.kb}
+        headingHint={`${targetLabels.presetPrefix} ${props.data.label}`}
+        syncPresetNavigation={true}
+        locale={lang}
+      />
+    )}
+
+    {props.kind === 'format' && (
+      <CompressorWorkbench
+        client:load
+        initialMode="target-size"
+        initialTargetKb={100}
+        initialOutputFormat={props.data.outputFormat}
+        headingHint={`${formatUseLabels.formatPrefix} ${props.data.formatName}`}
+        locale={lang}
+      />
+    )}
+
+    {props.kind === 'usecase' && (
+      <CompressorWorkbench
+        client:load
+        initialMode={props.data.presetMode}
+        initialTargetKb={props.data.presetTargetKb}
+        initialOutputFormat={props.data.presetFormat}
+        initialQuality={props.data.presetQuality}
+        locale={lang}
+      />
+    )}
+
+    {/* Separated AdSense Slot */}
+    <AdSlot slotName={`tool-${slug}-below`} format="leaderboard" />
+
+    {/* TARGET-SIZE PAGE SPECIFIC CONTENT */}
+    {props.kind === 'target' && (
+      <div class="space-y-10 max-w-5xl">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl p-6 bg-[#F5F5F4] dark:bg-[#1C1917]">
+          <div>
+            <span class="block text-xs text-[#78716C] dark:text-[#A8A29E]">{targetLabels.recommendedDimensions}</span>
+            <span class="text-sm font-semibold font-mono text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
+              {props.data.recommendedDimensions}
+            </span>
+          </div>
+          <div>
+            <span class="block text-xs text-[#78716C] dark:text-[#A8A29E]">{targetLabels.bestOutputFormat}</span>
+            <span class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
+              {props.data.recommendedFormat}
+            </span>
+          </div>
+          <div>
+            <span class="block text-xs text-[#78716C] dark:text-[#A8A29E]">{targetLabels.typicalQualityRange}</span>
+            <span class="text-sm font-semibold font-mono text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
+              {props.data.expectedQualityRange}
+            </span>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+              {targetLabels.commonUseCases(props.data.label)}
+            </h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+              {props.data.idealUseCases.map((u) => (
+                <li>{u}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+              {targetLabels.practicalLimitations(props.data.label)}
+            </h2>
+            <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{props.data.limitations}</p>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+            {targetLabels.howToCompress(props.data.label)}
+          </h2>
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+            {props.data.steps.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+            {targetLabels.faqHeading(props.data.label)}
+          </h2>
+          <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+            {props.data.faqs.map((faq) => (
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
+                  <span>{faq.q}</span>
+                  <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                </summary>
+                <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section class="pt-4 border-t border-[#D6D3D1] dark:border-[#3F3A36] space-y-3">
+          <h2 class="text-base font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{targetLabels.otherTargetSizes}</h2>
+          <div class="flex flex-wrap gap-2 text-xs">
+            {TARGET_SIZE_PRESETS_KB.map((kb) => (
+              <a
+                href={localizePath(formatPresetSlug(kb), lang)}
+                class={`px-3 py-1 rounded-full border font-mono tabular-nums transition-colors ${
+                  kb === props.data.kb
+                    ? 'bg-[#C2410C] border-[#C2410C] text-[#FAFAF9]'
+                    : 'bg-[#F5F5F4] dark:bg-[#1C1917] border-[#D6D3D1] dark:border-[#44403C] text-[#57534E] dark:text-[#A8A29E] hover:border-[#C2410C]'
+                }`}
+              >
+                {formatPresetLabel(kb)}
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    )}
+
+    {/* FORMAT-SPECIFIC PAGE CONTENT */}
+    {props.kind === 'format' && (
+      <div class="space-y-10 max-w-4xl">
+        <section class="space-y-3">
+          <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+            {formatUseLabels.howWorksHeading(props.data.formatName)}
+          </h2>
+          <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+            {props.data.howItWorks}
+          </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+              {formatUseLabels.bestUseCasesHeading(props.data.formatName)}
+            </h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+              {props.data.bestUseCases.map((u) => (
+                <li>{u}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+              {formatUseLabels.limitationsHeading(props.data.formatName)}
+            </h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+              {props.data.limitations.map((lim) => (
+                <li>{lim}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+            {formatUseLabels.faqHeading(props.data.formatName)}
+          </h2>
+          <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+            {props.data.faqs.map((faq) => (
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
+                  <span>{faq.q}</span>
+                  <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                </summary>
+                <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section class="pt-4 border-t border-[#D6D3D1] dark:border-[#3F3A36] flex flex-wrap gap-3 text-sm">
+          <a href={localizePath('/compress-jpg', lang)} class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">{formatUseLabels.jpgButton}</a>
+          <a href={localizePath('/compress-jpeg', lang)} class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">{formatUseLabels.jpegButton}</a>
+          <a href={localizePath('/compress-png', lang)} class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">{formatUseLabels.pngButton}</a>
+          <a href={localizePath('/compress-webp', lang)} class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">{formatUseLabels.webpButton}</a>
+          <a href={localizePath('/compress-svg', lang)} class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">{extUi.navSvgOptimizer}</a>
+          <a href={localizePath('/compress-avif', lang)} class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">{extUi.navAvifCompressor}</a>
+        </section>
+      </div>
+    )}
+
+    {/* USE-CASE PAGE CONTENT */}
+    {props.kind === 'usecase' && (
+      <div class="space-y-10 max-w-4xl">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl p-6 bg-[#F5F5F4] dark:bg-[#1C1917]">
+          {props.data.recommendedSpecs.map((spec) => (
+            <div>
+              <span class="block text-xs text-[#78716C] dark:text-[#A8A29E]">{spec.label}</span>
+              <span class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">{spec.value}</span>
+            </div>
+          ))}
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{formatUseLabels.recommendedWorkflowHeading}</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+            {props.data.workflowSteps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{formatUseLabels.technicalContextHeading}</h2>
+          {props.data.deepGuidance.map((p) => (
+            <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{p}</p>
+          ))}
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{formatUseLabels.commonQuestionsHeading}</h2>
+          <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+            {props.data.faqs.map((faq) => (
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
+                  <span>{faq.q}</span>
+                  <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                </summary>
+                <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+    )}
+  </div>
+</BaseLayout>

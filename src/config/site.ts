@@ -1,0 +1,42 @@
+const gaMeasurementId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '').trim();
+const adsensePublisherId = (import.meta.env.PUBLIC_ADSENSE_PUBLISHER_ID ?? '').trim();
+const googleSiteVerification = (import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ?? '').trim();
+
+export const SITE_CONFIG = {
+  brand: 'ImageCompressPlus',
+  domain: 'https://imagecompressplus.com',
+  tagline: 'Compress Images. Keep Quality. Save Space.',
+  defaultTitle: 'ImageCompressPlus – Compress Images to Exact KB or MB Online',
+  defaultDescription:
+    'Free browser-based image compressor to reduce JPG, PNG, WebP, SVG, and AVIF file size to an exact target KB or MB without uploading images to any server.',
+  ogImagePath: '/web-app-manifest-512x512.png',
+  supportEmail: 'support@imagecompressplus.com',
+  googleSiteVerification,
+  adsense: {
+    // Automatically enabled when PUBLIC_ADSENSE_PUBLISHER_ID is set, or set enabled: true + publisherId directly.
+    enabled: adsensePublisherId.length > 0,
+    publisherId: adsensePublisherId,
+    showPlaceholdersInDev: false,
+    // Map slot keys to real numeric AdSense ad-unit IDs once approved (e.g. { 'home-below-workbench': '1234567890' }).
+    // When empty, Google AdSense Auto Ads still run via the <head> script without emitting invalid ad-unit tags.
+    slotIds: {} as Record<string, string>,
+  },
+  analytics: {
+    // Automatically enabled when PUBLIC_GA_MEASUREMENT_ID (e.g. G-XXXXXXXXXX) is set.
+    enabled: gaMeasurementId.length > 0,
+    measurementId: gaMeasurementId,
+    requireConsent: true,
+  },
+} as const;
+
+export const TARGET_SIZE_PRESETS_KB = [
+  10, 20, 25, 30, 40, 50, 60, 75, 80, 90, 100, 120, 150, 200, 250, 300, 400, 500, 600, 800, 1024,
+] as const;
+
+export function formatPresetLabel(kb: number): string {
+  return kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`;
+}
+
+export function formatPresetSlug(kb: number): string {
+  return kb >= 1024 ? `/compress-image-to-${kb / 1024}mb` : `/compress-image-to-${kb}kb`;
+}

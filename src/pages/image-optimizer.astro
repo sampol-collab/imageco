@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CompressorWorkbench from '../components/CompressorWorkbench';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_CONFIG } from '../config/site';
+import { buildBreadcrumbSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
+
+const title = 'Image Optimizer for Web — Reduce File Size & Keep Clarity';
+const description =
+  'Optimize JPG, PNG, and WebP images for websites in your browser. Strip hidden EXIF metadata, cap oversized widths, and preview Before/After clarity.';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Image Optimizer', url: '/image-optimizer' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildSoftwareAppSchema({
+    name: 'ImageCompressPlus Web Image Optimizer',
+    description,
+    url: `${SITE_CONFIG.domain}/image-optimizer`,
+  }),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/image-optimizer" structuredData={schemas}>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-8">
+    <div>
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Web Image Optimizer
+      </h1>
+      <p class="mt-2 text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl">
+        Eliminate bloated camera metadata, downscale unnecessarily huge dimensions above 1920px,
+        and encode at balanced 82% perceptual quality for faster page loads.
+      </p>
+    </div>
+
+    <CompressorWorkbench
+      client:load
+      initialMode="optimize-web"
+      initialOutputFormat="image/webp"
+      headingHint="Web Optimization Preset"
+    />
+
+    <AdSlot slotName="optimizer-below-tool" format="leaderboard" />
+
+    <section class="max-w-4xl space-y-5 pt-4">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Lossy vs. Lossless Optimization Explained
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Lossless optimization</strong> strips redundant headers and compresses pixel blocks
+        without altering decoded color values—ideal for logos and UI graphics in PNG.
+        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Lossy optimization</strong> (JPG and lossy WebP) removes subtle high-frequency noise
+        imperceptible to human vision, shrinking web photographs by 60%–85% for dramatic Core Web
+        Vitals gains.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

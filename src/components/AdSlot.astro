@@ -1,0 +1,59 @@
+---
+import { SITE_CONFIG } from '../config/site';
+
+interface Props {
+  slotName: string;
+  format?: 'leaderboard' | 'rectangle' | 'in-article';
+  className?: string;
+}
+
+const { slotName, format = 'leaderboard', className = '' } = Astro.props;
+
+const heightClass =
+  format === 'rectangle'
+    ? 'min-h-[250px]'
+    : format === 'in-article'
+      ? 'min-h-[120px]'
+      : 'min-h-[90px] sm:min-h-[100px]';
+
+const numericSlotId = SITE_CONFIG.adsense.slotIds[slotName];
+const canRenderManualAd =
+  SITE_CONFIG.adsense.enabled &&
+  SITE_CONFIG.adsense.publisherId.length > 0 &&
+  Boolean(numericSlotId);
+const showSlot = canRenderManualAd || SITE_CONFIG.adsense.showPlaceholdersInDev;
+---
+
+{showSlot && (
+  <aside
+    aria-label="Advertisement"
+    data-ad-slot={slotName}
+    class={`my-8 mx-auto max-w-[1200px] px-6 ${className}`}
+  >
+    <div
+      class={`w-full ${heightClass} rounded-xl border border-dashed border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4]/70 dark:bg-[#1C1917]/70 flex flex-col items-center justify-center px-4 py-3 text-center`}
+    >
+      <span class="text-[11px] font-medium uppercase tracking-wide text-[#78716C] dark:text-[#A8A29E]">
+        Advertisement · {slotName}
+      </span>
+      {canRenderManualAd ? (
+        <>
+          <ins
+            class="adsbygoogle block w-full"
+            data-ad-client={SITE_CONFIG.adsense.publisherId}
+            data-ad-slot={numericSlotId}
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          />
+          <script is:inline>
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </>
+      ) : (
+        <span class="text-xs text-[#78716C] dark:text-[#A8A29E] mt-0.5">
+          Reserved responsive placement ({format === 'rectangle' ? '336×280 / fluid' : '728×90 / responsive'}) to prevent layout shift
+        </span>
+      )}
+    </div>
+  </aside>
+)}

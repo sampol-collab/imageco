@@ -1,0 +1,6 @@
+{
+  "name": "ImageCompressPlus",
+  "description": "Free browser-based image compressor to shrink JPG, PNG, and WebP files to an exact target KB or MB size without uploading to any server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

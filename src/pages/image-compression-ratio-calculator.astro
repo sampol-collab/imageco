@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CompressionRatioCalculator from '../components/CompressionRatioCalculator';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_CONFIG } from '../config/site';
+import { getExtensionsUi } from '../i18n/extensionsUi';
+import {
+  buildBreadcrumbSchema,
+  buildFAQPageSchema,
+  buildSoftwareAppSchema,
+} from '../lib/seo/structuredData';
+
+const pageCopy = getExtensionsUi('en').calculatorPage;
+const canonicalPath = '/image-compression-ratio-calculator';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: pageCopy.breadcrumb, url: canonicalPath },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildSoftwareAppSchema({
+    name: pageCopy.softwareName,
+    description: pageCopy.description,
+    url: `${SITE_CONFIG.domain}${canonicalPath}`,
+    inLanguage: 'en',
+  }),
+  buildFAQPageSchema(pageCopy.faqs, 'en'),
+];
+---
+
+<BaseLayout
+  title={pageCopy.title}
+  description={pageCopy.description}
+  canonicalPath={canonicalPath}
+  structuredData={schemas}
+>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-10">
+    <div class="space-y-3">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.h1}
+      </h1>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl leading-relaxed">
+        {pageCopy.intro}
+      </p>
+    </div>
+
+    <CompressionRatioCalculator client:load locale="en" />
+
+    <AdSlot slotName="calculator-below-tool" format="leaderboard" />
+
+    <section class="max-w-4xl space-y-3">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.formulaHeading}
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        {pageCopy.formulaBody}
+      </p>
+    </section>
+
+    <section class="max-w-4xl space-y-4">
+      <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.benchmarksHeading}
+      </h2>
+      <div class="overflow-x-auto border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#FAFAF9] dark:bg-[#1C1917]">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#F5F5F4] dark:bg-[#292524] border-b border-[#D6D3D1] dark:border-[#3F3A36] text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
+            <tr>
+              {pageCopy.tableHeaders.map((h) => (
+                <th class="py-3 px-4">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] text-[#57534E] dark:text-[#A8A29E]">
+            {pageCopy.tableRows.map((row) => (
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{row[0]}</td>
+                <td class="py-3 px-4 font-mono tabular-nums">{row[1]}</td>
+                <td class="py-3 px-4 font-mono tabular-nums">{row[2]}</td>
+                <td class="py-3 px-4">{row[3]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-4xl space-y-4">
+      <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.faqHeading}
+      </h2>
+      <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+        {pageCopy.faqs.map((faq) => (
+          <details class="group p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
+              <span>{faq.q}</span>
+              <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

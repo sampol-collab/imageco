@@ -1,0 +1,210 @@
+---
+import {
+  SUPPORTED_LOCALES,
+  localizePath,
+  type LocaleCode,
+} from '../i18n/locales';
+import { getUi } from '../i18n/ui';
+import { getExtensionsUi } from '../i18n/extensionsUi';
+
+interface Props {
+  locale?: LocaleCode;
+  basePath?: string;
+}
+
+const { locale = 'en', basePath = '/' } = Astro.props;
+const ui = getUi(locale).header;
+const extUi = getExtensionsUi(locale);
+const currentPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+
+const navLinks = [
+  { href: localizePath('/compress-image-to-100kb', locale), base: '/compress-image-to-100kb', label: ui.compressToKb },
+  { href: localizePath('/bulk-image-compressor', locale), base: '/bulk-image-compressor', label: ui.bulkCompressor },
+  { href: localizePath('/image-resizer', locale), base: '/image-resizer', label: ui.imageResizer },
+  { href: localizePath('/compress-jpg', locale), base: '/compress-jpg', label: ui.formatsNav },
+  { href: localizePath('/guides', locale), base: '/guides', label: ui.guides },
+];
+
+const homeHref = localizePath('/', locale);
+const ctaHref = `${homeHref === '/' ? '' : homeHref}/#compressor`;
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 bg-[#FAFAF9]/90 dark:bg-[#141210]/90 backdrop-blur-md border-b border-[#D6D3D1] dark:border-[#3F3A36] transition-colors duration-150"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 lg:gap-6">
+    {/* Zone 1: Brand mark & wordmark */}
+    <a
+      href={homeHref}
+      class="inline-flex items-center gap-2 text-lg sm:text-xl font-display font-bold tracking-tight text-[#1C1917] dark:text-[#F5F5F4] whitespace-nowrap shrink-0 hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors duration-150"
+    >
+      <img
+        src="/favicon-96x96.png"
+        alt="ImageCompressPlus logo"
+        width="28"
+        height="28"
+        class="w-7 h-7 rounded-md shrink-0"
+      />
+      <span>ImageCompressPlus</span>
+    </a>
+
+    {/* Zone 2: Clean single-line text nav links (desktop lg+) */}
+    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E]">
+      {navLinks.map((link) => {
+        const isActive =
+          currentPath === link.href ||
+          (link.base === '/guides' && currentPath.startsWith(localizePath('/guides', locale)));
+        return (
+          <a
+            href={link.href}
+            class={`whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#1C1917] dark:hover:text-[#F5F5F4] hover:underline underline-offset-4 ${
+              isActive
+                ? 'text-[#C2410C] dark:text-[#FB923C] underline underline-offset-4'
+                : ''
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    {/* Zone 3: Language Switcher + Theme Toggle + Single Primary Action + Mobile/Tablet Menu Toggle */}
+    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <div class="hidden sm:inline-flex items-center">
+        <label for="lang-switcher-desktop" class="sr-only">{ui.switchLanguage}</label>
+        <select
+          id="lang-switcher-desktop"
+          data-lang-switcher="true"
+          aria-label={ui.switchLanguage}
+          class="h-9 max-w-[140px] px-2.5 text-xs font-semibold rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4] hover:bg-[#E7E5E4] dark:hover:bg-[#292524] transition-colors cursor-pointer"
+        >
+          {SUPPORTED_LOCALES.map((loc) => (
+            <option
+              value={localizePath(basePath, loc.code)}
+              selected={loc.code === locale}
+              lang={loc.bcp47}
+            >
+              {loc.shortLabel} · {loc.nativeName}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        aria-label={ui.toggleDarkMode}
+        title={ui.toggleDarkMode}
+        class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] text-[#57534E] dark:text-[#A8A29E] hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] transition-colors duration-150 shrink-0"
+      >
+        {/* Sun icon shown in dark mode */}
+        <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        {/* Moon icon shown in light mode */}
+        <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+
+      <a
+        href={ctaHref}
+        class="hidden sm:inline-flex items-center px-3.5 h-10 text-sm font-semibold rounded-lg ember-btn-primary whitespace-nowrap shrink-0"
+      >
+        {ui.ctaCompress}
+      </a>
+
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={ui.toggleMenu}
+        class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] text-[#1C1917] dark:text-[#F5F5F4] hover:bg-[#E7E5E4] dark:hover:bg-[#292524]"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  {/* Mobile & Tablet Navigation Drawer */}
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="lg:hidden border-t border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] px-4 sm:px-6 py-4 space-y-3"
+  >
+    <div class="sm:hidden pb-2 border-b border-[#D6D3D1] dark:border-[#3F3A36]">
+      <label for="lang-switcher-mobile" class="block text-xs font-semibold text-[#78716C] dark:text-[#A8A29E] mb-1">
+        {ui.switchLanguage}
+      </label>
+      <select
+        id="lang-switcher-mobile"
+        data-lang-switcher="true"
+        class="w-full h-9 px-3 text-sm font-semibold rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4]"
+      >
+        {SUPPORTED_LOCALES.map((loc) => (
+          <option
+            value={localizePath(basePath, loc.code)}
+            selected={loc.code === locale}
+            lang={loc.bcp47}
+          >
+            {loc.nativeName} ({loc.shortLabel})
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <nav aria-label="Mobile Navigation" class="grid grid-cols-1 gap-1 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E]">
+      <a href={localizePath('/', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerCompressor}</a>
+      <a href={localizePath('/compress-image-to-50kb', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawer50kb}</a>
+      <a href={localizePath('/compress-image-to-100kb', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawer100kb}</a>
+      <a href={localizePath('/bulk-image-compressor', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerBulk}</a>
+      <a href={localizePath('/image-resizer', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerResizer}</a>
+      <a href={localizePath('/image-optimizer', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerOptimizer}</a>
+      <a href={localizePath('/compress-jpg', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerJpg}</a>
+      <a href={localizePath('/compress-png', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerPng}</a>
+      <a href={localizePath('/compress-webp', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerWebp}</a>
+      <a href={localizePath('/compress-svg', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{extUi.navSvgOptimizer}</a>
+      <a href={localizePath('/image-compression-ratio-calculator', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{extUi.navRatioCalculator}</a>
+      <a href={localizePath('/guides', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerGuides}</a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('mobile-nav-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (btn && drawer) {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        drawer.hidden = expanded;
+      });
+    }
+
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('icp-theme', isDark ? 'dark' : 'light');
+        } catch {}
+      });
+    }
+
+    document.querySelectorAll('[data-lang-switcher="true"]').forEach((selectEl) => {
+      selectEl.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target && target.value) {
+          window.location.href = target.value;
+        }
+      });
+    });
+  })();
+</script>
