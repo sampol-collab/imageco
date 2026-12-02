@@ -74,16 +74,17 @@ const schemas = [
   {/* Hero & Immediately Accessible Compression Tool */}
   <section class="border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] pt-8 pb-12 sm:pt-10 sm:pb-14">
     <div class="max-w-[1200px] mx-auto px-6 space-y-6">
-      <div class="max-w-3xl space-y-3">
+      <div class="max-w-4xl mx-auto text-center space-y-3">
         <p class="text-[11px] font-semibold uppercase tracking-wide text-[#C2410C] dark:text-[#FB923C]">
-          Browser-Only Image Compression · No Server Uploads · No Watermarks
+          Free Online Image Compressor · Compress Images to Target KB · No Watermarks
         </p>
         <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-[1.12]">
-          Compress Images to Exact KB or MB Without Uploading
+          Free Online Image Compressor – Reduce Image to KB
         </h1>
-        <p class="text-base sm:text-lg text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
-          Shrink JPG, JPEG, PNG, and WebP files to a specific target file size directly inside your
-          browser. Transparent quality feedback, batch ZIP export, and instant Before/After preview.
+        <p class="text-base sm:text-lg text-[#57534E] dark:text-[#A8A29E] leading-relaxed max-w-3xl mx-auto">
+          Compress JPG, JPEG, PNG, and WebP images to your desired KB size directly in your browser.
+          Get instant before-and-after previews, clear image quality feedback, batch compression, and
+          convenient ZIP downloads.
         </p>
       </div>
 
@@ -91,8 +92,8 @@ const schemas = [
       <CompressorWorkbench client:load initialMode="target-size" initialTargetKb={100} />
 
       {/* Direct Target-Size Shortcut Links */}
-      <div class="pt-1">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
+      <div class="pt-2 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
           <span class="font-semibold text-[#57534E] dark:text-[#A8A29E] mr-1">Target Size Pages:</span>
           {TARGET_SIZE_PRESETS_KB.map((kb) => (
             <a
@@ -112,29 +113,29 @@ const schemas = [
 
   {/* Key Benefits */}
   <section class="max-w-[1200px] mx-auto px-6 py-10">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl p-6 bg-[#F5F5F4] dark:bg-[#1C1917]">
-      <div class="space-y-1.5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] p-5 space-y-1.5">
         <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Target-Size Precision</h2>
         <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
           Pick 20KB, 50KB, 100KB, 1MB, or any custom size. Iterative optimization finds the highest
           clarity that fits your limit.
         </p>
       </div>
-      <div class="space-y-1.5">
+      <div class="rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] p-5 space-y-1.5">
         <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">100% Private by Design</h2>
         <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
           Zero backend upload APIs. Passports, signatures, and client assets stay inside your own
           browser memory from start to finish.
         </p>
       </div>
-      <div class="space-y-1.5">
+      <div class="rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] p-5 space-y-1.5">
         <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Honest Quality Feedback</h2>
         <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
           We clearly report whether a target was achieved, approximated, or unachievable at good
           quality—never fake success metrics.
         </p>
       </div>
-      <div class="space-y-1.5">
+      <div class="rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] p-5 space-y-1.5">
         <h2 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Free &amp; No Registration</h2>
         <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
           No account sign-ups, no daily upload quotas, and no watermarks. Process single files or
@@ -145,9 +146,9 @@ const schemas = [
   </section>
 
   {/* How to Compress Images (AEO Step-by-Step) */}
-  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-      <div class="lg:col-span-5 space-y-3">
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-2xl space-y-2">
         <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-tight">
           How to Compress Images to an Exact File Size
         </h2>
@@ -155,125 +156,103 @@ const schemas = [
           Instead of guessing a random quality percentage and checking file properties repeatedly,
           let the browser engine converge on your byte budget automatically.
         </p>
-        <div class="pt-2">
-          <a
-            href="/compress-image"
-            class="text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4"
-          >
-            Explore detailed quality controls &rarr;
-          </a>
-        </div>
       </div>
-
-      <ol class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
-          <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">01. Select Images</span>
-          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Drop JPG, PNG, or WebP Files</h3>
-          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
-            Upload one photo or a full batch. Magic-byte validation verifies real file headers
-            instantly in your browser.
-          </p>
-        </li>
-        <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
-          <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">02. Set Target KB / MB</span>
-          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Choose Preset or Custom Size</h3>
-          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
-            Use one global limit (e.g., 100 KB) or set individual targets per image inside the queue.
-          </p>
-        </li>
-        <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
-          <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">03. Iterative Search</span>
-          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Smart Quality &amp; Scaling</h3>
-          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
-            Web Workers binary-search quality first and only scale pixel dimensions if needed to
-            protect visual sharpness.
-          </p>
-        </li>
-        <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
-          <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">04. Inspect &amp; Save</span>
-          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Compare &amp; Download ZIP</h3>
-          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
-            Check the Before/After split slider, review exact byte savings, and download individual
-            images or a local ZIP.
-          </p>
-        </li>
-      </ol>
+      <a
+        href="/compress-image"
+        class="text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+      >
+        Explore detailed quality controls &rarr;
+      </a>
     </div>
+
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+        <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">01. Select Images</span>
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Drop JPG, PNG, or WebP Files</h3>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Upload one photo or a full batch. Magic-byte validation verifies real file headers
+          instantly in your browser.
+        </p>
+      </li>
+      <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+        <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">02. Set Target KB / MB</span>
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Choose Preset or Custom Size</h3>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Use one global limit (e.g., 100 KB) or set individual targets per image inside the queue.
+        </p>
+      </li>
+      <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+        <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">03. Iterative Search</span>
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Smart Quality &amp; Scaling</h3>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Web Workers binary-search quality first and only scale pixel dimensions if needed to
+          protect visual sharpness.
+        </p>
+      </li>
+      <li class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-1.5">
+        <span class="text-xs font-mono font-semibold text-[#C2410C] dark:text-[#FB923C]">04. Inspect &amp; Save</span>
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Compare &amp; Download ZIP</h3>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Check the Before/After split slider, review exact byte savings, and download individual
+          images or a local ZIP.
+        </p>
+      </li>
+    </ol>
   </section>
 
-  {/* Supported Formats */}
-  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
-    <div class="space-y-6">
-      <div class="max-w-2xl space-y-2">
-        <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
-          Supported Formats &amp; Format-Specific Compression
-        </h2>
-        <p class="text-base text-[#57534E] dark:text-[#A8A29E]">
-          We never silently convert your files behind the scenes. Each supported format uses
-          tailored browser encoding rules.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          {
-            href: '/compress-jpg',
-            title: 'JPG Compressor',
-            desc: 'Iterative lossy quality tuning ideal for camera photos, portraits, and strict portal forms.',
-          },
-          {
-            href: '/compress-jpeg',
-            title: 'JPEG Compressor',
-            desc: 'Identical ISO JPEG codec support for .jpeg files with EXIF metadata stripping.',
-          },
-          {
-            href: '/compress-png',
-            title: 'PNG Compressor',
-            desc: 'Lossless preservation with optional palette optimization and scaling while keeping alpha transparency.',
-          },
-          {
-            href: '/compress-webp',
-            title: 'WebP Compressor',
-            desc: 'Modern web codec delivering 25%–35% smaller files than JPG plus transparency support.',
-          },
-        ].map((card) => (
-          <a
-            href={card.href}
-            class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] hover:border-[#C2410C] hover:shadow-[0_4px_16px_rgba(28,25,23,0.06)] transition-all duration-150 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2 block"
-          >
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{card.title}</h3>
-              <span class="text-xs font-mono text-[#16A34A] dark:text-[#4ADE80] font-semibold">Supported</span>
-            </div>
-            <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{card.desc}</p>
-          </a>
-        ))}
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
-        <a href="/compress-svg" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#1C1917] dark:text-[#F5F5F4] font-semibold transition-colors">SVG Optimizer</a>
-        <a href="/compress-avif" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#1C1917] dark:text-[#F5F5F4] font-semibold transition-colors">AVIF Compressor</a>
-        <a href="/compress-bmp" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#57534E] dark:text-[#A8A29E] font-semibold transition-colors">BMP Converter</a>
-        <a href="/compress-gif" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#57534E] dark:text-[#A8A29E] font-semibold transition-colors">GIF Guide &amp; Static Convert</a>
-        <a href="/image-compression-ratio-calculator" class="px-3 py-1.5 rounded-lg border border-[#C2410C]/40 bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] font-semibold transition-colors">Compression Ratio Calculator &rarr;</a>
-      </div>
-
-      <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
-        Additional format support: SVG XML optimization, AVIF encoding (with WebP fallback),
-        uncompressed BMP conversion, and static single-frame GIF conversion run locally in your
-        browser. Animated multi-frame GIFs, desktop raw HEIC, and archival TIFF scans are detected
-        with honest conversion guidance.
+  {/* Supported Formats & Companion Tools */}
+  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60 space-y-6">
+    <div class="max-w-2xl space-y-2">
+      <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Supported Formats &amp; Dedicated Tools
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E]">
+        We never silently convert your files behind the scenes. Each supported format uses tailored
+        browser encoding rules alongside bulk and resizing tools.
       </p>
     </div>
-  </section>
 
-  {/* Batch Processing & Image Resizer Split */}
-  <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="p-6 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-3">
-        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {[
+        {
+          href: '/compress-jpg',
+          title: 'JPG Compressor',
+          desc: 'Iterative lossy quality tuning ideal for camera photos, portraits, and strict portal forms.',
+        },
+        {
+          href: '/compress-jpeg',
+          title: 'JPEG Compressor',
+          desc: 'Identical ISO JPEG codec support for .jpeg files with EXIF metadata stripping.',
+        },
+        {
+          href: '/compress-png',
+          title: 'PNG Compressor',
+          desc: 'Lossless preservation with optional palette optimization and scaling while keeping alpha transparency.',
+        },
+        {
+          href: '/compress-webp',
+          title: 'WebP Compressor',
+          desc: 'Modern web codec delivering 25%–35% smaller files than JPG plus transparency support.',
+        },
+      ].map((card) => (
+        <a
+          href={card.href}
+          class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] hover:border-[#C2410C] hover:shadow-[0_4px_16px_rgba(28,25,23,0.06)] transition-all duration-150 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2 block"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{card.title}</h3>
+            <span class="text-xs font-mono text-[#16A34A] dark:text-[#4ADE80] font-semibold">Supported</span>
+          </div>
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{card.desc}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2.5">
+        <h3 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
           Batch Image Compression with ZIP Export
-        </h2>
+        </h3>
         <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
           Need to optimize 20 product photos or multiple application documents at once? Queue them
           together, assign either one global target size or individual KB limits per image, and
@@ -287,10 +266,10 @@ const schemas = [
         </a>
       </div>
 
-      <div class="p-6 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-3">
-        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+      <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2.5">
+        <h3 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
           Dedicated Image Resizer &amp; Dimension Tool
-        </h2>
+        </h3>
         <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
           Resize JPG, PNG, and WebP images by exact pixel width and height, percentage scaling, or
           social/web presets while locking aspect ratio and optionally combining compression.
@@ -303,6 +282,21 @@ const schemas = [
         </a>
       </div>
     </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
+      <a href="/compress-svg" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#1C1917] dark:text-[#F5F5F4] font-semibold transition-colors">SVG Optimizer</a>
+      <a href="/compress-avif" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#1C1917] dark:text-[#F5F5F4] font-semibold transition-colors">AVIF Compressor</a>
+      <a href="/compress-bmp" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#57534E] dark:text-[#A8A29E] font-semibold transition-colors">BMP Converter</a>
+      <a href="/compress-gif" class="px-3 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#57534E] dark:text-[#A8A29E] font-semibold transition-colors">GIF Guide &amp; Static Convert</a>
+      <a href="/image-compression-ratio-calculator" class="px-3 py-1.5 rounded-lg border border-[#C2410C]/40 bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] font-semibold transition-colors">Compression Ratio Calculator &rarr;</a>
+    </div>
+
+    <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+      Additional format support: SVG XML optimization, AVIF encoding (with WebP fallback),
+      uncompressed BMP conversion, and static single-frame GIF conversion run locally in your
+      browser. Animated multi-frame GIFs, desktop raw HEIC, and archival TIFF scans are detected
+      with honest conversion guidance.
+    </p>
   </section>
 
   {/* Separated AdSense Mid-Content Slot */}
@@ -375,7 +369,7 @@ const schemas = [
 
   {/* AEO Frequently Asked Questions */}
   <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
-    <div class="max-w-3xl space-y-6">
+    <div class="max-w-4xl space-y-6">
       <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
         Frequently Asked Questions
       </h2>

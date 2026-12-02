@@ -59,7 +59,9 @@ const extraFontUrl = localeConfig.googleFontParam
   ? `https://fonts.googleapis.com/css2?${localeConfig.googleFontParam}&display=swap`
   : null;
 
-const hasGa4 = SITE_CONFIG.analytics.enabled && SITE_CONFIG.analytics.measurementId.length > 0;
+const googleTagId = SITE_CONFIG.analytics.measurementId;
+const hasGa4 = SITE_CONFIG.analytics.enabled && googleTagId.length > 0;
+const isGtmContainer = googleTagId.startsWith('GTM-');
 const hasAdSense = SITE_CONFIG.adsense.enabled && SITE_CONFIG.adsense.publisherId.length > 0;
 const needsConsentMode = hasGa4 || hasAdSense;
 ---
@@ -69,6 +71,62 @@ const needsConsentMode = hasGa4 || hasAdSense;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    {/* Google Consent Mode v2 + Google Tag (placed at the top of <head> as recommended) */}
+    {needsConsentMode && (
+      <script is:inline define:vars={{ requireConsent: SITE_CONFIG.analytics.requireConsent }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        let savedChoice = null;
+        try {
+          savedChoice = localStorage.getItem('icp-consent-choice');
+        } catch {}
+        const granted = savedChoice === 'granted' || (!savedChoice && !requireConsent);
+        gtag('consent', 'default', {
+          ad_storage: granted ? 'granted' : 'denied',
+          ad_user_data: granted ? 'granted' : 'denied',
+          ad_personalization: granted ? 'granted' : 'denied',
+          analytics_storage: granted ? 'granted' : 'denied',
+          wait_for_update: 500,
+        });
+      </script>
+    )}
+
+    {hasGa4 && isGtmContainer && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId}`} />
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          window.gtag = window.gtag || gtag;
+          gtag('js', new Date());
+        </script>
+      </>
+    )}
+
+    {hasGa4 && !isGtmContainer && (
+      <>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`}
+        />
+        <script is:inline define:vars={{ gaId: googleTagId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          window.gtag = window.gtag || gtag;
+          window.gtag('js', new Date());
+          window.gtag('config', gaId, { anonymize_ip: true });
+        </script>
+      </>
+    )}
+
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
@@ -145,44 +203,6 @@ const needsConsentMode = hasGa4 || hasAdSense;
     {allSchemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
-
-    {/* Google Consent Mode v2 + GA4 Analytics (only emitted when configured) */}
-    {needsConsentMode && (
-      <script is:inline define:vars={{ requireConsent: SITE_CONFIG.analytics.requireConsent }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-          window.dataLayer.push(arguments);
-        }
-        window.gtag = gtag;
-        let savedChoice = null;
-        try {
-          savedChoice = localStorage.getItem('icp-consent-choice');
-        } catch {}
-        const granted = savedChoice === 'granted' || (!savedChoice && !requireConsent);
-        gtag('consent', 'default', {
-          ad_storage: granted ? 'granted' : 'denied',
-          ad_user_data: granted ? 'granted' : 'denied',
-          ad_personalization: granted ? 'granted' : 'denied',
-          analytics_storage: granted ? 'granted' : 'denied',
-          wait_for_update: 500,
-        });
-      </script>
-    )}
-
-    {hasGa4 && (
-      <>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.analytics.measurementId}`}
-        />
-        <script is:inline define:vars={{ gaId: SITE_CONFIG.analytics.measurementId }}>
-          window.dataLayer = window.dataLayer || [];
-          window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-          window.gtag('js', new Date());
-          window.gtag('config', gaId, { anonymize_ip: true });
-        </script>
-      </>
-    )}
 
     {hasAdSense && (
       <script

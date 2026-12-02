@@ -1,4 +1,4 @@
-const gaMeasurementId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '').trim();
+const gaMeasurementId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '').trim() || 'GTM-NDHF8HLF';
 const adsensePublisherId = (import.meta.env.PUBLIC_ADSENSE_PUBLISHER_ID ?? '').trim();
 const googleSiteVerification = (import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ?? '').trim();
 
@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
     slotIds: {} as Record<string, string>,
   },
   analytics: {
-    // Automatically enabled when PUBLIC_GA_MEASUREMENT_ID (e.g. G-XXXXXXXXXX) is set.
+    // Uses PUBLIC_GA_MEASUREMENT_ID if provided, otherwise defaults to the configured Google Tag container (GTM-NDHF8HLF).
     enabled: gaMeasurementId.length > 0,
     measurementId: gaMeasurementId,
     requireConsent: true,

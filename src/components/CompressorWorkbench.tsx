@@ -481,320 +481,8 @@ export default function CompressorWorkbench({
       aria-label="Image Compression Workbench"
       className="bg-[#F5F5F4] dark:bg-[#1C1917] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl overflow-hidden transition-colors duration-150"
     >
-      {/* Top Workbench Toolbar: Ember Studio Horizontal Underline Tabs + Direct Bulk Link */}
-      <div className="px-4 sm:px-6 border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Compression Mode">
-          {(
-            [
-              { id: 'target-size', label: ui.tabTargetSize },
-              { id: 'quality', label: ui.tabQuality },
-              { id: 'optimize-web', label: ui.tabOptimizeWeb },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={mode === tab.id}
-              onClick={() => setMode(tab.id)}
-              className={`px-3.5 py-3 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 ${
-                mode === tab.id
-                  ? 'border-[#C2410C] text-[#C2410C] dark:text-[#FB923C]'
-                  : 'border-transparent text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] hover:bg-[#E7E5E4]/50 dark:hover:bg-[#292524]/50'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 pb-2.5 lg:pb-0 text-xs text-[#78716C] dark:text-[#A8A29E]">
-          <span>{extUi.supportedFormatsBadge}</span>
-          <span aria-hidden="true">·</span>
-          <span>{ui.browserSideBadge}</span>
-          {headingHint && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{headingHint}</span>
-            </>
-          )}
-          {!isBulkPage && (
-            <>
-              <span aria-hidden="true">·</span>
-              <a
-                href={localizePath('/bulk-image-compressor', locale)}
-                className="inline-flex items-center gap-1 font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline whitespace-nowrap"
-              >
-                {ui.bulkLink}
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Controls Panel */}
-      <div className="px-4 sm:px-6 py-5 border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-5">
-        {mode === 'target-size' && (
-          <div className="space-y-4">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-2 flex-1">
-                <label
-                  htmlFor="target-size-input"
-                  className="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]"
-                >
-                  {ui.targetFileSize}
-                </label>
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="inline-flex items-center border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] overflow-hidden focus-within:border-[#C2410C] focus-within:shadow-[0_0_0_3px_rgba(194,65,12,0.14)]">
-                    <input
-                      id="target-size-input"
-                      type="number"
-                      min={2}
-                      max={targetUnit === 'MB' ? 50 : 51200}
-                      step={targetUnit === 'MB' ? 0.1 : 5}
-                      value={targetValue}
-                      onChange={(e) => setTargetValue(Math.max(1, Number(e.target.value)))}
-                      className="w-24 px-3 h-10 text-base font-mono tabular-nums bg-transparent text-[#1C1917] dark:text-[#F5F5F4] focus:outline-none"
-                    />
-                    <div className="flex border-l border-[#D6D3D1] dark:border-[#44403C] bg-[#E7E5E4]/60 dark:bg-[#1C1917]">
-                      {(['KB', 'MB'] as const).map((unit) => (
-                        <button
-                          key={unit}
-                          type="button"
-                          onClick={() => {
-                            if (unit === targetUnit) return;
-                            if (unit === 'MB') {
-                              setTargetValue(Number((targetValue / 1024).toFixed(2)) || 1);
-                            } else {
-                              setTargetValue(Math.round(targetValue * 1024));
-                            }
-                            setTargetUnit(unit);
-                          }}
-                          className={`px-3 h-10 text-xs font-semibold transition-colors ${
-                            targetUnit === unit
-                              ? 'bg-[#C2410C] text-[#FAFAF9]'
-                              : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
-                          }`}
-                        >
-                          {unit}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Strategy Toggle */}
-                  <div className="inline-flex items-center p-1 bg-[#E7E5E4] dark:bg-[#292524] border border-[#D6D3D1] dark:border-[#44403C] rounded-lg">
-                    <button
-                      type="button"
-                      onClick={() => setTargetStrategy('below')}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                        targetStrategy === 'below'
-                          ? 'bg-[#FAFAF9] dark:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4]'
-                          : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
-                      }`}
-                    >
-                      {ui.belowLimit}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setTargetStrategy('closest')}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                        targetStrategy === 'closest'
-                          ? 'bg-[#FAFAF9] dark:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4]'
-                          : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
-                      }`}
-                    >
-                      {ui.closestSize}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Output Format Selector */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="output-format-select"
-                  className="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]"
-                >
-                  {ui.outputFormat}
-                </label>
-                <select
-                  id="output-format-select"
-                  value={outputFormat}
-                  onChange={(e) => setOutputFormat(e.target.value as OutputFormatOption)}
-                  className="px-3 h-10 text-sm border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] ember-input-focus"
-                >
-                  <option value="original">{ui.keepOriginal}</option>
-                  <option value="image/jpeg">{ui.convertJpg}</option>
-                  <option value="image/webp">{ui.convertWebpSmallest}</option>
-                  <option value="image/avif">{extUi.convertAvif}</option>
-                  <option value="image/png">{ui.keepConvertPng}</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Target-Size Preset Chips */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
-                  {ui.quickTargetPresets} {syncPresetNavigation ? ui.updatesUrlHint : ''}
-                </span>
-                <select
-                  aria-label={ui.allPresetsPlaceholder}
-                  value={
-                    TARGET_SIZE_PRESETS_KB.includes(
-                      activePresetKb as (typeof TARGET_SIZE_PRESETS_KB)[number],
-                    )
-                      ? String(activePresetKb)
-                      : ''
-                  }
-                  onChange={(e) => {
-                    if (e.target.value) handleSelectPreset(Number(e.target.value));
-                  }}
-                  className="text-xs border border-[#D6D3D1] dark:border-[#44403C] rounded-lg px-2.5 py-1.5 bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4]"
-                >
-                  <option value="">{ui.allPresetsPlaceholder}</option>
-                  {TARGET_SIZE_PRESETS_KB.map((kb) => (
-                    <option key={kb} value={kb}>
-                      {formatPresetLabel(kb)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {FEATURED_PRESETS_KB.map((kb) => {
-                  const isActive = activePresetKb === kb;
-                  return (
-                    <button
-                      key={kb}
-                      type="button"
-                      onClick={() => handleSelectPreset(kb)}
-                      className={`px-3.5 py-1.5 text-xs font-mono tabular-nums font-semibold rounded-full border transition-colors duration-150 whitespace-nowrap ${
-                        isActive
-                          ? 'bg-[#C2410C] border-[#C2410C] text-[#FAFAF9]'
-                          : 'bg-[#E7E5E4]/70 dark:bg-[#292524] border-[#D6D3D1] dark:border-[#44403C] text-[#57534E] dark:text-[#A8A29E] hover:bg-[#E7E5E4] dark:hover:bg-[#3F3A36] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
-                      }`}
-                    >
-                      {formatPresetLabel(kb)}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Honest Scaling & PNG Options */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs text-[#57534E] dark:text-[#A8A29E]">
-              <label className="inline-flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={allowDimensionScaling}
-                  onChange={(e) => setAllowDimensionScaling(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#D6D3D1] dark:border-[#44403C] accent-[#C2410C]"
-                />
-                <span>{ui.allowDimensionScaling}</span>
-              </label>
-
-              <label className="inline-flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={allowPngPalette}
-                  onChange={(e) => setAllowPngPalette(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#D6D3D1] dark:border-[#44403C] accent-[#C2410C]"
-                />
-                <span>{ui.optimizePngPalette}</span>
-              </label>
-            </div>
-          </div>
-        )}
-
-        {mode === 'quality' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="quality-range"
-                  className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] flex items-center gap-2"
-                >
-                  <SlidersHorizontal className="w-4 h-4 text-[#C2410C] dark:text-[#FB923C]" aria-hidden="true" />
-                  {ui.compressionQuality}
-                </label>
-                <span className="text-sm font-mono tabular-nums font-semibold text-[#C2410C] dark:text-[#FB923C]">
-                  {quality}%
-                </span>
-              </div>
-              <input
-                id="quality-range"
-                type="range"
-                min={10}
-                max={100}
-                value={quality}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="w-full accent-[#C2410C]"
-              />
-              <div className="flex justify-between text-xs text-[#78716C] dark:text-[#A8A29E]">
-                <span>{ui.smallestFile}</span>
-                <span>{ui.recommendedQuality}</span>
-                <span>{ui.maxQuality}</span>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label
-                htmlFor="quality-format-select"
-                className="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]"
-              >
-                {ui.outputFormat}
-              </label>
-              <select
-                id="quality-format-select"
-                value={outputFormat}
-                onChange={(e) => setOutputFormat(e.target.value as OutputFormatOption)}
-                className="w-full px-3 h-10 text-sm border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] ember-input-focus"
-              >
-                <option value="original">{ui.keepOriginal}</option>
-                <option value="image/jpeg">{ui.formatJpgLossy}</option>
-                <option value="image/webp">{ui.formatWebpModern}</option>
-                <option value="image/avif">{extUi.convertAvif}</option>
-                <option value="image/png">{ui.formatPngLossless}</option>
-              </select>
-            </div>
-          </div>
-        )}
-
-        {mode === 'optimize-web' && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <p className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">
-                {ui.webBalancedTitle}
-              </p>
-              <p className="text-xs text-[#57534E] dark:text-[#A8A29E] max-w-2xl">
-                {ui.webBalancedDesc}
-              </p>
-            </div>
-            <div className="shrink-0">
-              <label htmlFor="web-format-select" className="sr-only">
-                {ui.outputFormat}
-              </label>
-              <select
-                id="web-format-select"
-                value={outputFormat}
-                onChange={(e) => setOutputFormat(e.target.value as OutputFormatOption)}
-                className="px-3 h-10 text-sm border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] ember-input-focus"
-              >
-                <option value="original">{ui.keepOriginal}</option>
-                <option value="image/webp">{ui.convertWebpRecommended}</option>
-                <option value="image/avif">{extUi.convertAvif}</option>
-                <option value="image/jpeg">{ui.convertJpgOption}</option>
-                <option value="image/png">{ui.keepConvertPng}</option>
-              </select>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Dropzone */}
-      <div className="p-4 sm:p-6 bg-[#FAFAF9] dark:bg-[#141210]/40">
+      {/* Dropzone & Queue First */}
+      <div className="p-4 sm:p-6 bg-[#FAFAF9] dark:bg-[#141210]/40 border-b border-[#D6D3D1] dark:border-[#3F3A36]">
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -1242,6 +930,318 @@ export default function CompressorWorkbench({
                 );
               })}
             </ul>
+          </div>
+        )}
+      </div>
+
+      {/* Workbench Mode Tabs Toolbar */}
+      <div className="px-4 sm:px-6 border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Compression Mode">
+          {(
+            [
+              { id: 'target-size', label: ui.tabTargetSize },
+              { id: 'quality', label: ui.tabQuality },
+              { id: 'optimize-web', label: ui.tabOptimizeWeb },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={mode === tab.id}
+              onClick={() => setMode(tab.id)}
+              className={`px-3.5 py-3 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 ${
+                mode === tab.id
+                  ? 'border-[#C2410C] text-[#C2410C] dark:text-[#FB923C]'
+                  : 'border-transparent text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] hover:bg-[#E7E5E4]/50 dark:hover:bg-[#292524]/50'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 pb-2.5 lg:pb-0 text-xs text-[#78716C] dark:text-[#A8A29E]">
+          <span>{extUi.supportedFormatsBadge}</span>
+          <span aria-hidden="true">·</span>
+          <span>{ui.browserSideBadge}</span>
+          {headingHint && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{headingHint}</span>
+            </>
+          )}
+          {!isBulkPage && (
+            <>
+              <span aria-hidden="true">·</span>
+              <a
+                href={localizePath('/bulk-image-compressor', locale)}
+                className="inline-flex items-center gap-1 font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline whitespace-nowrap"
+              >
+                {ui.bulkLink}
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Controls Panel */}
+      <div className="px-4 sm:px-6 py-5 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-5">
+        {mode === 'target-size' && (
+          <div className="space-y-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-2 flex-1">
+                <label
+                  htmlFor="target-size-input"
+                  className="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]"
+                >
+                  {ui.targetFileSize}
+                </label>
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="inline-flex items-center border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] overflow-hidden focus-within:border-[#C2410C] focus-within:shadow-[0_0_0_3px_rgba(194,65,12,0.14)]">
+                    <input
+                      id="target-size-input"
+                      type="number"
+                      min={2}
+                      max={targetUnit === 'MB' ? 50 : 51200}
+                      step={targetUnit === 'MB' ? 0.1 : 5}
+                      value={targetValue}
+                      onChange={(e) => setTargetValue(Math.max(1, Number(e.target.value)))}
+                      className="w-24 px-3 h-10 text-base font-mono tabular-nums bg-transparent text-[#1C1917] dark:text-[#F5F5F4] focus:outline-none"
+                    />
+                    <div className="flex border-l border-[#D6D3D1] dark:border-[#44403C] bg-[#E7E5E4]/60 dark:bg-[#1C1917]">
+                      {(['KB', 'MB'] as const).map((unit) => (
+                        <button
+                          key={unit}
+                          type="button"
+                          onClick={() => {
+                            if (unit === targetUnit) return;
+                            if (unit === 'MB') {
+                              setTargetValue(Number((targetValue / 1024).toFixed(2)) || 1);
+                            } else {
+                              setTargetValue(Math.round(targetValue * 1024));
+                            }
+                            setTargetUnit(unit);
+                          }}
+                          className={`px-3 h-10 text-xs font-semibold transition-colors ${
+                            targetUnit === unit
+                              ? 'bg-[#C2410C] text-[#FAFAF9]'
+                              : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
+                          }`}
+                        >
+                          {unit}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Strategy Toggle */}
+                  <div className="inline-flex items-center p-1 bg-[#E7E5E4] dark:bg-[#292524] border border-[#D6D3D1] dark:border-[#44403C] rounded-lg">
+                    <button
+                      type="button"
+                      onClick={() => setTargetStrategy('below')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                        targetStrategy === 'below'
+                          ? 'bg-[#FAFAF9] dark:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4]'
+                          : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
+                      }`}
+                    >
+                      {ui.belowLimit}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTargetStrategy('closest')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                        targetStrategy === 'closest'
+                          ? 'bg-[#FAFAF9] dark:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4]'
+                          : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
+                      }`}
+                    >
+                      {ui.closestSize}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Output Format Selector */}
+              <div className="space-y-2">
+                <label
+                  htmlFor="output-format-select"
+                  className="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]"
+                >
+                  {ui.outputFormat}
+                </label>
+                <select
+                  id="output-format-select"
+                  value={outputFormat}
+                  onChange={(e) => setOutputFormat(e.target.value as OutputFormatOption)}
+                  className="px-3 h-10 text-sm border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] ember-input-focus"
+                >
+                  <option value="original">{ui.keepOriginal}</option>
+                  <option value="image/jpeg">{ui.convertJpg}</option>
+                  <option value="image/webp">{ui.convertWebpSmallest}</option>
+                  <option value="image/avif">{extUi.convertAvif}</option>
+                  <option value="image/png">{ui.keepConvertPng}</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Target-Size Preset Chips */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
+                  {ui.quickTargetPresets} {syncPresetNavigation ? ui.updatesUrlHint : ''}
+                </span>
+                <select
+                  aria-label={ui.allPresetsPlaceholder}
+                  value={
+                    TARGET_SIZE_PRESETS_KB.includes(
+                      activePresetKb as (typeof TARGET_SIZE_PRESETS_KB)[number],
+                    )
+                      ? String(activePresetKb)
+                      : ''
+                  }
+                  onChange={(e) => {
+                    if (e.target.value) handleSelectPreset(Number(e.target.value));
+                  }}
+                  className="text-xs border border-[#D6D3D1] dark:border-[#44403C] rounded-lg px-2.5 py-1.5 bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4]"
+                >
+                  <option value="">{ui.allPresetsPlaceholder}</option>
+                  {TARGET_SIZE_PRESETS_KB.map((kb) => (
+                    <option key={kb} value={kb}>
+                      {formatPresetLabel(kb)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {FEATURED_PRESETS_KB.map((kb) => {
+                  const isActive = activePresetKb === kb;
+                  return (
+                    <button
+                      key={kb}
+                      type="button"
+                      onClick={() => handleSelectPreset(kb)}
+                      className={`px-3.5 py-1.5 text-xs font-mono tabular-nums font-semibold rounded-full border transition-colors duration-150 whitespace-nowrap ${
+                        isActive
+                          ? 'bg-[#C2410C] border-[#C2410C] text-[#FAFAF9]'
+                          : 'bg-[#E7E5E4]/70 dark:bg-[#292524] border-[#D6D3D1] dark:border-[#44403C] text-[#57534E] dark:text-[#A8A29E] hover:bg-[#E7E5E4] dark:hover:bg-[#3F3A36] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
+                      }`}
+                    >
+                      {formatPresetLabel(kb)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Honest Scaling & PNG Options */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs text-[#57534E] dark:text-[#A8A29E]">
+              <label className="inline-flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={allowDimensionScaling}
+                  onChange={(e) => setAllowDimensionScaling(e.target.checked)}
+                  className="w-4 h-4 rounded border-[#D6D3D1] dark:border-[#44403C] accent-[#C2410C]"
+                />
+                <span>{ui.allowDimensionScaling}</span>
+              </label>
+
+              <label className="inline-flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={allowPngPalette}
+                  onChange={(e) => setAllowPngPalette(e.target.checked)}
+                  className="w-4 h-4 rounded border-[#D6D3D1] dark:border-[#44403C] accent-[#C2410C]"
+                />
+                <span>{ui.optimizePngPalette}</span>
+              </label>
+            </div>
+          </div>
+        )}
+
+        {mode === 'quality' && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="quality-range"
+                  className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] flex items-center gap-2"
+                >
+                  <SlidersHorizontal className="w-4 h-4 text-[#C2410C] dark:text-[#FB923C]" aria-hidden="true" />
+                  {ui.compressionQuality}
+                </label>
+                <span className="text-sm font-mono tabular-nums font-semibold text-[#C2410C] dark:text-[#FB923C]">
+                  {quality}%
+                </span>
+              </div>
+              <input
+                id="quality-range"
+                type="range"
+                min={10}
+                max={100}
+                value={quality}
+                onChange={(e) => setQuality(Number(e.target.value))}
+                className="w-full accent-[#C2410C]"
+              />
+              <div className="flex justify-between text-xs text-[#78716C] dark:text-[#A8A29E]">
+                <span>{ui.smallestFile}</span>
+                <span>{ui.recommendedQuality}</span>
+                <span>{ui.maxQuality}</span>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="quality-format-select"
+                className="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]"
+              >
+                {ui.outputFormat}
+              </label>
+              <select
+                id="quality-format-select"
+                value={outputFormat}
+                onChange={(e) => setOutputFormat(e.target.value as OutputFormatOption)}
+                className="w-full px-3 h-10 text-sm border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] ember-input-focus"
+              >
+                <option value="original">{ui.keepOriginal}</option>
+                <option value="image/jpeg">{ui.formatJpgLossy}</option>
+                <option value="image/webp">{ui.formatWebpModern}</option>
+                <option value="image/avif">{extUi.convertAvif}</option>
+                <option value="image/png">{ui.formatPngLossless}</option>
+              </select>
+            </div>
+          </div>
+        )}
+
+        {mode === 'optimize-web' && (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">
+                {ui.webBalancedTitle}
+              </p>
+              <p className="text-xs text-[#57534E] dark:text-[#A8A29E] max-w-2xl">
+                {ui.webBalancedDesc}
+              </p>
+            </div>
+            <div className="shrink-0">
+              <label htmlFor="web-format-select" className="sr-only">
+                {ui.outputFormat}
+              </label>
+              <select
+                id="web-format-select"
+                value={outputFormat}
+                onChange={(e) => setOutputFormat(e.target.value as OutputFormatOption)}
+                className="px-3 h-10 text-sm border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] ember-input-focus"
+              >
+                <option value="original">{ui.keepOriginal}</option>
+                <option value="image/webp">{ui.convertWebpRecommended}</option>
+                <option value="image/avif">{extUi.convertAvif}</option>
+                <option value="image/jpeg">{ui.convertJpgOption}</option>
+                <option value="image/png">{ui.keepConvertPng}</option>
+              </select>
+            </div>
           </div>
         )}
       </div>

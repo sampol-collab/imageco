@@ -105,10 +105,10 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
     description:
       'Free browser-based image compressor. Reduce JPG, JPEG, PNG, and WebP file sizes to an exact target KB or MB with zero server uploads and full quality preview.',
     softwareName: 'ImageCompressPlus Online Image Compressor',
-    eyebrow: 'Browser-Only Image Compression · No Server Uploads · No Watermarks',
-    h1: 'Compress Images to Exact KB or MB Without Uploading',
+    eyebrow: 'Free Online Image Compressor · Compress Images to Target KB · No Watermarks',
+    h1: 'Free Online Image Compressor – Reduce Image to KB',
     subtitle:
-      'Shrink JPG, JPEG, PNG, and WebP files to a specific target file size directly inside your browser. Transparent quality feedback, batch ZIP export, and instant Before/After preview.',
+      'Compress JPG, JPEG, PNG, and WebP images to your desired KB size directly in your browser. Get instant before-and-after previews, clear image quality feedback, batch compression, and convenient ZIP downloads.',
     targetSizePagesLabel: 'Target Size Pages:',
     benefits: [
       {
