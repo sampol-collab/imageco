@@ -1,3 +1,5 @@
+import type { LocaleCode } from '../../i18n/locales';
+
 export type SupportedMime =
   | 'image/jpeg'
   | 'image/png'
@@ -44,6 +46,7 @@ export interface CompressionOptions {
   maxHeight?: number;
   resizePercent?: number;
   maintainAspectRatio?: boolean;
+  locale?: LocaleCode;
 }
 
 export interface CompressionResult {

@@ -1,3 +1,5 @@
+import type { LocaleCode } from '../../i18n/locales';
+import { getCompressionMessages } from './messages';
 import { quantizeImageDataForPng } from './quantizer';
 import { optimizeSvgMarkup } from './svg';
 import type {
@@ -39,7 +41,13 @@ async function supportsAvifEncoding(): Promise<boolean> {
   return cachedAvifEncodeSupported;
 }
 
-async function decodeImage(blob: Blob, detectedMime: SupportedMime): Promise<DecodedImage> {
+async function decodeImage(
+  blob: Blob,
+  detectedMime: SupportedMime,
+  locale: LocaleCode = 'en',
+): Promise<DecodedImage> {
+  const msg = getCompressionMessages(locale);
+
   if (detectedMime !== 'image/svg+xml' && typeof createImageBitmap === 'function') {
     const bitmap = await createImageBitmap(blob);
     return {
@@ -60,7 +68,7 @@ async function decodeImage(blob: Blob, detectedMime: SupportedMime): Promise<Dec
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
       const el = new Image();
       el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error('Failed to decode image in browser.'));
+      el.onerror = () => reject(new Error(msg.decodeFailed));
       el.src = url;
     });
     return {
@@ -79,14 +87,20 @@ async function decodeImage(blob: Blob, detectedMime: SupportedMime): Promise<Dec
   }
 }
 
-function createSurface(width: number, height: number): {
+function createSurface(
+  width: number,
+  height: number,
+  locale: LocaleCode = 'en',
+): {
   canvas: OffscreenCanvas | HTMLCanvasElement;
   ctx: OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 } {
+  const msg = getCompressionMessages(locale);
+
   if (typeof OffscreenCanvas !== 'undefined') {
     const canvas = new OffscreenCanvas(width, height);
     const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('OffscreenCanvas 2D context unavailable.');
+    if (!ctx) throw new Error(msg.offscreenUnavailable);
     return { canvas, ctx };
   }
 
@@ -94,7 +108,7 @@ function createSurface(width: number, height: number): {
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('HTMLCanvasElement 2D context unavailable.');
+  if (!ctx) throw new Error(msg.canvas2dUnavailable);
   return { canvas, ctx };
 }
 
@@ -102,7 +116,10 @@ async function encodeCanvasRaw(
   canvas: OffscreenCanvas | HTMLCanvasElement,
   mime: SupportedMime,
   quality?: number,
+  locale: LocaleCode = 'en',
 ): Promise<Blob> {
+  const msg = getCompressionMessages(locale);
+
   if (typeof OffscreenCanvas !== 'undefined' && canvas instanceof OffscreenCanvas) {
     return canvas.convertToBlob({
       type: mime,
@@ -112,7 +129,7 @@ async function encodeCanvasRaw(
 
   return new Promise<Blob>((resolve, reject) => {
     (canvas as HTMLCanvasElement).toBlob(
-      (b) => (b ? resolve(b) : reject(new Error(`Browser failed to encode ${mime}`))),
+      (b) => (b ? resolve(b) : reject(new Error(msg.encodeFailed(mime)))),
       mime,
       mime === 'image/png' ? undefined : quality,
     );
@@ -123,8 +140,9 @@ async function encodeCanvas(
   canvas: OffscreenCanvas | HTMLCanvasElement,
   mime: SupportedMime,
   quality?: number,
+  locale: LocaleCode = 'en',
 ): Promise<Blob> {
-  return encodeCanvasRaw(canvas, mime, quality);
+  return encodeCanvasRaw(canvas, mime, quality, locale);
 }
 
 function renderScaled(
@@ -133,10 +151,11 @@ function renderScaled(
   targetH: number,
   outputMime: SupportedMime,
   quantizeLevels?: number,
+  locale: LocaleCode = 'en',
 ): { canvas: OffscreenCanvas | HTMLCanvasElement } {
   const w = Math.max(1, Math.round(targetW));
   const h = Math.max(1, Math.round(targetH));
-  const { canvas, ctx } = createSurface(w, h);
+  const { canvas, ctx } = createSurface(w, h, locale);
 
   // Fill opaque white backdrop when converting transparent PNG/WebP/SVG to JPEG
   if (outputMime === 'image/jpeg') {
@@ -198,7 +217,9 @@ function resolveBaseDimensions(
 async function resolveRasterOutputMime(
   detectedMime: SupportedMime,
   requested: OutputFormatOption,
+  locale: LocaleCode = 'en',
 ): Promise<{ outputMime: SupportedMime; fallbackNote?: string }> {
+  const msg = getCompressionMessages(locale);
   let desired: SupportedMime =
     requested === 'original' ? detectedMime : requested;
 
@@ -206,7 +227,7 @@ async function resolveRasterOutputMime(
   if (desired === 'image/bmp' || desired === 'image/gif') {
     return {
       outputMime: 'image/webp',
-      fallbackNote: `${desired === 'image/bmp' ? 'BMP' : 'Static GIF'} was converted to WebP for native browser compression.`,
+      fallbackNote: msg.bmpOrGifFallback(desired === 'image/bmp' ? 'BMP' : 'GIF'),
     };
   }
 
@@ -215,8 +236,7 @@ async function resolveRasterOutputMime(
     if (!avifSupported) {
       return {
         outputMime: 'image/webp',
-        fallbackNote:
-          'This browser does not support native AVIF encoding yet; encoded as lightweight WebP instead.',
+        fallbackNote: msg.avifFallback,
       };
     }
   }
@@ -230,6 +250,8 @@ export async function compressImageInBrowser(
   options: CompressionOptions,
   onProgress?: (percent: number) => void,
 ): Promise<CompressionResult> {
+  const locale = options.locale ?? 'en';
+  const msg = getCompressionMessages(locale);
   onProgress?.(5);
 
   // 0. Native SVG Vector XML Minification Path (when keeping SVG format and not explicitly resizing raster)
@@ -281,16 +303,16 @@ export async function compressImageInBrowser(
       attainment,
       explanation:
         finalBlob === file
-          ? `SVG vector markup (${formatBytes(file.size)}) is already compact; kept original XML untouched.`
-          : `Optimized SVG XML vector markup (comments, editor metadata, and redundant decimal precision stripped) while preserving infinite vector scaling.`,
+          ? msg.svgAlreadyCompact(formatBytes(file.size, 1, locale))
+          : msg.svgOptimized,
       suggestion:
         attainment === 'unachievable'
-          ? 'SVG files contain vector XML instructions; to hit ultra-tiny pixel limits or convert to WebP/PNG, change Output Format above.'
+          ? msg.svgTargetUnachievableHint
           : undefined,
     };
   }
 
-  const decoded = await decodeImage(file, detectedMime);
+  const decoded = await decodeImage(file, detectedMime, locale);
 
   try {
     const origW = decoded.width;
@@ -298,17 +320,16 @@ export async function compressImageInBrowser(
     const origBytes = file.size;
 
     if (origW <= 0 || origH <= 0) {
-      throw new Error('Image has invalid zero dimensions.');
+      throw new Error(msg.zeroDims);
     }
     if (origW > MAX_IMAGE_DIMENSION || origH > MAX_IMAGE_DIMENSION) {
-      throw new Error(
-        `Image dimensions (${origW}×${origH}) exceed safe browser limit of ${MAX_IMAGE_DIMENSION}px.`,
-      );
+      throw new Error(msg.exceedsMaxDims(origW, origH, MAX_IMAGE_DIMENSION));
     }
 
     const { outputMime, fallbackNote } = await resolveRasterOutputMime(
       detectedMime,
       options.outputFormat,
+      locale,
     );
     const outputExtension = mimeToExtension(outputMime);
 
@@ -336,15 +357,15 @@ export async function compressImageInBrowser(
           ? 0.82
           : Math.min(1, Math.max(0.05, options.quality));
 
-      const { canvas } = renderScaled(decoded, targetW, targetH, outputMime);
+      const { canvas } = renderScaled(decoded, targetW, targetH, outputMime, undefined, locale);
       onProgress?.(60);
 
-      let blob = await encodeCanvas(canvas, outputMime, quality);
+      let blob = await encodeCanvas(canvas, outputMime, quality, locale);
       let paletteReduced = false;
 
       if (outputMime === 'image/png' && blob.size > origBytes && !hasExplicitResize && options.allowPngPaletteOptimization) {
-        const { canvas: qCanvas } = renderScaled(decoded, targetW, targetH, outputMime, 32);
-        const qBlob = await encodeCanvas(qCanvas, outputMime);
+        const { canvas: qCanvas } = renderScaled(decoded, targetW, targetH, outputMime, 32, locale);
+        const qBlob = await encodeCanvas(qCanvas, outputMime, undefined, locale);
         if (qBlob.size < blob.size) {
           blob = qBlob;
           paletteReduced = true;
@@ -368,10 +389,10 @@ export async function compressImageInBrowser(
 
       const baseExplanation =
         blob === file
-          ? 'Original file was already maximally compact for this format; returned unchanged to prevent size inflation.'
+          ? msg.alreadyCompactOriginal
           : options.mode === 'optimize-web'
-            ? `Optimized for fast web delivery (${outputExtension.toUpperCase()}, metadata stripped).`
-            : `Compressed at ${Math.round(quality * 100)}% quality setting.`;
+            ? msg.optimizedForWeb(outputExtension.toUpperCase())
+            : msg.compressedAtQuality(Math.round(quality * 100));
 
       return {
         blob,
@@ -423,7 +444,10 @@ export async function compressImageInBrowser(
         scaledDown: false,
         paletteReduced: false,
         attainment: 'already-under-target',
-        explanation: `Original file (${formatBytes(origBytes)}) is already under your ${formatBytes(targetBytes)} target. Kept original pixels untouched.`,
+        explanation: msg.alreadyUnderTarget(
+          formatBytes(origBytes, 1, locale),
+          formatBytes(targetBytes, 1, locale),
+        ),
       };
     }
 
@@ -440,8 +464,8 @@ export async function compressImageInBrowser(
 
       const tryPng = async (w: number, h: number, quantLevels?: number): Promise<Blob> => {
         iterations++;
-        const { canvas } = renderScaled(decoded, w, h, 'image/png', quantLevels);
-        return encodeCanvas(canvas, 'image/png');
+        const { canvas } = renderScaled(decoded, w, h, 'image/png', quantLevels, locale);
+        return encodeCanvas(canvas, 'image/png', undefined, locale);
       };
 
       const baseBlob = await tryPng(currentW, currentH);
@@ -464,6 +488,7 @@ export async function compressImageInBrowser(
           targetBytes,
           strategy: options.targetStrategy,
           fallbackNote,
+          locale,
         });
       }
 
@@ -492,6 +517,7 @@ export async function compressImageInBrowser(
               targetBytes,
               strategy: options.targetStrategy,
               fallbackNote,
+              locale,
             });
           }
         }
@@ -547,6 +573,7 @@ export async function compressImageInBrowser(
         targetBytes,
         strategy: options.targetStrategy,
         fallbackNote,
+        locale,
       });
     }
 
@@ -565,10 +592,10 @@ export async function compressImageInBrowser(
       smallest: { blob: Blob; quality: number };
       closest: { blob: Blob; quality: number };
     }> => {
-      const { canvas } = renderScaled(decoded, w, h, outputMime);
+      const { canvas } = renderScaled(decoded, w, h, outputMime, undefined, locale);
 
       iterations++;
-      const highBlob = await encodeCanvas(canvas, outputMime, maxQ);
+      const highBlob = await encodeCanvas(canvas, outputMime, maxQ, locale);
       let bestUnder: { blob: Blob; quality: number } | null =
         highBlob.size <= targetBytes ? { blob: highBlob, quality: maxQ } : null;
       let smallest = { blob: highBlob, quality: maxQ };
@@ -584,7 +611,7 @@ export async function compressImageInBrowser(
       for (let i = 0; i < steps; i++) {
         const mid = (low + high) / 2;
         iterations++;
-        const blob = await encodeCanvas(canvas, outputMime, mid);
+        const blob = await encodeCanvas(canvas, outputMime, mid, locale);
 
         if (blob.size < smallest.blob.size) {
           smallest = { blob, quality: mid };
@@ -663,6 +690,7 @@ export async function compressImageInBrowser(
           targetBytes,
           strategy: options.targetStrategy,
           fallbackNote,
+          locale,
         });
       }
 
@@ -681,6 +709,7 @@ export async function compressImageInBrowser(
         targetBytes,
         strategy: options.targetStrategy,
         fallbackNote,
+        locale,
       });
     }
 
@@ -699,6 +728,7 @@ export async function compressImageInBrowser(
       targetBytes,
       strategy: options.targetStrategy,
       fallbackNote,
+      locale,
     });
   } finally {
     decoded.cleanup();
@@ -719,6 +749,7 @@ function buildTargetResult(params: {
   targetBytes: number;
   strategy: 'below' | 'closest';
   fallbackNote?: string;
+  locale: LocaleCode;
 }): CompressionResult {
   const {
     blob,
@@ -734,8 +765,10 @@ function buildTargetResult(params: {
     targetBytes,
     strategy,
     fallbackNote,
+    locale,
   } = params;
 
+  const msg = getCompressionMessages(locale);
   const compressedBytes = blob.size;
   const savedBytes = origBytes - compressedBytes;
   const savedPercent = origBytes > 0 ? (savedBytes / origBytes) * 100 : 0;
@@ -752,25 +785,43 @@ function buildTargetResult(params: {
   if (compressedBytes <= targetBytes) {
     attainment = 'achieved';
     if (scaledDown) {
-      explanation = `Target achieved at ${formatBytes(compressedBytes)} (within ${formatBytes(targetBytes)}). Dimensions scaled from ${origW}×${origH} to ${outW}×${outH} to preserve sharpness.`;
+      explanation = msg.targetAchievedScaled(
+        formatBytes(compressedBytes, 1, locale),
+        formatBytes(targetBytes, 1, locale),
+        origW,
+        origH,
+        outW,
+        outH,
+      );
     } else if (paletteReduced) {
-      explanation = `Target achieved at ${formatBytes(compressedBytes)} using lossless PNG palette optimization at full ${outW}×${outH} resolution.`;
+      explanation = msg.targetAchievedPalette(
+        formatBytes(compressedBytes, 1, locale),
+        outW,
+        outH,
+      );
     } else {
-      explanation = `Target achieved at ${formatBytes(compressedBytes)} (${qualityUsed !== null ? `${qualityUsed}% quality` : 'lossless PNG'}) at full ${outW}×${outH} dimensions.`;
+      explanation = msg.targetAchievedFull(
+        formatBytes(compressedBytes, 1, locale),
+        qualityUsed !== null ? msg.qualityPercentDesc(qualityUsed) : msg.losslessPngDesc,
+        outW,
+        outH,
+      );
     }
   } else if (compressedBytes <= toleranceUpper || (strategy === 'closest' && compressedBytes <= targetBytes * 1.15)) {
     attainment = 'approximate';
-    explanation = `Approximately achieved at ${formatBytes(compressedBytes)} (target was ${formatBytes(targetBytes)}). Stopping here prevents severe compression artifacts.`;
-    suggestion = scaledDown
-      ? 'If you strictly need a smaller file, raise compression tolerance or convert to WebP.'
-      : 'Enable Smart Dimension Scaling or switch output format to WebP to get strictly below the target.';
+    explanation = msg.approxAchieved(
+      formatBytes(compressedBytes, 1, locale),
+      formatBytes(targetBytes, 1, locale),
+    );
+    suggestion = scaledDown ? msg.approxScaledHint : msg.approxDefaultHint;
   } else {
     attainment = 'unachievable';
-    explanation = `Best achievable size at acceptable visual quality is ${formatBytes(compressedBytes)}, which remains above ${formatBytes(targetBytes)}.`;
+    explanation = msg.unachievable(
+      formatBytes(compressedBytes, 1, locale),
+      formatBytes(targetBytes, 1, locale),
+    );
     suggestion =
-      outputMime === 'image/png'
-        ? 'PNG is lossless and keeps full pixel detail. Switch Output Format to WebP or JPG, or enable Smart Dimension Scaling.'
-        : 'Enable Smart Dimension Scaling to reduce pixel dimensions, or choose a slightly higher target file size.';
+      outputMime === 'image/png' ? msg.unachievablePngHint : msg.unachievableLossyHint;
   }
 
   return {

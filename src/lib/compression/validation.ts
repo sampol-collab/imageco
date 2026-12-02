@@ -1,13 +1,16 @@
+import type { LocaleCode } from '../../i18n/locales';
+import { getCompressionMessages } from './messages';
 import type { SupportedMime, ValidationResult } from './types';
 
 export const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB safety cap per image
 export const MAX_IMAGE_DIMENSION = 16384; // Browser canvas safety bound
 
-export function formatBytes(bytes: number, decimals = 1): string {
-  if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
-  if (bytes === 0) return '0 B';
+export function formatBytes(bytes: number, decimals = 1, locale: LocaleCode = 'en'): string {
+  const zeroUnit = locale === 'fr' ? '0 o' : '0 B';
+  if (!Number.isFinite(bytes) || bytes < 0) return zeroUnit;
+  if (bytes === 0) return zeroUnit;
   const k = 1024;
-  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const sizes = locale === 'fr' ? ['o', 'Ko', 'Mo', 'Go'] : ['B', 'KB', 'MB', 'GB'];
   const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
   const value = bytes / Math.pow(k, i);
   return `${value.toFixed(i === 0 ? 0 : decimals)} ${sizes[i]}`;
@@ -87,15 +90,20 @@ async function isAnimatedGif(file: File): Promise<boolean> {
 /**
  * Validates an uploaded image using magic-byte file headers rather than trusting file extensions alone.
  */
-export async function validateImageFile(file: File): Promise<ValidationResult> {
+export async function validateImageFile(
+  file: File,
+  locale: LocaleCode = 'en',
+): Promise<ValidationResult> {
+  const msg = getCompressionMessages(locale);
+
   if (!file || file.size === 0) {
-    return { valid: false, error: 'This file is empty (0 bytes) and cannot be processed.' };
+    return { valid: false, error: msg.emptyFile };
   }
 
   if (file.size > MAX_FILE_SIZE_BYTES) {
     return {
       valid: false,
-      error: `File size (${formatBytes(file.size)}) exceeds the 50 MB per-image browser safety limit.`,
+      error: msg.exceedsLimit(formatBytes(file.size, 1, locale)),
     };
   }
 
@@ -104,7 +112,7 @@ export async function validateImageFile(file: File): Promise<ValidationResult> {
     const buffer = await file.slice(0, 64).arrayBuffer();
     header = new Uint8Array(buffer);
   } catch {
-    return { valid: false, error: 'Unable to read the file header. The file may be corrupted or locked.' };
+    return { valid: false, error: msg.headerReadError };
   }
 
   // JPEG: FF D8 FF
@@ -136,8 +144,8 @@ export async function validateImageFile(file: File): Promise<ValidationResult> {
     if (brand === 'heic' || brand === 'heix' || brand === 'mif1' || brand === 'msf1') {
       return {
         valid: false,
-        error: 'HEIC / HEIF files are not natively decodable in most desktop browsers.',
-        unsupportedReason: 'Export from iPhone/Mac Photos as JPG or PNG, then compress here with exact KB control.',
+        error: msg.heicError,
+        unsupportedReason: msg.heicReason,
       };
     }
   }
@@ -148,19 +156,19 @@ export async function validateImageFile(file: File): Promise<ValidationResult> {
     if (animated) {
       return {
         valid: false,
-        error: `Animated GIF "${file.name}" cannot be frame-compressed via standard browser Canvas.`,
-        unsupportedReason: 'Multi-frame GIF animation requires server or WASM frame muxing. Static GIFs and animated WebP/images are supported.',
+        error: msg.animatedGifError(file.name),
+        unsupportedReason: msg.animatedGifReason,
       };
     }
-    return { valid: true, detectedMime: 'image/gif', formatLabel: 'GIF (Static)' };
+    return { valid: true, detectedMime: 'image/gif', formatLabel: 'GIF' };
   }
 
   // TIFF: II*\0 or MM\0*
   if (matchesBytes(header, [0x49, 0x49, 0x2a, 0x00]) || matchesBytes(header, [0x4d, 0x4d, 0x00, 0x2a])) {
     return {
       valid: false,
-      error: 'TIFF files are not natively decodable in desktop web browsers.',
-      unsupportedReason: 'Save or export the TIFF image as PNG or JPG in your image viewer first.',
+      error: msg.tiffError,
+      unsupportedReason: msg.tiffReason,
     };
   }
 
@@ -176,14 +184,15 @@ export async function validateImageFile(file: File): Promise<ValidationResult> {
 
   return {
     valid: false,
-    error: `Unsupported or corrupted file "${file.name}". Please upload a valid JPG, JPEG, PNG, WebP, AVIF, SVG, BMP, or static GIF image.`,
+    error: msg.unsupportedFile(file.name),
   };
 }
 
 /**
  * Generates a realistic, high-detail local sample JPEG image on canvas so visitors can test compression immediately.
  */
-export async function createSampleImageFile(): Promise<File> {
+export async function createSampleImageFile(locale: LocaleCode = 'en'): Promise<File> {
+  const msg = getCompressionMessages(locale);
   const width = 1600;
   const height = 1066;
   const canvas = document.createElement('canvas');
@@ -191,7 +200,7 @@ export async function createSampleImageFile(): Promise<File> {
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) {
-    throw new Error('Canvas 2D context is unavailable in this browser.');
+    throw new Error(msg.canvasUnavailable);
   }
 
   // Sky & warm sunset gradient backdrop
@@ -258,7 +267,7 @@ export async function createSampleImageFile(): Promise<File> {
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('Failed to create sample JPEG'))),
+      (b) => (b ? resolve(b) : reject(new Error(msg.sampleCreateFailed))),
       'image/jpeg',
       0.94,
     );

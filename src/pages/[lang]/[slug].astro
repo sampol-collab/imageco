@@ -5,7 +5,8 @@ import CompressorWorkbench from '../../components/CompressorWorkbench';
 import AdSlot from '../../components/AdSlot.astro';
 import {
   SITE_CONFIG,
-  TARGET_SIZE_PRESETS_KB,
+  INDEXABLE_TARGET_PRESETS_KB,
+  isIndexableTargetSizeKb,
   formatPresetLabel,
   formatPresetSlug,
 } from '../../config/site';
@@ -113,6 +114,7 @@ if (props.kind === 'target') {
     }),
   );
 }
+const isNoindex = props.kind === 'target' && !isIndexableTargetSizeKb(props.data.kb);
 ---
 
 <BaseLayout
@@ -120,12 +122,13 @@ if (props.kind === 'target') {
   description={description}
   canonicalPath={canonicalPath}
   locale={lang}
+  noindex={isNoindex}
   structuredData={schemas}
 >
   <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-10">
     {/* Header & Direct AEO Answer */}
     <div class="space-y-4">
-      <Breadcrumbs items={breadcrumbs} />
+      <Breadcrumbs items={breadcrumbs} locale={lang} />
       <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
         {h1}
       </h1>
@@ -176,19 +179,19 @@ if (props.kind === 'target') {
       <div class="space-y-10 max-w-5xl">
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4 border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl p-6 bg-[#F5F5F4] dark:bg-[#1C1917]">
           <div>
-            <span class="block text-xs text-[#78716C] dark:text-[#A8A29E]">{targetLabels.recommendedDimensions}</span>
+            <span class="block text-xs text-[#57534E] dark:text-[#A8A29E]">{targetLabels.recommendedDimensions}</span>
             <span class="text-sm font-semibold font-mono text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
               {props.data.recommendedDimensions}
             </span>
           </div>
           <div>
-            <span class="block text-xs text-[#78716C] dark:text-[#A8A29E]">{targetLabels.bestOutputFormat}</span>
+            <span class="block text-xs text-[#57534E] dark:text-[#A8A29E]">{targetLabels.bestOutputFormat}</span>
             <span class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
               {props.data.recommendedFormat}
             </span>
           </div>
           <div>
-            <span class="block text-xs text-[#78716C] dark:text-[#A8A29E]">{targetLabels.typicalQualityRange}</span>
+            <span class="block text-xs text-[#57534E] dark:text-[#A8A29E]">{targetLabels.typicalQualityRange}</span>
             <span class="text-sm font-semibold font-mono text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
               {props.data.expectedQualityRange}
             </span>
@@ -235,7 +238,7 @@ if (props.kind === 'target') {
               <details class="group p-5">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
                   <span>{faq.q}</span>
-                  <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                  <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                 </summary>
                 <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
               </details>
@@ -246,7 +249,7 @@ if (props.kind === 'target') {
         <section class="pt-4 border-t border-[#D6D3D1] dark:border-[#3F3A36] space-y-3">
           <h2 class="text-base font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{targetLabels.otherTargetSizes}</h2>
           <div class="flex flex-wrap gap-2 text-xs">
-            {TARGET_SIZE_PRESETS_KB.map((kb) => (
+            {INDEXABLE_TARGET_PRESETS_KB.map((kb) => (
               <a
                 href={localizePath(formatPresetSlug(kb), lang)}
                 class={`px-3 py-1 rounded-full border font-mono tabular-nums transition-colors ${
@@ -255,7 +258,7 @@ if (props.kind === 'target') {
                     : 'bg-[#F5F5F4] dark:bg-[#1C1917] border-[#D6D3D1] dark:border-[#44403C] text-[#57534E] dark:text-[#A8A29E] hover:border-[#C2410C]'
                 }`}
               >
-                {formatPresetLabel(kb)}
+                {formatPresetLabel(kb, lang)}
               </a>
             ))}
           </div>
@@ -308,7 +311,7 @@ if (props.kind === 'target') {
               <details class="group p-5">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
                   <span>{faq.q}</span>
-                  <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                  <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                 </summary>
                 <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
               </details>
@@ -333,7 +336,7 @@ if (props.kind === 'target') {
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4 border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl p-6 bg-[#F5F5F4] dark:bg-[#1C1917]">
           {props.data.recommendedSpecs.map((spec) => (
             <div>
-              <span class="block text-xs text-[#78716C] dark:text-[#A8A29E]">{spec.label}</span>
+              <span class="block text-xs text-[#57534E] dark:text-[#A8A29E]">{spec.label}</span>
               <span class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">{spec.value}</span>
             </div>
           ))}
@@ -362,7 +365,7 @@ if (props.kind === 'target') {
               <details class="group p-5">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
                   <span>{faq.q}</span>
-                  <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                  <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                 </summary>
                 <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
               </details>

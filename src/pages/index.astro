@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CompressorWorkbench from '../components/CompressorWorkbench';
 import AdSlot from '../components/AdSlot.astro';
-import { SITE_CONFIG, TARGET_SIZE_PRESETS_KB, formatPresetLabel, formatPresetSlug } from '../config/site';
+import { SITE_CONFIG, INDEXABLE_TARGET_PRESETS_KB, formatPresetLabel, formatPresetSlug } from '../config/site';
 import { buildFAQPageSchema, buildHowToSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
 import { GUIDE_ARTICLES } from '../data/guides';
 
@@ -90,7 +90,7 @@ const schemas = [
       <div class="pt-2 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
         <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
           <span class="font-semibold text-[#57534E] dark:text-[#A8A29E] mr-1">Target Size Pages:</span>
-          {TARGET_SIZE_PRESETS_KB.map((kb) => (
+          {INDEXABLE_TARGET_PRESETS_KB.map((kb) => (
             <a
               href={formatPresetSlug(kb)}
               class="px-3 py-1 rounded-full border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums transition-colors duration-150"
@@ -291,7 +291,7 @@ const schemas = [
       <a href="/image-compression-ratio-calculator" class="px-3 py-1.5 rounded-lg border border-[#C2410C]/40 bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] font-semibold transition-colors">Compression Ratio Calculator &rarr;</a>
     </div>
 
-    <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+    <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">
       Additional format support: SVG XML optimization, AVIF encoding (with WebP fallback),
       uncompressed BMP conversion, and static single-frame GIF conversion run locally in your
       browser. Animated multi-frame GIFs, desktop raw HEIC, and archival TIFF scans are detected
@@ -357,7 +357,7 @@ const schemas = [
           href={`/guides/${guide.slug}`}
           class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] hover:border-[#C2410C] hover:shadow-[0_4px_16px_rgba(28,25,23,0.06)] transition-all duration-150 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2 block"
         >
-          <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">
             {guide.category} · {guide.readTime}
           </p>
           <h3 class="text-base font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-snug">{guide.title}</h3>
@@ -378,7 +378,7 @@ const schemas = [
           <details class="group p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-base text-[#1C1917] dark:text-[#F5F5F4]">
               <span>{item.q}</span>
-              <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">
+              <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">
                 +
               </span>
             </summary>

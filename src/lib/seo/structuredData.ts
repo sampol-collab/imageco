@@ -28,7 +28,7 @@ export function buildOrganizationSchema() {
     email: SITE_CONFIG.supportEmail,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE_CONFIG.domain}${SITE_CONFIG.ogImagePath}`,
+      url: `${SITE_CONFIG.domain}/web-app-manifest-512x512.png`,
       width: 512,
       height: 512,
     },

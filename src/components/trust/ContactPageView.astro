@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { localizePath, type LocaleCode } from '../../i18n/locales';
+import { getTrustPagesCopy } from '../../i18n/trustPagesI18n';
+import { buildBreadcrumbSchema } from '../../lib/seo/structuredData';
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = 'en' } = Astro.props;
+const copy = getTrustPagesCopy(locale);
+const t = copy.contact;
+const canonicalPath = localizePath('/contact', locale);
+
+const breadcrumbs = [
+  { name: copy.homeLabel, url: localizePath('/', locale) },
+  { name: t.breadcrumb, url: canonicalPath },
+];
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  canonicalPath={canonicalPath}
+  locale={locale}
+  isLocalizedRoute={true}
+  structuredData={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="max-w-3xl mx-auto px-6 pt-8 pb-14 space-y-8">
+    <div class="space-y-3">
+      <Breadcrumbs items={breadcrumbs} locale={locale} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{t.h1}</h1>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        {t.introPrefix}{' '}
+        <a href={`mailto:${SITE_CONFIG.supportEmail}`} class="text-[#C2410C] dark:text-[#FB923C] font-semibold hover:underline">
+          {SITE_CONFIG.supportEmail}
+        </a>{t.introSuffix}
+      </p>
+    </div>
+
+    <section class="space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{t.sectionHeading}</h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E]">{t.sectionLead}</p>
+      </div>
+
+      <form
+        id="contact-form"
+        novalidate
+        class="p-6 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-5"
+      >
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="contact-name" class="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] mb-1.5">
+              {t.nameLabel}
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              placeholder={t.namePlaceholder}
+              class="w-full px-3.5 h-10 text-base border border-[#D6D3D1] dark:border-[#44403C] bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] rounded-lg ember-input-focus"
+            />
+          </div>
+
+          <div>
+            <label for="contact-email" class="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] mb-1.5">
+              {t.emailLabel}
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              placeholder={t.emailPlaceholder}
+              class="w-full px-3.5 h-10 text-base border border-[#D6D3D1] dark:border-[#44403C] bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] rounded-lg ember-input-focus"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="contact-topic" class="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] mb-1.5">
+            {t.topicLabel}
+          </label>
+          <select
+            id="contact-topic"
+            name="topic"
+            class="w-full px-3.5 h-10 text-base border border-[#D6D3D1] dark:border-[#44403C] rounded-lg bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] ember-input-focus"
+          >
+            <option value="bug">{t.topics.bug}</option>
+            <option value="feature">{t.topics.feature}</option>
+            <option value="privacy">{t.topics.privacy}</option>
+            <option value="general">{t.topics.general}</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="contact-message" class="block text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4] mb-1.5">
+            {t.messageLabel}
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={5}
+            required
+            minlength={10}
+            placeholder={t.messagePlaceholder}
+            class="w-full p-3 text-base border border-[#D6D3D1] dark:border-[#44403C] bg-[#FAFAF9] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] rounded-lg ember-input-focus"
+          ></textarea>
+        </div>
+
+        <div id="contact-feedback" role="status" aria-live="polite" class="hidden text-sm rounded-lg p-3"></div>
+
+        <button
+          type="submit"
+          class="px-6 h-10 ember-btn-primary text-sm font-semibold rounded-lg"
+        >
+          {t.submitLabel}
+        </button>
+        <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">
+          {t.clientNotePrefix} {SITE_CONFIG.supportEmail}.
+        </p>
+      </form>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline define:vars={{ supportEmail: SITE_CONFIG.supportEmail, errorInvalid: t.errorInvalid, successPrefix: t.successPrefix }}>
+  (() => {
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('contact-feedback');
+    if (!form || !feedback) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.querySelector('#contact-name').value.trim();
+      const email = form.querySelector('#contact-email').value.trim();
+      const topic = form.querySelector('#contact-topic').value;
+      const message = form.querySelector('#contact-message').value.trim();
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || !emailValid || message.length < 10) {
+        feedback.className = 'text-sm rounded-lg p-3 bg-[#DC2626]/10 border border-[#DC2626]/30 text-[#DC2626] dark:text-[#FCA5A5]';
+        feedback.textContent = errorInvalid;
+        return;
+      }
+
+      const subject = encodeURIComponent(`[ImageCompressPlus - ${topic}] Message from ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\nTopic: ${topic}\n\n${message}`);
+      window.location.href = `mailto:${supportEmail}?subject=${subject}&body=${body}`;
+
+      feedback.className = 'text-sm rounded-lg p-3 bg-[#16A34A]/10 border border-[#16A34A]/30 text-[#15803D] dark:text-[#4ADE80]';
+      feedback.textContent = `${successPrefix} ${supportEmail}.`;
+    });
+  })();
+</script>

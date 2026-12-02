@@ -19,32 +19,36 @@ export const FORMAT_PAGE_PROFILES: FormatPageProfile[] = [
     slug: 'compress-jpg',
     formatName: 'JPG',
     outputFormat: 'image/jpeg',
-    title: 'JPG Compressor Online — Compress JPG to Exact KB Size',
+    title: 'JPG Compressor Online — Shrink Camera & Web .JPG Photos to Target KB',
     metaDescription:
-      'Compress JPG images to a target KB or MB size directly in your browser. Preserve photographic detail with zero server uploads.',
-    h1: 'JPG Image Compressor with Target Size Control',
+      'Compress camera, smartphone, and product .jpg photos to exact KB or MB limits in your browser. Strip GPS EXIF metadata and preview sharpness locally.',
+    h1: 'JPG Compressor for Web, Camera Photos & Exact KB Limits',
     directAnswer:
-      'JPG (JPEG) uses lossy Discrete Cosine Transform (DCT) compression designed for continuous-tone photographs. Lowering quality from 95% to 78%–85% typically cuts JPG file size by 50%–75% with minimal visible change.',
+      'The .jpg file extension is the universal default on digital cameras, Android/iPhone shares, Shopify product catalogs, and government portals. Lowering JPG quality from 95% to 78%–85% inside your browser typically trims 55%–75% of file weight while keeping photographic edges sharp.',
     howItWorks:
-      'When compressing a JPG to a target size, ImageCompressPlus runs an iterative binary search across quality values (25%–95%) inside your browser. If a strict target like 20KB or 50KB requires fewer pixels, gradual dimension scaling preserves edge sharpness rather than introducing blocky artifacts.',
+      'ImageCompressPlus runs an iterative binary search across perceptual quality steps (25%–95%) locally inside your browser worker. For strict portal limits like 20KB or 50KB, optional gradual dimension scaling lowers pixel dimensions cleanly rather than creating muddy compression squares, while converting transparent PNG/WebP inputs onto a crisp white background.',
     limitations: [
-      'JPG is always lossy—every re-save discards a small amount of high-frequency color detail.',
-      'JPG does not support transparent backgrounds; transparent PNG or WebP inputs converted to JPG receive a clean white background.',
-      'Sharp text screenshots and UI diagrams can show subtle ringing around letters at aggressive compression.',
+      'Every JPG export is lossy—avoid re-compressing an already compressed 50KB thumbnail; start from your full-resolution camera export.',
+      'JPG never stores alpha transparency; transparent PNGs converted to .jpg receive a clean white canvas fill automatically.',
+      'Crisp UI text screenshots and line logos compress cleaner in PNG or SVG than JPG, which can show edge ringing below 70% quality.',
     ],
     bestUseCases: [
-      'Digital camera and smartphone photographs',
-      'Government, exam, visa, and job portals requiring .jpg files under strict KB limits',
-      'E-commerce product shots and travel blogs',
+      'Reducing 4MB–15MB smartphone and DSLR camera .jpg photos for email or cloud backup',
+      'Preparing Shopify, WooCommerce, and blog hero photography for faster Core Web Vitals',
+      'Stripping hidden GPS location and camera serial EXIF metadata before publishing online',
     ],
     faqs: [
       {
-        q: 'What is the best JPG quality setting for websites?',
-        a: 'Between 75% and 85% offers the best balance between crisp detail and fast page load speeds for most web photography.',
+        q: 'What is the sweet-spot JPG quality percentage for fast websites?',
+        a: 'Between 78% and 85% delivers nearly identical clarity to a 95% export on Retina and 1080p screens while cutting download bytes by more than half.',
       },
       {
-        q: 'Does JPG compression remove camera metadata?',
-        a: 'Yes. Re-encoding through the browser Canvas API strips hidden EXIF data such as GPS coordinates and camera model tags.',
+        q: 'Does JPG compression strip GPS coordinates and camera EXIF tags?',
+        a: 'Yes. Decoding and re-encoding through the browser HTML5 Canvas omits embedded EXIF metadata such as GPS location, shutter settings, and camera serial numbers.',
+      },
+      {
+        q: 'Should I keep .jpg or switch to WebP for my website?',
+        a: 'Keep .jpg for email attachments and external portals that require `.jpg`. Switch to WebP inside ImageCompressPlus when publishing to modern websites for an extra 25%–35% byte savings.',
       },
     ],
   },
@@ -52,32 +56,36 @@ export const FORMAT_PAGE_PROFILES: FormatPageProfile[] = [
     slug: 'compress-jpeg',
     formatName: 'JPEG',
     outputFormat: 'image/jpeg',
-    title: 'JPEG Compressor Online — Shrink .JPEG Photos to Target KB',
+    title: 'JPEG Compressor Online — Shrink .JPEG Files Without Renaming Extension',
     metaDescription:
-      'Free browser-based JPEG compressor to shrink .jpeg files to 50KB, 100KB, or custom sizes without uploading photos to any server.',
-    h1: 'Compress JPEG Images to Exact File Size',
+      'Compress .jpeg files directly to 50KB, 100KB, or custom KB while preserving standard image/jpeg encoding and avoiding multi-generation artifacts.',
+    h1: 'Compress .JPEG Images with Standard ISO/IEC 10918 Encoding',
     directAnswer:
-      'JPG and JPEG are the exact same image encoding standard—only the three-letter versus four-letter file extension differs (a legacy Windows 8.3 naming convention). You can compress .jpeg photos to exact KB targets directly in your browser.',
+      'While JPG and JPEG share the identical ISO/IEC 10918 compression standard, strict academic portals, institutional uploaders, and MIME-type validators (`image/jpeg`) sometimes require exact `.jpeg` files without manual renaming. ImageCompressPlus compresses `.jpeg` uploads locally to exact KB budgets.',
     howItWorks:
-      'JPEG compression separates brightness (luminance) from color (chrominance) and discards subtle variations the human eye rarely notices. Our binary search engine tests multiple quality levels locally until your .jpeg meets your target file size.',
+      'ISO JPEG encoding converts RGB pixels into luminance (brightness, Y) and chrominance (color, Cb/Cr) channels, applying 4:2:0 chroma subsampling and Discrete Cosine Transform quantization where human eyes are least sensitive. Our browser engine iterates quality targets locally until your `.jpeg` fits safely under your byte cap.',
     limitations: [
-      'Repeatedly editing and re-saving the same JPEG degrades quality over generations; always compress from your cleanest master export.',
-      'No alpha channel transparency support.',
-      'Avoid setting targets below 20KB for large multi-megapixel photos without allowing dimension scaling.',
+      'Repeatedly opening, cropping, and re-saving the same `.jpeg` accumulates generation loss across 8×8 DCT pixel blocks; always keep an untouched master copy.',
+      'Strict portals enforcing exact `.jpeg` uploads may calculate limits in decimal kilobytes (100,000 bytes)—target 90KB or 95KB when the rule says 100KB max.',
+      'Setting a strict 20KB budget on a 4000×3000px `.jpeg` without allowing gradual dimension scaling forces harsh quantization blocks.',
     ],
     bestUseCases: [
-      'Standardizing .jpeg camera exports for faster cloud storage and web publishing',
-      'Meeting 100KB–500KB limits on submission portals',
-      'Batch-shrinking photo albums locally',
+      'Meeting institutional, university, and clinical portals requiring strict `image/jpeg` files under 100KB–500KB',
+      'Compressing `.jpeg` scanner exports (forms, certificates, transcripts) while keeping small printed text readable',
+      'Standardizing mixed `.jpeg` archives in batch mode with ZIP export',
     ],
     faqs: [
       {
-        q: 'Is there any quality difference between .jpg and .jpeg?',
-        a: 'None at all. Both extensions use identical ISO/IEC 10918 JPEG encoding.',
+        q: 'Why do both .jpg and .jpeg exist if they are the same format?',
+        a: 'Early MS-DOS and Windows 3.x systems restricted file extensions to three characters, shortening `.jpeg` to `.jpg`, whereas macOS, Unix, and web MIME headers (`image/jpeg`) kept the four-letter spelling.',
       },
       {
-        q: 'Can I convert PNG screenshots to JPEG here?',
-        a: 'Yes. Select "Convert to JPG / JPEG" in the Output Format menu—we never convert formats silently without your choice.',
+        q: 'Does simply renaming .jpg to .jpeg change file size or quality?',
+        a: 'No—changing the filename extension never re-encodes pixels or reduces bytes. Run the file through the compressor to actually shrink KB size.',
+      },
+      {
+        q: 'How can I shrink a scanned .jpeg document without blurring small text?',
+        a: 'Keep quality above 75%, enable gradual dimension scaling only as needed (e.g., 1200px wide), and zoom into the Before/After preview before downloading.',
       },
     ],
   },

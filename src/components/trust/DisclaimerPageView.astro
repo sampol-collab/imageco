@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import { localizePath, type LocaleCode } from '../../i18n/locales';
+import { getTrustPagesCopy } from '../../i18n/trustPagesI18n';
+import { buildBreadcrumbSchema } from '../../lib/seo/structuredData';
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = 'en' } = Astro.props;
+const copy = getTrustPagesCopy(locale);
+const t = copy.disclaimer;
+const canonicalPath = localizePath('/disclaimer', locale);
+
+const breadcrumbs = [
+  { name: copy.homeLabel, url: localizePath('/', locale) },
+  { name: t.breadcrumb, url: canonicalPath },
+];
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  canonicalPath={canonicalPath}
+  locale={locale}
+  isLocalizedRoute={true}
+  structuredData={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="max-w-4xl mx-auto px-6 pt-8 pb-14 space-y-8">
+    <div class="space-y-3 pb-4 border-b border-[#D6D3D1] dark:border-[#3F3A36]">
+      <Breadcrumbs items={breadcrumbs} locale={locale} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{t.h1}</h1>
+      <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">{t.effectiveDate}</p>
+    </div>
+
+    <div class="space-y-6 text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+      {t.sections.map((section) => (
+        <section class="space-y-2">
+          <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">{section.heading}</h2>
+          <p>{section.body}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

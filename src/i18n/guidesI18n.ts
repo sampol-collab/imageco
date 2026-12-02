@@ -1,6 +1,7 @@
 import { GUIDE_ARTICLES, type GuideArticle } from '../data/guides';
 import { localizePath, type LocaleCode } from './locales';
 import { FAQ_GUIDE_TRANSLATIONS } from './faqGuideI18n';
+import { BENCHMARK_GUIDE_TRANSLATIONS } from './benchmarkGuideI18n';
 
 type NonEnglishLocale = Exclude<LocaleCode, 'en'>;
 
@@ -47,26 +48,26 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'Compresión con pérdida vs. sin pérdida',
           paragraphs: ['Todo flujo de optimización elige entre dos enfoques principales:'],
           bullets: [
-            'Sin pérdida (PNG, WebP sin pérdida): reorganiza secuencias de píxeles matemáticamente para restaurar cada píxel exacto. Ideal para logotipos, capturas de UI y diagramas.',
-            'Con pérdida (JPG/JPEG, WebP con pérdida): descarta detalles de alta frecuencia poco perceptibles y logra reducciones del 60 % al 90 % en fotografías.',
+            'Sin pérdida (PNG, WebP sin pérdida, optimización XML de SVG): reorganiza secuencias de píxeles o nodos vectoriales para restaurar el contenido exacto. Ideal para logotipos, capturas de UI y diagramas.',
+            'Con pérdida (JPG/JPEG, WebP con pérdida, AVIF): descarta detalles de alta frecuencia poco perceptibles y logra reducciones del 60 % al 90 % en fotografías.',
           ],
         },
         {
           heading: 'Compresión vs. Redimensionamiento vs. Conversión',
           paragraphs: [
-            'La compresión mejora la eficiencia de codificación manteniendo el ancho y alto en píxeles. El redimensionamiento cambia los píxeles totales (por ejemplo, de 4000×3000 px a 1200×900 px). La conversión cambia de códec (por ejemplo, PNG a WebP).',
+            'La compresión mejora la eficiencia de codificación manteniendo el ancho y alto en píxeles. El redimensionamiento cambia los píxeles totales (por ejemplo, de 4000×3000 px a 1200×900 px). La conversión cambia de códec (por ejemplo, PNG a WebP o AVIF).',
             'Para límites estrictos como 50 KB o 100 KB, combinar redimensionamiento moderado con ajuste inteligente de calidad conserva mucha mejor nitidez.',
           ],
         },
       ],
       table: {
         caption: 'Comparativa entre compresión con pérdida y sin pérdida',
-        headers: ['Atributo', 'Con pérdida (JPG, WebP)', 'Sin pérdida (PNG, WebP sin pérdida)'],
+        headers: ['Atributo', 'Con pérdida (JPG, WebP, AVIF)', 'Sin pérdida (PNG, SVG, WebP sin pérdida)'],
         rows: [
-          ['Reducción típica', '60 % – 90 % en fotos', '10 % – 40 % (mayor con cuantización)'],
-          ['Fidelidad de píxeles', 'Coincidencia perceptual cercana', '100 % exacta por píxel'],
+          ['Reducción típica', '60 % – 92 % en fotos', '10 % – 55 % (mayor con paleta)'],
+          ['Fidelidad de píxeles', 'Coincidencia perceptual cercana', '100 % exacta por píxel/vector'],
           ['Mejor uso', 'Fotografías, retratos, degradados', 'Logotipos, texto nítido, capturas'],
-          ['Transparencia', 'Sí en WebP · No en JPG', 'Sí (canal alfa completo)'],
+          ['Transparencia', 'Sí en WebP/AVIF · No en JPG', 'Sí (canal alfa completo / SVG)'],
         ],
       },
       relatedLabels: ['Abrir compresor de imágenes', 'Leer: JPG vs PNG vs WebP', 'Mantener calidad visual'],
@@ -74,11 +75,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'JPG vs PNG vs WebP: ¿qué formato de imagen elegir?',
       metaDescription:
-        'Compara JPG, PNG y WebP en peso, transparencia, comportamiento de calidad y mejores usos para sitios web y trámites.',
+        'Compara JPG, PNG, WebP, AVIF y SVG en peso, transparencia, comportamiento de calidad y mejores usos para sitios web y trámites.',
       category: 'Formatos',
       readTime: '6 min de lectura',
       directAnswer:
-        'Usa WebP para máxima velocidad web y transparencias ligeras, JPG para fotografías universales y formularios estrictos, y PNG cuando necesites nitidez sin pérdida en logotipos o capturas de texto.',
+        'Usa WebP (o AVIF) para máxima velocidad web y transparencias ligeras, JPG para fotografías universales y formularios estrictos, PNG para nitidez sin pérdida en capturas, y SVG para logotipos e iconos vectoriales.',
       sections: [
         {
           heading: '¿Por qué un PNG pesa más que un JPG?',
@@ -90,13 +91,13 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: '¿Qué formato produce el archivo más ligero?',
           paragraphs: [
-            'Entre los formatos universales del navegador, WebP produce de forma consistente el menor tamaño: entre un 25 % y un 35 % menos que JPG a calidad visual equivalente, y entre un 60 % y un 80 % menos que un PNG fotográfico.',
+            'Entre los formatos universales del navegador, WebP reduce entre un 25 % y un 35 % frente a JPG y hasta un 80 % frente a un PNG fotográfico manteniendo transparencia. AVIF puede ahorrar otro 20 %–30 % adicional en fotografía web cuando la plataforma lo admite.',
           ],
         },
         {
-          heading: 'Otros formatos (GIF, HEIC, SVG, AVIF)',
+          heading: 'Otros formatos (SVG, AVIF, BMP, GIF, HEIC, TIFF)',
           paragraphs: [
-            'ImageCompressPlus se enfoca con transparencia en JPG, JPEG, PNG y WebP, donde la precisión de tamaño objetivo y la decodificación directa en navegador son totalmente fiables.',
+            'ImageCompressPlus optimiza el código XML de gráficos vectoriales SVG localmente sin rasterizar, convierte BMP sin comprimir y GIF estáticos de un solo fotograma a WebP/PNG/JPG, y admite codificación AVIF nativa en navegadores modernos (con respaldo WebP transparente). Los GIF animados multifotograma, HEIC en escritorio Windows y TIFF multipágina se detectan y explican con claridad sin degradarlos en silencio.',
           ],
         },
       ],
@@ -107,9 +108,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', 'Con pérdida', 'No', 'Fotos, portales de trámites, correo electrónico'],
           ['PNG', 'Sin pérdida', 'Sí', 'Logotipos, capturas con texto pequeño, recortes'],
           ['WebP', 'Con pérdida y sin pérdida', 'Sí', 'Sitios web, Core Web Vitals, tiendas online'],
+          ['AVIF', 'Con pérdida y sin pérdida', 'Sí', 'Fotografía web de última generación y banners ligeros'],
+          ['SVG', 'Vector XML', 'Sí', 'Logotipos, iconos de interfaz y diagramas escalables'],
         ],
       },
-      relatedLabels: ['Compresor JPG', 'Compresor PNG', 'Compresor WebP'],
+      relatedLabels: ['Compresor JPG', 'Compresor PNG', 'Compresor WebP', 'Optimizador SVG'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: 'Cómo elegir la calidad de imagen sin dañar la nitidez visual',
@@ -364,25 +367,26 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'Compressão com perda vs. sem perda',
           paragraphs: ['Todo fluxo escolhe entre duas abordagens fundamentais:'],
           bullets: [
-            'Sem perda (PNG, WebP sem perda): reorganiza sequências de pixels mantendo 100% da fidelidade original. Ideal para logotipos e capturas de tela.',
-            'Com perda (JPG/JPEG, WebP com perda): descarta detalhes de alta frequência pouco visíveis, reduzindo fotografias em 60% a 90%.',
+            'Sem perda (PNG, WebP sem perda, otimização XML de SVG): reorganiza sequências de pixels ou nós vetoriais mantendo 100% da fidelidade original. Ideal para logotipos e capturas de tela.',
+            'Com perda (JPG/JPEG, WebP com perda, AVIF): descarta detalhes de alta frequência pouco visíveis, reduzindo fotografias em 60% a 90%.',
           ],
         },
         {
           heading: 'Compressão vs. Redimensionamento vs. Conversão',
           paragraphs: [
-            'Comprimir otimiza a codificação mantendo largura e altura. Redimensionar altera os pixels totais. Converter troca o codec (ex.: PNG para WebP).',
+            'Comprimir otimiza a codificação mantendo largura e altura em pixels. Redimensionar altera os pixels totais (por exemplo, de 4000×3000 px para 1200×900 px). Converter troca o codec subjacente (ex.: PNG para WebP ou AVIF).',
+            'Para limites rígidos como 50 KB ou 100 KB, combinar redimensionamento moderado com ajuste de qualidade preserva muito mais nitidez.',
           ],
         },
       ],
       table: {
         caption: 'Comparação entre compressão com perda e sem perda',
-        headers: ['Atributo', 'Com perda (JPG, WebP)', 'Sem perda (PNG, WebP sem perda)'],
+        headers: ['Atributo', 'Com perda (JPG, WebP, AVIF)', 'Sem perda (PNG, SVG, WebP sem perda)'],
         rows: [
-          ['Redução típica', '60% – 90% em fotos', '10% – 40% (maior com quantização)'],
-          ['Preservação de pixels', 'Equivalência perceptual', '100% exata'],
+          ['Redução típica', '60% – 92% em fotos', '10% – 55% (maior com quantização)'],
+          ['Preservação de pixels', 'Equivalência perceptual', '100% exata por pixel/vetor'],
           ['Melhor uso', 'Fotografias e gradientes', 'Logotipos, ícones e texto nítido'],
-          ['Transparência', 'Sim no WebP · Não no JPG', 'Sim (canal alfa completo)'],
+          ['Transparência', 'Sim no WebP/AVIF · Não no JPG', 'Sim (canal alfa completo / SVG)'],
         ],
       },
       relatedLabels: ['Testar compressor de imagens', 'Ler: JPG vs PNG vs WebP', 'Manter qualidade visual'],
@@ -390,22 +394,29 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'JPG vs PNG vs WebP: qual formato de imagem escolher?',
       metaDescription:
-        'Compare JPG, PNG e WebP em tamanho de arquivo, transparência, qualidade e casos de uso ideais para web e formulários.',
+        'Compare JPG, PNG, WebP, AVIF e SVG em tamanho de arquivo, transparência, qualidade e casos de uso ideais para web e formulários.',
       category: 'Formatos',
       readTime: '6 min de leitura',
       directAnswer:
-        'Use WebP para máxima velocidade na web e transparência leve, JPG para fotografias e portais rígidos, e PNG quando precisar de nitidez sem perda em logotipos e interfaces.',
+        'Use WebP (ou AVIF) para máxima velocidade na web e transparência leve, JPG para fotografias e portais rígidos, PNG para nitidez sem perda em interfaces e SVG para logotipos vetoriais infinitamente escaláveis.',
       sections: [
         {
           heading: 'Por que um PNG é maior que um JPG?',
           paragraphs: [
-            'Fotografias têm ruído natural e gradientes contínuos; por ser sem perda, o PNG grava cada variação, gerando arquivos 4× a 10× maiores.',
+            'Fotografias têm ruído natural e gradientes contínuos onde quase nenhum pixel vizinho é idêntico; por ser sem perda, o PNG grava cada variação, gerando arquivos 4× a 10× maiores que um JPG limpo.',
+            'Já um logotipo com poucas cores comprime muito bem em PNG e mantém bordas nítidas sem artefatos ao redor do texto.',
           ],
         },
         {
           heading: 'Qual formato gera o menor arquivo?',
           paragraphs: [
-            'Entre formatos amplamente suportados, o WebP entrega arquivos 25% a 35% menores que o JPG com qualidade equivalente e até 80% menores que PNGs fotográficos.',
+            'Entre formatos amplamente suportados, o WebP entrega arquivos 25% a 35% menores que o JPG com qualidade equivalente e até 80% menores que PNGs fotográficos. O AVIF reduz fotos em mais 20%–30% quando suportado pela plataforma.',
+          ],
+        },
+        {
+          heading: 'Outros formatos (SVG, AVIF, BMP, GIF, HEIC, TIFF)',
+          paragraphs: [
+            'O ImageCompressPlus otimiza código XML de SVG vetorial localmente sem rasterizar, converte BMPs sem compressão e GIFs estáticos de quadro único em WebP/PNG/JPG, e oferece codificação AVIF nativa em navegadores modernos (com fallback transparente para WebP). GIFs animados, HEIC em desktop Windows e TIFFs multipágina são detectados com avisos claros em vez de degradação silenciosa.',
           ],
         },
       ],
@@ -416,9 +427,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', 'Com perda', 'Não', 'Fotos, cadastros e anexos de e-mail'],
           ['PNG', 'Sem perda', 'Sim', 'Logotipos, capturas com texto e recortes'],
           ['WebP', 'Com e sem perda', 'Sim', 'Sites, Core Web Vitals e e-commerce'],
+          ['AVIF', 'Com e sem perda', 'Sim', 'Fotografia web avançada e banners leves'],
+          ['SVG', 'Vetor XML', 'Sim', 'Logotipos, ícones de UI e diagramas escaláveis'],
         ],
       },
-      relatedLabels: ['Compressor JPG', 'Compressor PNG', 'Compressor WebP'],
+      relatedLabels: ['Compressor JPG', 'Compressor PNG', 'Compressor WebP', 'Otimizador SVG'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: 'Como escolher a qualidade da imagem sem perder nitidez',
@@ -648,26 +661,33 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'Comment la compression réduit le poids',
           paragraphs: [
             'Un bitmap brut stocke les canaux RVB de chaque pixel : 12 millions de pixels représentent environ 36 Mo non compressés.',
-            "Les encodeurs regroupent les couleurs répétitives et suppriment les métadonnées EXIF lourdes comme les coordonnées GPS.",
+            "Les encodeurs regroupent les couleurs répétitives et suppriment les métadonnées EXIF lourdes comme les coordonnées GPS ou les vignettes intégrées.",
           ],
         },
         {
           heading: 'Compression avec perte vs sans perte',
           paragraphs: ['Chaque méthode répond à un besoin précis :'],
           bullets: [
-            'Sans perte (PNG, WebP sans perte) : restitue chaque pixel à l’identique. Idéal pour logos, captures et schémas.',
-            'Avec perte (JPG/JPEG, WebP) : réduit le poids des photos de 60 % à 90 % en écartant les hautes fréquences peu visibles.',
+            'Sans perte (PNG, WebP sans perte, optimisation XML SVG) : restitue chaque pixel ou tracé à l’identique. Idéal pour logos, captures et schémas.',
+            'Avec perte (JPG/JPEG, WebP, AVIF) : réduit le poids des photos de 60 % à 90 % en écartant les hautes fréquences peu visibles.',
+          ],
+        },
+        {
+          heading: 'Compression vs Redimensionnement vs Conversion',
+          paragraphs: [
+            'La compression optimise l’encodage en gardant la largeur et la hauteur en pixels intactes. Le redimensionnement modifie les dimensions (par ex. 4000×3000 px vers 1200×900 px). La conversion change de codec (ex. PNG vers WebP ou AVIF).',
+            'Pour respecter des plafonds stricts de 50 Ko ou 100 Ko, associer un redimensionnement modéré à un ajustement intelligent de qualité conserve une bien meilleure netteté.',
           ],
         },
       ],
       table: {
         caption: 'Comparatif avec perte vs sans perte',
-        headers: ['Critère', 'Avec perte (JPG, WebP)', 'Sans perte (PNG, WebP sans perte)'],
+        headers: ['Critère', 'Avec perte (JPG, WebP, AVIF)', 'Sans perte (PNG, SVG, WebP sans perte)'],
         rows: [
-          ['Réduction typique', '60 % – 90 % sur photos', '10 % – 40 % (plus avec palette)'],
-          ['Fidélité des pixels', 'Proximité perceptuelle', '100 % exacte'],
+          ['Réduction typique', '60 % – 92 % sur photos', '10 % – 55 % (plus avec palette)'],
+          ['Fidélité des pixels', 'Proximité perceptuelle', '100 % exacte par pixel/vecteur'],
           ['Sujet idéal', 'Photos, portraits, dégradés', 'Logos, captures avec texte net'],
-          ['Transparence', 'Oui (WebP) · Non (JPG)', 'Oui (canal alpha complet)'],
+          ['Transparence', 'Oui (WebP/AVIF) · Non (JPG)', 'Oui (canal alpha complet / SVG)'],
         ],
       },
       relatedLabels: ['Ouvrir le compresseur', 'Lire : JPG vs PNG vs WebP', 'Préserver la qualité'],
@@ -675,22 +695,29 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'JPG vs PNG vs WebP : quel format image choisir ?',
       metaDescription:
-        'Comparez JPG, PNG et WebP : poids, transparence, qualité et usages recommandés pour sites web et démarches.',
+        'Comparez JPG, PNG, WebP, AVIF et SVG : poids, transparence, qualité et usages recommandés pour sites web et démarches.',
       category: 'Formats',
       readTime: '6 min de lecture',
       directAnswer:
-        'Choisissez WebP pour la performance web et la transparence légère, JPG pour les photos et formulaires stricts, et PNG pour les logos ou captures sans perte.',
+        'Choisissez WebP (ou AVIF) pour la performance web et la transparence légère, JPG pour les photos et formulaires stricts, PNG pour les captures sans perte et SVG pour des logos vectoriels infiniment nets.',
       sections: [
         {
           heading: 'Pourquoi un PNG est-il plus lourd qu’un JPG ?',
           paragraphs: [
-            'Une photo contient du bruit capteur continu qu’un encodage sans perte comme le PNG doit mémoriser intégralement, produisant des fichiers 4× à 10× plus volumineux.',
+            'Une photo contient du bruit capteur continu qu’un encodage sans perte comme le PNG doit mémoriser intégralement, produisant des fichiers 4× à 10× plus volumineux qu’un JPG propre.',
+            'À l’inverse, un logo à peu de couleurs se compresse très efficacement en PNG tout en gardant des contours nets autour du texte.',
           ],
         },
         {
           heading: 'Quel format génère le fichier le plus léger ?',
           paragraphs: [
-            'WebP produit des fichiers 25 % à 35 % plus légers que JPG à qualité équivalente, tout en gérant la transparence.',
+            'WebP produit des fichiers 25 % à 35 % plus légers que JPG à qualité équivalente et 60 % à 80 % plus légers qu’un PNG photo, tout en gérant la transparence. AVIF réduit encore les photographies de 20 %–30 % sur les navigateurs compatibles.',
+          ],
+        },
+        {
+          heading: 'Autres formats (SVG, AVIF, BMP, GIF, HEIC, TIFF)',
+          paragraphs: [
+            'ImageCompressPlus minifie les fichiers vectoriels SVG localement sans rastériser, convertit les BMP bruts et GIF statiques mono-image en WebP/PNG/JPG, et encode en AVIF natif (avec repli WebP transparent). Les GIF animés multi-images, HEIC sous Windows et TIFF multipages sont détectés avec explication claire.',
           ],
         },
       ],
@@ -701,9 +728,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', 'Avec perte', 'Non', 'Photos, portails administratifs, e-mails'],
           ['PNG', 'Sans perte', 'Oui', 'Logos, captures UI, détourages nets'],
           ['WebP', 'Avec et sans perte', 'Oui', 'Sites web, Core Web Vitals, e-commerce'],
+          ['AVIF', 'Avec et sans perte', 'Oui', 'Photographie web nouvelle génération & bannières'],
+          ['SVG', 'Vecteur XML', 'Oui', 'Logos d’entreprise, icônes UI, schémas'],
         ],
       },
-      relatedLabels: ['Compresseur JPG', 'Compresseur PNG', 'Compresseur WebP'],
+      relatedLabels: ['Compresseur JPG', 'Compresseur PNG', 'Compresseur WebP', 'Optimiseur SVG'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: 'Comment régler la qualité sans dégrader le rendu visuel',
@@ -915,26 +944,33 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'Wie Komprimierung Dateigröße spart',
           paragraphs: [
-            'Unkomprimierte 12-Megapixel-Bilder belegen rund 36 MB Rohdaten. Encoder fassen ähnliche Bereiche zusammen und entfernen unnötige EXIF-Metadaten.',
+            'Unkomprimierte 12-Megapixel-Bilder belegen rund 36 MB Rohdaten. Encoder fassen ähnliche Farbbereiche zusammen, trennen Helligkeit von feinen Farbübergängen und entfernen unnötige EXIF-Metadaten wie GPS-Koordinaten.',
           ],
         },
         {
           heading: 'Verlustbehaftet vs. verlustfrei',
           paragraphs: ['Beide Verfahren haben klare Stärken:'],
           bullets: [
-            'Verlustfrei (PNG, WebP Lossless): stellt jedes Pixel exakt wieder her – ideal für Logos, UI-Screenshots und Grafiken.',
-            'Verlustbehaftet (JPG/JPEG, WebP Lossy): reduziert Fotos um 60 %–90 % bei nahezu identischer Wahrnehmung.',
+            'Verlustfrei (PNG, WebP Lossless, SVG-XML-Optimierung): stellt jedes Pixel oder jeden Vektorpfad exakt wieder her – ideal für Logos, UI-Screenshots und Diagramme.',
+            'Verlustbehaftet (JPG/JPEG, WebP Lossy, AVIF): reduziert Fotos um 60 %–90 % bei nahezu identischer Wahrnehmung.',
+          ],
+        },
+        {
+          heading: 'Komprimierung vs. Skalierung vs. Formatwechsel',
+          paragraphs: [
+            'Komprimierung verbessert die Kodierung bei unveränderter Pixelbreite und -höhe. Skalierung reduziert die Pixelzahl (z. B. von 4000×3000 px auf 1200×900 px). Formatkonvertierung wechselt den Codec (z. B. PNG zu WebP oder AVIF).',
+            'Für strenge Limits wie 50 KB oder 100 KB liefert moderates Skalieren plus gezielte Qualitätsanpassung sichtbar schärfere Ergebnisse als reine Extremkomprimierung.',
           ],
         },
       ],
       table: {
         caption: 'Vergleich: Verlustbehaftete vs. verlustfreie Komprimierung',
-        headers: ['Merkmal', 'Verlustbehaftet (JPG, WebP)', 'Verlustfrei (PNG, WebP Lossless)'],
+        headers: ['Merkmal', 'Verlustbehaftet (JPG, WebP, AVIF)', 'Verlustfrei (PNG, SVG, WebP Lossless)'],
         rows: [
-          ['Typische Einsparung', '60 % – 90 % bei Fotos', '10 % – 40 % (höher mit Palette)'],
-          ['Pixeltreue', 'Visuell nahezu identisch', '100 % exakt'],
+          ['Typische Einsparung', '60 % – 92 % bei Fotos', '10 % – 55 % (höher mit Palette)'],
+          ['Pixeltreue', 'Visuell nahezu identisch', '100 % exakt (Pixel/Vektor)'],
           ['Ideal für', 'Fotos, Porträts, Verläufe', 'Logos, Text-Screenshots, Grafiken'],
-          ['Transparenz', 'WebP ja · JPG nein', 'Ja (voller Alphakanal)'],
+          ['Transparenz', 'WebP & AVIF ja · JPG nein', 'Ja (voller Alphakanal / SVG)'],
         ],
       },
       relatedLabels: ['Bildkompressor öffnen', 'JPG vs PNG vs WebP lesen', 'Qualität erhalten'],
@@ -942,16 +978,29 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'JPG vs. PNG vs. WebP: Welches Bildformat ist das richtige?',
       metaDescription:
-        'Vergleich von JPG, PNG und WebP bei Dateigröße, Transparenz, Qualität und Einsatzbereichen im Web.',
+        'Vergleich von JPG, PNG, WebP, AVIF und SVG bei Dateigröße, Transparenz, Qualität und Einsatzbereichen im Web.',
       category: 'Formate',
       readTime: '6 Min. Lesezeit',
       directAnswer:
-        'Nutzen Sie WebP für schnelle Websites und leichte Transparenz, JPG für Fotos und Bewerbungsportale sowie PNG für verlustfreie Logos und Textgrafiken.',
+        'Nutzen Sie WebP (oder AVIF) für schnelle Websites und leichte Transparenz, JPG für Fotos und Bewerbungsportale, PNG für verlustfreie Screenshots und SVG für gestochen scharfe Logos.',
       sections: [
         {
           heading: 'Warum ist PNG größer als JPG?',
           paragraphs: [
             'Fotos enthalten kontinuierliche Farbverläufe und Sensorrauschen, die PNG verlustfrei exakt speichern muss – oft 4× bis 10× größer als JPG.',
+            'Ein Logo mit wenigen flachen Farben dagegen komprimiert in PNG sehr kompakt und hält Textkanten ohne Kompressionsartefakte sauber.',
+          ],
+        },
+        {
+          heading: 'Welches Format erzeugt die kleinste Datei?',
+          paragraphs: [
+            'Unter den breit unterstützten Webformaten spart WebP meist 25 %–35 % gegenüber JPG und 60 %–80 % gegenüber Foto-PNGs bei voller Transparenz. AVIF reduziert Fotos bei passender Plattform oft um weitere 20 %–30 %.',
+          ],
+        },
+        {
+          heading: 'Weitere Formate (SVG, AVIF, BMP, GIF, HEIC, TIFF)',
+          paragraphs: [
+            'ImageCompressPlus optimiert SVG-Vektorgrafiken lokal ohne Rasterung, konvertiert unkomprimierte BMPs sowie statische Einzelbild-GIFs sauber nach WebP/PNG/JPG und bietet native AVIF-Kodierung im Browser (mit transparentem WebP-Fallback). Animierte GIFs, HEIC unter Windows und mehrseitige TIFFs werden transparent erkannt und erklärt.',
           ],
         },
       ],
@@ -962,9 +1011,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', 'Verlustbehaftet', 'Nein', 'Fotos, Online-Portale, E-Mail-Anhänge'],
           ['PNG', 'Verlustfrei', 'Ja', 'Logos, Screenshots mit Text, Freisteller'],
           ['WebP', 'Beides', 'Ja', 'Websites, Core Web Vitals, Online-Shops'],
+          ['AVIF', 'Beides', 'Ja', 'Moderne Webfotografie & leichte Hero-Motive'],
+          ['SVG', 'Vektor-XML', 'Ja', 'Firmenlogos, UI-Icons, skalierbare Diagramme'],
         ],
       },
-      relatedLabels: ['JPG-Kompressor', 'PNG-Kompressor', 'WebP-Kompressor'],
+      relatedLabels: ['JPG-Kompressor', 'PNG-Kompressor', 'WebP-Kompressor', 'SVG-Optimierer'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: 'Bildqualität richtig wählen ohne Schärfeverlust',
@@ -1176,26 +1227,33 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: '画像圧縮がファイルサイズを小さくする仕組み',
           paragraphs: [
-            '1200万画素の未圧縮ビットマップは約36MBに達します。エンコーダーは隣接ピクセルの規則性をまとめ、GPS等の重いEXIF情報を省いて大幅に軽量化します。',
+            '1200万画素の未圧縮ビットマップは約36MBに達します。エンコーダーは隣接ピクセルの規則性をまとめ、明るさ情報と色差情報を分離し、GPS等の重いEXIFメタデータを省いて大幅に軽量化します。',
           ],
         },
         {
           heading: '非可逆圧縮（Lossy）と可逆圧縮（Lossless）の違い',
           paragraphs: ['用途に応じて2つの方式を使い分けます。'],
           bullets: [
-            '可逆圧縮（PNG / 可逆WebP）：ピクセルを100%復元可能。ロゴや文字入りスクリーンショットに最適。',
-            '非可逆圧縮（JPG / 非可逆WebP）：写真データを60%〜90%削減でき、実務で最も汎用性が高い方式です。',
+            '可逆圧縮（PNG / 可逆WebP / SVG XML最適化）：ピクセルやベクター情報を100%復元可能。ロゴや文字入りスクリーンショットに最適。',
+            '非可逆圧縮（JPG / 非可逆WebP / AVIF）：写真データを60%〜90%削減でき、Webや書類提出で広く使われます。',
+          ],
+        },
+        {
+          heading: '圧縮・リサイズ・形式変換の使い分け',
+          paragraphs: [
+            '圧縮は縦横ピクセル数を変えずに保存効率を高めます。リサイズはピクセル寸法そのもの（例：4000×3000px→1200×900px）を縮小します。形式変換はPNGからWebPやAVIFなど別コーデックへ切り替えます。',
+            '50KBや100KBなどの厳しい上限では、適度なリサイズと画質調整を組み合わせる方が鮮明さを保てます。',
           ],
         },
       ],
       table: {
         caption: '非可逆圧縮と可逆圧縮の比較',
-        headers: ['項目', '非可逆（JPG / WebP）', '可逆（PNG / 可逆WebP）'],
+        headers: ['項目', '非可逆（JPG / WebP / AVIF）', '可逆（PNG / SVG / 可逆WebP）'],
         rows: [
-          ['一般的な削減率', '写真で 60% – 90%', '10% – 40%（減色でさらに削減）'],
-          ['画素の再現性', '視覚的近似', '100%完全一致'],
+          ['一般的な削減率', '写真で 60% – 92%', '10% – 55%（減色でさらに削減）'],
+          ['画素の再現性', '視覚的近似', '100%完全一致（画素/ベクター）'],
           ['適した画像', '風景・人物写真・グラデーション', 'ロゴ・UI画面・図表'],
-          ['透過対応', 'WebPは可 · JPGは不可', '対応（アルファチャンネル）'],
+          ['透過対応', 'WebP/AVIFは可 · JPGは不可', '対応（アルファチャンネル / SVG）'],
         ],
       },
       relatedLabels: ['画像圧縮ツールを試す', 'JPG・PNG・WebP比較を読む', '高画質のまま圧縮'],
@@ -1203,16 +1261,29 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'JPG・PNG・WebPの違いと最適な画像形式の選び方',
       metaDescription:
-        'JPG、PNG、WebPのファイルサイズ・透過対応・画質特性を比較し、サイト制作や提出書類での最適な使い分けを解説します。',
+        'JPG、PNG、WebP、AVIF、SVGのファイルサイズ・透過対応・画質特性を比較し、サイト制作や提出書類での最適な使い分けを解説します。',
       category: 'フォーマット',
       readTime: '約6分',
       directAnswer:
-        'Web表示の高速化と軽量透過にはWebP、写真や各種申請フォーム提出にはJPG、ロゴや文字くっきり画像にはPNGを選ぶのが最適です。',
+        'Web表示の高速化と軽量透過にはWebP（またはAVIF）、写真や各種申請フォーム提出にはJPG、文字くっきり画面にはPNG、拡大しても滲まないロゴにはSVGを選ぶのが最適です。',
       sections: [
         {
           heading: 'なぜPNGはJPGより大きくなりやすいのか',
           paragraphs: [
             '写真には細かな階調やセンサーノイズが含まれるため、完全一致を保つPNGではJPGの4〜10倍のサイズになることが一般的です。',
+            '逆に色数の少ないロゴやイラストはPNGで効率よく圧縮でき、文字周りのブロックノイズも発生しません。',
+          ],
+        },
+        {
+          heading: '最もファイルが小さくなる形式はどれか',
+          paragraphs: [
+            '広く普及したWeb形式ではWebPがJPGより約25%〜35%小さく、写真PNGと比べても60%〜80%軽量で透過も維持できます。さらにAVIFは対応環境においてWeb写真をおよそ20%〜30%追加で削減できます。',
+          ],
+        },
+        {
+          heading: 'その他の形式（SVG・AVIF・BMP・GIF・HEIC・TIFF）',
+          paragraphs: [
+            'ImageCompressPlusはSVGベクターをラスタライズせずローカル最適化し、非圧縮BMPや静止1フレームGIFをWebP/PNG/JPGへ変換、さらにモダンブラウザのAVIFエンコード（透過WebPフォールバック付き）にも対応しています。アニメーションGIF・Windows環境のHEIC・複数ページTIFFは曖昧に劣化させず明確に案内します。',
           ],
         },
       ],
@@ -1223,9 +1294,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', '非可逆', '非対応', '写真、オンライン申請、メール添付'],
           ['PNG', '可逆', '対応', 'ロゴ、細かな文字入りスクショ、切り抜き'],
           ['WebP', '非可逆・可逆', '対応', 'Webサイト、Core Web Vitals、EC'],
+          ['AVIF', '非可逆・可逆', '対応', '次世代Web写真・超軽量ヒーロー画像'],
+          ['SVG', 'ベクターXML', '対応', '企業ロゴ、UIアイコン、拡大可能な図解'],
         ],
       },
-      relatedLabels: ['JPG圧縮ツール', 'PNG圧縮ツール', 'WebP圧縮ツール'],
+      relatedLabels: ['JPG圧縮ツール', 'PNG圧縮ツール', 'WebP圧縮ツール', 'SVG最適化ツール'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: '画質を損なわない圧縮品質（%）の決め方',
@@ -1438,26 +1511,33 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: '为什么压缩能大幅减小体积',
           paragraphs: [
-            '一张 1200 万像素未压缩位图约占 36 MB。编码器会合并连续色块并移除 GPS 等冗余 EXIF 元数据。',
+            '一张 1200 万像素未压缩位图约占 36 MB。编码器会合并连续色块、分离亮度与色度变化，并移除 GPS 坐标和内嵌缩略图等冗余 EXIF 元数据。',
           ],
         },
         {
           heading: '有损压缩与无损压缩的区别',
           paragraphs: ['常见流程在两种方案中权衡：'],
           bullets: [
-            '无损压缩（PNG、无损 WebP）：像素 100% 精确还原，适合 Logo、界面截图和文字图表。',
-            '有损压缩（JPG/JPEG、有损 WebP）：照片通常可缩减 60%–90%，清晰度依然出色。',
+            '无损压缩（PNG、无损 WebP、SVG XML 优化）：像素或矢量节点 100% 精确还原，适合 Logo、界面截图和文字图表。',
+            '有损压缩（JPG/JPEG、有损 WebP、AVIF）：照片通常可缩减 60%–90%，清晰度依然出色。',
+          ],
+        },
+        {
+          heading: '压缩、调整尺寸与格式转换的区别',
+          paragraphs: [
+            '压缩在保持像素宽高不变的前提下提升编码效率；调整尺寸会减少总像素数（例如从 4000×3000px 缩至 1200×900px）；格式转换则是切换到更高效的编码器（例如 PNG 转 WebP 或 AVIF）。',
+            '面对 50KB 或 100KB 等严格体积限制时，适度缩尺配合智能画质搜寻比单纯极限降画质清晰得多。',
           ],
         },
       ],
       table: {
         caption: '有损与无损图片压缩对比',
-        headers: ['特性', '有损（JPG / WebP）', '无损（PNG / 无损 WebP）'],
+        headers: ['特性', '有损（JPG / WebP / AVIF）', '无损（PNG / SVG / 无损 WebP）'],
         rows: [
-          ['常见体积缩减', '照片约 60% – 90%', '10% – 40%（配合调色板更高）'],
-          ['像素保真度', '视觉感知接近', '100% 像素一致'],
+          ['常见体积缩减', '照片约 60% – 92%', '10% – 55%（配合调色板更高）'],
+          ['像素保真度', '视觉感知接近', '100% 像素/矢量一致'],
           ['适用场景', '摄影照片、人像、渐变背景', 'Logo、清晰文字截图、线条图'],
-          ['透明背景', 'WebP 支持 · JPG 不支持', '支持完整透明通道'],
+          ['透明背景', 'WebP/AVIF 支持 · JPG 不支持', '支持完整透明通道 / SVG'],
         ],
       },
       relatedLabels: ['使用图片压缩器', '阅读：JPG vs PNG vs WebP', '无损画质技巧'],
@@ -1465,16 +1545,29 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'JPG、PNG 与 WebP 格式对比：应该如何选择？',
       metaDescription:
-        '全面对比 JPG、PNG 和 WebP 的文件体积、透明通道、压缩表现与适用场景。',
+        '全面对比 JPG、PNG、WebP、AVIF 与 SVG 的文件体积、透明通道、压缩表现与适用场景。',
       category: '格式对比',
       readTime: '约 6 分钟',
       directAnswer:
-        '现代网站速度与轻量透明图优先选 WebP；照片及严格报名上传表单首选 JPG；需要无损清晰 Logo 或文字截图时用 PNG。',
+        '现代网站速度与轻量透明图优先选 WebP（或 AVIF）；照片及严格报名上传表单首选 JPG；无损截图用 PNG；无限清晰图标与 Logo 选用 SVG。',
       sections: [
         {
           heading: '为什么同一张照片 PNG 比 JPG 大得多？',
           paragraphs: [
             '相机照片带有连续光影变化和微噪点，无损 PNG 必须完整记录每个变化，体积常达同图 JPG 的 4–10 倍。',
+            '相反，色彩简单的平面 Logo 用 PNG 压缩率极高，且文字边缘不会出现 JPG 常见的涂抹伪影。',
+          ],
+        },
+        {
+          heading: '哪种格式生成的图片最小？',
+          paragraphs: [
+            '在主流兼容格式中，WebP 相比同画质 JPG 可再减重 25%–35%，比照片级 PNG 小 60%–80% 且保留透明通道；而新一代 AVIF 在支持环境中还能让摄影图再小 20%–30%。',
+          ],
+        },
+        {
+          heading: '其他格式支持说明（SVG、AVIF、BMP、GIF、HEIC、TIFF）',
+          paragraphs: [
+            'ImageCompressPlus 可在本地直接精简 SVG 矢量代码而不做栅格化，将未压缩 BMP 和静态单帧 GIF 转为 WebP/PNG/JPG，并在现代浏览器中原生编码 AVIF（自动兼容透明 WebP 回退）。多帧动态 GIF、桌面端 HEIC 与多页 TIFF 均会被识别并如实提示。',
           ],
         },
       ],
@@ -1485,9 +1578,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', '有损', '不支持', '日常摄影、考试报名上传、邮件附件'],
           ['PNG', '无损', '支持', 'Logo、小字截图、透明抠图'],
           ['WebP', '有损与无损', '支持', '网站加速、Core Web Vitals、电商商品图'],
+          ['AVIF', '有损与无损', '支持', '新一代网页摄影与超轻首屏大图'],
+          ['SVG', '矢量 XML', '支持', '品牌 Logo、UI 图标、无限缩放图表'],
         ],
       },
-      relatedLabels: ['JPG 压缩器', 'PNG 压缩器', 'WebP 压缩器'],
+      relatedLabels: ['JPG 压缩器', 'PNG 压缩器', 'WebP 压缩器', 'SVG 压缩优化器'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: '如何在不破坏清晰度的前提下设置压缩画质',
@@ -1693,26 +1788,33 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'कम्प्रेशन से फ़ाइल साइज कैसे घटता है',
           paragraphs: [
-            'एक बिना कम्प्रेस 12MP फोटो लगभग 36MB की होती है। एनकोडर दोहराए जाने वाले रंगों को समेटता है और भारी EXIF मेटाडेटा हटा देता है।',
+            'एक बिना कम्प्रेस की गई 12MP फोटो लगभग 36MB कच्चा डेटा लेती है। एनकोडर मिलते-जुलते रंगों को समेटता है, चमक और रंग की बारीकियों को अलग करता है तथा GPS जैसे भारी EXIF मेटाडेटा को हटा देता है।',
           ],
         },
         {
           heading: 'लॉसी बनाम लॉसलेस कम्प्रेशन',
           paragraphs: ['हर वर्कफ़्लो इन दो तरीकों में से चुनता है:'],
           bullets: [
-            'लॉसलैस (PNG, Lossless WebP): हर पिक्सल 100% सटीक रहता है—लोगो और टेक्स्ट स्क्रीनशॉट के लिए उत्तम।',
-            'लॉसी (JPG/JPEG, Lossy WebP): फ़ोटो का साइज 60%–90% तक कम कर देता है।',
+            'लॉसलैस (PNG, Lossless WebP, SVG XML ऑप्टिमाइज़ेशन): हर पिक्सल या वेक्टर 100% सटीक रहता है—लोगो और टेक्स्ट स्क्रीनशॉट के लिए उत्तम।',
+            'लॉसी (JPG/JPEG, Lossy WebP, AVIF): फ़ोटो का साइज 60%–90% तक कम कर देता है और देखने में साफ रहता है।',
+          ],
+        },
+        {
+          heading: 'कम्प्रेशन बनाम रीसाइज़िंग बनाम फ़ॉर्मेट बदलना',
+          paragraphs: [
+            'कम्प्रेशन पिक्सल चौड़ाई-ऊंचाई बदले बिना एन्कोडिंग क्षमता बढ़ाता है। रीसाइज़िंग कुल पिक्सल बदलता है (जैसे 4000×3000px से 1200×900px)। फ़ॉर्मेट कन्वर्ज़न कोडेक बदलता है (जैसे PNG से WebP या AVIF)।',
+            '50KB या 100KB जैसी सख्त सीमा के लिए हल्का रीसाइज़ और स्मार्ट क्वालिटी ट्यूनिंग एक साथ इस्तेमाल करने से फोटो कहीं ज़्यादा साफ़ दिखती है।',
           ],
         },
       ],
       table: {
         caption: 'लॉसी और लॉसलैस कम्प्रेशन की तुलना',
-        headers: ['विशेषता', 'लॉसी (JPG, WebP)', 'लॉसलैस (PNG, Lossless WebP)'],
+        headers: ['विशेषता', 'लॉसी (JPG, WebP, AVIF)', 'लॉसलैस (PNG, SVG, Lossless WebP)'],
         rows: [
-          ['सामान्य बचत', 'फ़ोटो पर 60% – 90%', '10% – 40% (पैलेट से अधिक)'],
-          ['पिक्सल सटीकता', 'दृश्य के करीब', '100% सटीक'],
+          ['सामान्य बचत', 'फ़ोटो पर 60% – 92%', '10% – 55% (पैलेट से अधिक)'],
+          ['पिक्सल सटीकता', 'दृश्य के करीब', '100% सटीक (पिक्सल/वेक्टर)'],
           ['उत्तम उपयोग', 'फ़ोटो, पोर्ट्रेट, ग्रेडिएंट', 'लोगो, स्पष्ट टेक्स्ट, आइकन'],
-          ['पारदर्शिता', 'WebP हाँ · JPG नहीं', 'हाँ (पूर्ण अल्फा)'],
+          ['पारदर्शिता', 'WebP/AVIF हाँ · JPG नहीं', 'हाँ (पूर्ण अल्फा / SVG)'],
         ],
       },
       relatedLabels: ['इमेज कम्प्रेसर खोलें', 'JPG vs PNG vs WebP पढ़ें', 'क्वालिटी बनाए रखें'],
@@ -1720,16 +1822,29 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'JPG बनाम PNG बनाम WebP: कौन-सा फ़ॉर्मेट चुनें?',
       metaDescription:
-        'वेबसाइट, सरकारी पोर्टल और लोगो के लिए JPG, PNG और WebP के आकार, पारदर्शिता और क्वालिटी की तुलना करें।',
+        'वेबसाइट, सरकारी पोर्टल और लोगो के लिए JPG, PNG, WebP, AVIF और SVG के आकार, पारदर्शिता और क्वालिटी की तुलना करें।',
       category: 'फ़ॉर्मेट गाइड',
       readTime: '6 मिनट पठन',
       directAnswer:
-        'तेज़ वेबसाइट और हल्के पारदर्शी ग्राफिक्स के लिए WebP, फ़ोटो और फॉर्म पोर्टल के लिए JPG, तथा लॉसलैस लोगो व टेक्स्ट के लिए PNG चुनें।',
+        'तेज़ वेबसाइट और हल्के पारदर्शी ग्राफिक्स के लिए WebP (या AVIF), फ़ोटो और आवेदन पोर्टल के लिए JPG, स्पष्ट स्क्रीनशॉट के लिए PNG, तथा शार्प लोगो के लिए SVG चुनें।',
       sections: [
         {
           heading: 'PNG फ़ाइल JPG से बड़ी क्यों होती है?',
           paragraphs: [
-            'फ़ोटो में सूक्ष्म ग्रेडिएंट और सेंसर नॉइज़ होता है जिसे लॉसलैस PNG को पूरा सहेजना पड़ता है—इसलिए आकार 4× से 10× बड़ा हो जाता है।',
+            'फ़ोटो में सूक्ष्म ग्रेडिएंट और सेंसर नॉइज़ होता है जिसे लॉसलैस PNG को पूरा सहेजना पड़ता है—इसलिए आकार JPG की तुलना में 4× से 10× बड़ा हो जाता है।',
+            'इसके उलट कम रंगों वाले लोगो और आइकन PNG में बेहद छोटे बनते हैं और टेक्स्ट के किनारे धुंधले नहीं होते।',
+          ],
+        },
+        {
+          heading: 'कौन-सा फ़ॉर्मेट सबसे छोटी फ़ाइल बनाता है?',
+          paragraphs: [
+            'वेब के लोकप्रिय फ़ॉर्मेट में WebP समान क्वालिटी पर JPG से 25%–35% छोटा और फ़ोटो PNG से 60%–80% हल्का होता है। आधुनिक ब्राउज़रों में AVIF फ़ोटो का आकार 20%–30% और घटा सकता है।',
+          ],
+        },
+        {
+          heading: 'अन्य फ़ॉर्मेट (SVG, AVIF, BMP, GIF, HEIC, TIFF)',
+          paragraphs: [
+            'ImageCompressPlus वेक्टर SVG को बिना रास्टराइज़ किए ब्राउज़र में ही छोटा करता है, BMP और स्टैटिक सिंगल-फ़्रेम GIF को WebP/PNG/JPG में बदलता है तथा आधुनिक ब्राउज़र में AVIF एन्कोडिंग सपोर्ट करता है। एनिमेटेड GIF, डेस्कटॉप HEIC और मल्टी-पेज TIFF के बारे में साफ़ जानकारी दिखाई जाती है।',
           ],
         },
       ],
@@ -1740,9 +1855,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', 'लॉसी', 'नहीं', 'फ़ोटो, आवेदन फॉर्म, ईमेल'],
           ['PNG', 'लॉसलैस', 'हाँ', 'लोगो, टेक्स्ट स्क्रीनशॉट, कटआउट'],
           ['WebP', 'दोनों', 'हाँ', 'वेबसाइट, Core Web Vitals, ई-कॉमर्स'],
+          ['AVIF', 'दोनों', 'हाँ', 'नेक्स्ट-जेन वेब फ़ोटो व हल्के हीरो बैनर'],
+          ['SVG', 'वेक्टर XML', 'हाँ', 'कंपनी लोगो, UI आइकन, स्केलेबल आरेख'],
         ],
       },
-      relatedLabels: ['JPG कम्प्रेसर', 'PNG कम्प्रेसर', 'WebP कम्प्रेसर'],
+      relatedLabels: ['JPG कम्प्रेसर', 'PNG कम्प्रेसर', 'WebP कम्प्रेसर', 'SVG ऑप्टिमाइज़र'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: 'बिना क्वालिटी खराब किए सही इमेज क्वालिटी कैसे चुनें',
@@ -1948,26 +2065,33 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'كيف يقلل الضغط حجم الملف؟',
           paragraphs: [
-            'تخزن الصورة غير المضغوطة بدقة 12 ميجابكسل نحو 36 ميجابايت من البيانات الخام. تقوم أدوات الترميز بتجميع الألوان المتقاربة وحذف بيانات EXIF الثقيلة مثل إحداثيات GPS.',
+            'تخزن الصورة غير المضغوطة بدقة 12 ميجابكسل نحو 36 ميجابايت من البيانات الخام. تقوم أدوات الترميز بتجميع الألوان المتقاربة وفصل الإضاءة عن تدرجات اللون وحذف بيانات EXIF الثقيلة مثل إحداثيات GPS.',
           ],
         },
         {
           heading: 'الضغط بفقدان مقابل الضغط بدون فقدان',
           paragraphs: ['تختار كل عملية بين منهجين أساسيين:'],
           bullets: [
-            'بدون فقدان (PNG وWebP بدون فقدان): يستعيد كل بكسل بدقة 100%؛ مثالي للشعارات ولقطات النصوص.',
-            'بفقدان (JPG/JPEG وWebP): يقلص الصور الفوتوغرافية بنسبة 60%–90% مع مظهر شديد الوضوح.',
+            'بدون فقدان (PNG وWebP بدون فقدان وتحسين XML لملفات SVG): يستعيد كل بكسل أو مسار متجه بدقة 100%؛ مثالي للشعارات ولقطات النصوص.',
+            'بفقدان (JPG/JPEG وWebP وAVIF): يقلص الصور الفوتوغرافية بنسبة 60%–90% مع مظهر شديد الوضوح.',
+          ],
+        },
+        {
+          heading: 'الضغط مقابل تغيير الأبعاد مقابل تحويل الصيغة',
+          paragraphs: [
+            'الضغط يحسّن كفاءة الترميز مع بقاء الطول والعرض بالبكسل كما هما، بينما تغيير الأبعاد يقلل عدد البكسلات (مثلاً من 4000×3000 إلى 1200×900)، وتحويل الصيغة يبدّل نوع الملف (مثل PNG إلى WebP أو AVIF).',
+            'عند الالتزام بحدود صارمة مثل 50 أو 100 كيلوبايت، يمنح الجمع بين التصغير المعتدل وضبط الجودة نتائج أوضح بكثير من الضغط المفرط وحده.',
           ],
         },
       ],
       table: {
         caption: 'مقارنة بين الضغط بفقدان والضغط بدون فقدان',
-        headers: ['المعيار', 'بفقدان (JPG، WebP)', 'بدون فقدان (PNG، WebP)'],
+        headers: ['المعيار', 'بفقدان (JPG، WebP، AVIF)', 'بدون فقدان (PNG، SVG، WebP)'],
         rows: [
-          ['التقليص المعتاد', '60% – 90% للصور', '10% – 40% (أكثر مع تقليل الألوان)'],
-          ['دقة البكسل', 'تطابق بصري تقريبي', 'مطابقة 100% للبكسل'],
+          ['التقليص المعتاد', '60% – 92% للصور', '10% – 55% (أكثر مع تقليل الألوان)'],
+          ['دقة البكسل', 'تطابق بصري تقريبي', 'مطابقة 100% للبكسل أو المتجه'],
           ['أفضل استخدام', 'الصور الشخصية والمشاهد الطبيعية', 'الشعارات ولقطات الشاشة والنصوص'],
-          ['الشفافية', 'نعم في WebP · لا في JPG', 'نعم (قناة ألفا كاملة)'],
+          ['الشفافية', 'نعم في WebP وAVIF · لا في JPG', 'نعم (قناة ألفا كاملة / SVG)'],
         ],
       },
       relatedLabels: ['جرّب ضاغط الصور', 'اقرأ: JPG مقابل PNG وWebP', 'الحفاظ على الجودة'],
@@ -1975,16 +2099,29 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'مقارنة JPG وPNG وWebP: أي صيغة صور يجب أن تختار؟',
       metaDescription:
-        'قارن بين JPG وPNG وWebP من حيث الحجم ودعم الشفافية وسلوك الجودة وأفضل الاستخدامات للويب والنماذج.',
+        'قارن بين JPG وPNG وWebP وAVIF وSVG من حيث الحجم ودعم الشفافية وسلوك الجودة وأفضل الاستخدامات للويب والنماذج.',
       category: 'الصيغ',
       readTime: '6 دقائق للقراءة',
       directAnswer:
-        'استخدم WebP لسرعة المواقع والشفافية الخفيفة، وJPG للصور الفوتوغرافية وبوابات التقديم الصارمة، وPNG عند الحاجة لنقاء بدون فقدان للشعارات والنصوص.',
+        'استخدم WebP (أو AVIF) لسرعة المواقع والشفافية الخفيفة، وJPG للصور الفوتوغرافية وبوابات التقديم الصارمة، وPNG للقطات النصوص الدقيقة، وSVG للشعارات المتجهة الواضحة في أي حجم.',
       sections: [
         {
           heading: 'لماذا يكون ملف PNG أكبر من JPG؟',
           paragraphs: [
             'تحتوي الصور الفوتوغرافية على تدرجات مستمرة يضطر PNG لحفظها بدون فقدان، مما يجعل حجمه أكبر بـ 4 إلى 10 مرات مقارنة بـ JPG.',
+            'في المقابل، ينضغط الشعار قليل الألوان بكفاءة عالية في PNG مع بقاء الحواف والنصوص حادة تمامًا.',
+          ],
+        },
+        {
+          heading: 'أي صيغة تنتج أصغر حجم ملف؟',
+          paragraphs: [
+            'يوفر WebP ملفات أصغر بنسبة 25%–35% من JPG وبنسبة 60%–80% من صور PNG مع دعم كامل للشفافية، كما تقلص صيغة AVIF الحديثة حجم الصور الفوتوغرافية بنحو 20%–30% إضافية.',
+          ],
+        },
+        {
+          heading: 'صيغ أخرى (SVG وAVIF وBMP وGIF وHEIC وTIFF)',
+          paragraphs: [
+            'يحسّن ImageCompressPlus ملفات SVG المتجهة محلياً دون تحويلها إلى بكسلات، ويحوّل صور BMP وGIF الثابتة أحادية الإطار إلى WebP/PNG/JPG، ويدعم ترميز AVIF في المتصفحات الحديثة مع بديل WebP شفاف.',
           ],
         },
       ],
@@ -1995,9 +2132,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', 'بفقدان', 'لا', 'الصور، بوابات التقديم، مرفقات البريد'],
           ['PNG', 'بدون فقدان', 'نعم', 'الشعارات، اللقطات النصية، الخلفيات الشفافة'],
           ['WebP', 'بفقدان وبدون فقدان', 'نعم', 'المواقع، Core Web Vitals، المتاجر'],
+          ['AVIF', 'بفقدان وبدون فقدان', 'نعم', 'صور الويب عالية الكفاءة واللافتات الخفيفة'],
+          ['SVG', 'متجهات XML', 'نعم', 'الشعارات وأيقونات الواجهات والرسوم القابلة للتكبير'],
         ],
       },
-      relatedLabels: ['ضاغط JPG', 'ضاغط PNG', 'ضاغط WebP'],
+      relatedLabels: ['ضاغط JPG', 'ضاغط PNG', 'ضاغط WebP', 'محسّن SVG'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: 'كيف تختار نسبة الجودة دون تشويه تفاصيل الصورة',
@@ -2203,26 +2342,33 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'Bagaimana Kompresi Mengecilkan Ukuran File',
           paragraphs: [
-            'Foto 12 MP mentah memakan sekitar 36 MB data piksel. Encoder mengelompokkan warna serupa dan menghapus metadata EXIF berat seperti GPS dan thumbnail kamera.',
+            'Foto 12 MP mentah memakan sekitar 36 MB data piksel. Encoder mengelompokkan warna serupa, memisahkan kecerahan dari pergeseran warna halus, dan menghapus metadata EXIF berat seperti GPS serta pratinjau kamera.',
           ],
         },
         {
           heading: 'Kompresi Lossy vs Lossless',
           paragraphs: ['Setiap alur memilih antara dua metode utama:'],
           bullets: [
-            'Lossless (PNG, Lossless WebP): memulihkan setiap piksel secara identik—cocok untuk logo, tangkapan layar UI, dan diagram.',
-            'Lossy (JPG/JPEG, Lossy WebP): memangkas ukuran foto hingga 60%–90% sambil menjaga tampilan visual tetap jernih.',
+            'Lossless (PNG, Lossless WebP, optimasi XML SVG): memulihkan setiap piksel atau vektor secara identik—cocok untuk logo, tangkapan layar UI, dan diagram.',
+            'Lossy (JPG/JPEG, Lossy WebP, AVIF): memangkas ukuran foto hingga 60%–90% sambil menjaga tampilan visual tetap jernih.',
+          ],
+        },
+        {
+          heading: 'Kompresi vs. Mengubah Ukuran vs. Konversi Format',
+          paragraphs: [
+            'Kompresi mengefisienkan penyandian tanpa mengubah lebar dan tinggi piksel. Mengubah ukuran memangkas dimensi total (misalnya dari 4000×3000px menjadi 1200×900px). Konversi mengganti codec gambar (misalnya PNG ke WebP atau AVIF).',
+            'Untuk target ketat seperti 50 KB atau 100 KB, memadukan penurunan dimensi wajar dengan penyetelan kualitas menjaga ketajaman jauh lebih baik.',
           ],
         },
       ],
       table: {
         caption: 'Perbandingan Kompresi Lossy vs Lossless',
-        headers: ['Atribut', 'Lossy (JPG, WebP)', 'Lossless (PNG, Lossless WebP)'],
+        headers: ['Atribut', 'Lossy (JPG, WebP, AVIF)', 'Lossless (PNG, SVG, Lossless WebP)'],
         rows: [
-          ['Pengurangan Umum', '60% – 90% pada foto', '10% – 40% (lebih besar dengan palet)'],
-          ['Presisi Piksel', 'Pendekatan perseptual', '100% identik'],
+          ['Pengurangan Umum', '60% – 92% pada foto', '10% – 55% (lebih besar dengan palet)'],
+          ['Presisi Piksel', 'Pendekatan perseptual', '100% identik (piksel/vektor)'],
           ['Cocok Untuk', 'Foto, potret, gradien', 'Logo, teks tajam, ilustrasi'],
-          ['Transparansi', 'WebP ya · JPG tidak', 'Ya (alpha channel penuh)'],
+          ['Transparansi', 'WebP & AVIF ya · JPG tidak', 'Ya (alpha channel penuh / SVG)'],
         ],
       },
       relatedLabels: ['Coba Kompresor Gambar', 'Baca: JPG vs PNG vs WebP', 'Jaga Kualitas Visual'],
@@ -2230,16 +2376,29 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'jpg-vs-png-vs-webp': {
       title: 'JPG vs PNG vs WebP: Format Gambar Mana yang Sebaiknya Dipilih?',
       metaDescription:
-        'Bandingkan ukuran file, transparansi, kualitas, dan skenario terbaik antara JPG, PNG, dan WebP.',
+        'Bandingkan ukuran file, transparansi, kualitas, dan skenario terbaik antara JPG, PNG, WebP, AVIF, dan SVG.',
       category: 'Format',
       readTime: '6 menit baca',
       directAnswer:
-        'Pilih WebP untuk kecepatan website dan transparansi ringan, JPG untuk foto dan formulir portal ketat, serta PNG untuk logo atau screenshot berteks tajam tanpa kehilangan piksel.',
+        'Pilih WebP (atau AVIF) untuk kecepatan website dan transparansi ringan, JPG untuk foto dan formulir portal ketat, PNG untuk screenshot berteks tajam, serta SVG untuk logo vektor yang selalu tajam di ukuran apa pun.',
       sections: [
         {
           heading: 'Mengapa File PNG Lebih Besar dari JPG?',
           paragraphs: [
             'Foto kamera memiliki gradasi dan noise kontinu yang harus disimpan utuh oleh PNG lossless, sehingga ukurannya sering 4× hingga 10× lebih besar dari JPG.',
+            'Sebaliknya, logo dengan sedikit warna datar terkompresi sangat rapat di PNG tanpa bercak artefak di sekitar garis teks.',
+          ],
+        },
+        {
+          heading: 'Format Mana yang Menghasilkan File Terkecil?',
+          paragraphs: [
+            'Di antara format web populer, WebP menghemat 25%–35% dibanding JPG dan 60%–80% dibanding PNG fotografis sambil mempertahankan transparansi. Format generasi baru AVIF mampu menghemat 20%–30% lebih jauh pada foto web jika didukung.',
+          ],
+        },
+        {
+          heading: 'Format Lainnya (SVG, AVIF, BMP, GIF, HEIC, TIFF)',
+          paragraphs: [
+            'ImageCompressPlus mengoptimalkan markup vektor SVG secara lokal tanpa rasterisasi, mengonversi BMP tak terkompresi maupun GIF statis satu frame menjadi WebP/PNG/JPG, dan mendukung encoding AVIF asli di browser modern dengan cadangan WebP transparan.',
           ],
         },
       ],
@@ -2250,9 +2409,11 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           ['JPG / JPEG', 'Lossy', 'Tidak', 'Foto, portal pendaftaran, lampiran email'],
           ['PNG', 'Lossless', 'Ya', 'Logo, tangkapan layar teks kecil, stiker transparan'],
           ['WebP', 'Lossy & Lossless', 'Ya', 'Website, Core Web Vitals, toko online'],
+          ['AVIF', 'Lossy & Lossless', 'Ya', 'Fotografi web generasi baru & banner super ringan'],
+          ['SVG', 'Vektor XML', 'Ya', 'Logo perusahaan, ikon UI, diagram skalabel'],
         ],
       },
-      relatedLabels: ['Kompresor JPG', 'Kompresor PNG', 'Kompresor WebP'],
+      relatedLabels: ['Kompresor JPG', 'Kompresor PNG', 'Kompresor WebP', 'Pengoptimal SVG'],
     },
     'how-to-compress-images-without-losing-quality': {
       title: 'Cara Memilih Pengaturan Kualitas Tanpa Merusak Ketajaman Visual',
@@ -2458,7 +2619,9 @@ export function getLocalizedGuideArticles(locale: LocaleCode = 'en'): GuideArtic
       localePatches?.[base.slug] ??
       (base.slug === 'image-compression-faq-and-ratio-guide'
         ? FAQ_GUIDE_TRANSLATIONS[locale]
-        : undefined);
+        : base.slug === 'image-compression-benchmarks'
+          ? BENCHMARK_GUIDE_TRANSLATIONS[locale]
+          : undefined);
     if (!patch) {
       return {
         ...base,

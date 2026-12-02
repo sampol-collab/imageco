@@ -1573,7 +1573,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         'Change pixel width and height, scale by percentage, lock aspect ratio, and optionally compress JPG, PNG, or WebP output—all inside your browser without uploading files.',
       sectionHeading: 'Resizing vs. Compressing: Honest Quality Trade-Offs',
       sectionBody:
-        'Downscaling a 4000×3000px camera image to 1200×900px permanently discards surplus pixels, which shrinks file size dramatically and makes images fit web layouts cleanly. Upscaling a small image beyond its original dimensions cannot invent new sharp detail and may look soft—always start from the highest-resolution original available.',
+        'Downscaling a 4000×3000px camera image to 1200×900px permanently discards surplus pixels, eliminating wasted payload and helping prevent Cumulative Layout Shift (CLS) when matched to explicit width and height attributes. Upscaling a small image beyond its original dimensions cannot invent new sharp detail and may look soft—always start from the highest-resolution original available.',
       card1Title: 'Target a File Size Instead?',
       card1Desc: 'Compress directly to 50KB, 100KB, or custom KB.',
       card2Title: 'Optimize for Websites',
@@ -1582,6 +1582,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: 'Does resizing keep the original aspect ratio?',
           a: 'Yes. With Aspect Ratio Locked enabled, entering a new width automatically updates height proportionally (and vice versa).',
+        },
+        {
+          q: 'Why resize oversized photos before compressing to a tight KB limit?',
+          a: 'Cutting excess camera pixels first lets the encoder retain much higher visual quality at 50KB–100KB instead of introducing heavy blocking artifacts across thousands of wasted pixels.',
+        },
+        {
+          q: 'Are resized images uploaded to a server?',
+          a: 'No. Canvas resampling and optional format re-encoding execute strictly inside your own browser memory.',
         },
       ],
     },
@@ -1597,11 +1605,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'Web Optimization Preset',
       sectionHeading: 'Lossy vs. Lossless Optimization Explained',
       sectionBody:
-        'Lossless optimization strips redundant headers and compresses pixel blocks without altering decoded color values—ideal for logos and UI graphics in PNG. Lossy optimization (JPG and lossy WebP) removes subtle high-frequency noise imperceptible to human vision, shrinking web photographs by 60%–85% for dramatic Core Web Vitals gains.',
+        'Lossless optimization strips redundant metadata headers and tightens color palettes without altering visible structure—ideal for logos and UI icons in PNG or SVG. Lossy optimization (JPG, lossy WebP, and AVIF) removes imperceptible high-frequency sensor noise, cutting hero banners and product photography by 60%–85% for measurably faster Largest Contentful Paint (LCP).',
       faqs: [
         {
           q: 'How does Web Image Optimizer improve Core Web Vitals?',
           a: 'By capping oversized camera widths at 1920px, removing hidden EXIF tags, and encoding at balanced 82% quality or WebP, hero images load much faster for better LCP.',
+        },
+        {
+          q: 'Should I choose WebP or AVIF for website optimization?',
+          a: 'WebP works across practically every modern browser and CMS platform while saving 25%–35% over JPG. AVIF delivers even smaller photographic weights where supported, with WebP remaining the safest universal default.',
+        },
+        {
+          q: 'Does web optimization keep transparent backgrounds?',
+          a: 'Yes. Selecting WebP or keeping PNG preserves full alpha-channel transparency on product cutouts and logos.',
         },
       ],
     },
@@ -1677,7 +1693,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         'Modifica dimensiones en píxeles, escala por porcentaje, bloquea la proporción y combina la compresión en JPG, PNG o WebP directamente en tu navegador.',
       sectionHeading: 'Redimensionar vs. Comprimir: equilibrio real de calidad',
       sectionBody:
-        'Reducir una foto de 4000×3000 px a 1200×900 px descarta píxeles sobrantes y reduce drásticamente el peso. Ampliar imágenes pequeñas más allá de su tamaño original no crea detalle nuevo; parte siempre del archivo de mayor resolución disponible.',
+        'Reducir una foto de 4000×3000 px a 1200×900 px descarta píxeles sobrantes, reduce drásticamente los KB y ayuda a evitar saltos de diseño (CLS) al coincidir con las medidas del HTML. Ampliar imágenes pequeñas más allá de su tamaño original no crea detalle nuevo; parte siempre del archivo de mayor resolución disponible.',
       card1Title: '¿Buscas un peso exacto en KB?',
       card1Desc: 'Comprime directamente a 50 KB, 100 KB o tu cifra.',
       card2Title: 'Optimizar para Sitios Web',
@@ -1686,6 +1702,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: '¿Se mantiene la proporción original al cambiar el ancho?',
           a: 'Sí, con "Proporción bloqueada" activa, al cambiar el ancho se ajusta automáticamente la altura.',
+        },
+        {
+          q: '¿Por qué redimensionar antes de comprimir a un límite estricto en KB?',
+          a: 'Eliminar píxeles innecesarios primero permite al codificador conservar mucha mayor nitidez dentro de 50 KB o 100 KB.',
+        },
+        {
+          q: '¿Las imágenes redimensionadas se suben a un servidor?',
+          a: 'No. Todo el remuestreo en Canvas y la recodificación ocurren íntegramente dentro de tu navegador.',
         },
       ],
     },
@@ -1701,11 +1725,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'Preajuste de optimización web',
       sectionHeading: 'Optimización con pérdida vs. sin pérdida',
       sectionBody:
-        'La optimización sin pérdida limpia cabeceras y comprime bloques sin alterar píxeles (ideal para logotipos PNG). La optimización con pérdida en JPG y WebP elimina ruido de alta frecuencia invisible, reduciendo fotografías entre un 60% y un 85%.',
+        'La optimización sin pérdida limpia cabeceras y reduce paletas sin deformar trazos (ideal para logotipos PNG o SVG). La optimización con pérdida en JPG, WebP y AVIF elimina ruido invisible de alta frecuencia, reduciendo fotografías web entre un 60 % y un 85 % para mejorar el Largest Contentful Paint (LCP).',
       faqs: [
         {
           q: '¿Cómo mejora Core Web Vitals este optimizador?',
           a: 'Al limitar anchos enormes a 1920 px, quitar etiquetas EXIF y exportar en WebP o JPEG al 82%, las imágenes principales cargan mucho más rápido.',
+        },
+        {
+          q: '¿Conviene exportar en WebP o AVIF para la web?',
+          a: 'WebP es universalmente compatible con navegadores y CMS con ahorros del 25 %–35 % frente a JPG; AVIF logra archivos aún menores donde la plataforma lo admite.',
+        },
+        {
+          q: '¿La optimización web conserva los fondos transparentes?',
+          a: 'Sí. Al elegir WebP o mantener formato PNG se conserva el canal alfa completo de transparencia.',
         },
       ],
     },
@@ -1781,7 +1813,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         'Altere largura e altura em pixels, escale por porcentagem, bloqueie a proporção e combine com compressão JPG, PNG ou WebP localmente.',
       sectionHeading: 'Redimensionar vs. Comprimir: equilíbrio real',
       sectionBody:
-        'Reduzir uma foto de 4000×3000 px para 1200×900 px descarta pixels excedentes e diminui muito o peso. Ampliar imagens pequenas não cria novos detalhes; comece sempre do original em maior resolução.',
+        'Reduzir uma foto de 4000×3000 px para 1200×900 px descarta pixels excedentes, diminui drasticamente o peso e evita alterações de layout (CLS) quando combinada às dimensões corretas do HTML. Ampliar imagens pequenas não cria novos detalhes; comece sempre do original em maior resolução.',
       card1Title: 'Prefere mirar em um tamanho em KB?',
       card1Desc: 'Comprima diretamente para 50 KB, 100 KB ou valor livre.',
       card2Title: 'Otimizar para Sites',
@@ -1790,6 +1822,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: 'O redimensionador mantém a proporção original?',
           a: 'Sim. Com "Proporção bloqueada" ativa, alterar a largura recalcula a altura automaticamente.',
+        },
+        {
+          q: 'Por que redimensionar antes de comprimir para um limite rígido em KB?',
+          a: 'Remover pixels em excesso primeiro permite manter nitidez muito superior dentro de 50 KB ou 100 KB sem blocos de compressão.',
+        },
+        {
+          q: 'As imagens redimensionadas são enviadas para algum servidor?',
+          a: 'Não. Toda a reamostragem em Canvas e a recodificação acontecem apenas na memória do seu navegador.',
         },
       ],
     },
@@ -1805,11 +1845,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'Preset de otimização para web',
       sectionHeading: 'Otimização com perdas vs. sem perdas',
       sectionBody:
-        'A otimização sem perdas remove cabeçalhos redundantes sem alterar os pixels (ideal para logos PNG). Já a otimização com perdas em JPG e WebP reduz fotos da web em 60%–85% melhorando o LCP.',
+        'A otimização sem perdas remove cabeçalhos redundantes sem alterar os traços visíveis (ideal para logos PNG ou SVG). Já a otimização com perdas em JPG, WebP e AVIF reduz fotos da web em 60%–85% melhorando diretamente o Largest Contentful Paint (LCP).',
       faqs: [
         {
           q: 'Como isso melhora o Core Web Vitals do meu site?',
           a: 'Ao limitar fotos enormes a 1920 px, remover tags EXIF e exportar em WebP ou JPG 82%, as imagens principais carregam muito mais rápido.',
+        },
+        {
+          q: 'Devo escolher WebP ou AVIF para otimizar meu site?',
+          a: 'WebP funciona em praticamente todos os navegadores e CMS modernos economizando 25%–35% sobre JPG; AVIF entrega arquivos ainda menores onde houver suporte.',
+        },
+        {
+          q: 'A otimização web mantém fundos transparentes?',
+          a: 'Sim. Exportar em WebP ou manter o formato PNG preserva o canal alfa completo de transparência.',
         },
       ],
     },
@@ -1885,7 +1933,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         'Modifiez la largeur et la hauteur en pixels, appliquez un pourcentage, verrouillez le ratio et combinez la compression localement sans téléversement.',
       sectionHeading: 'Redimensionner vs Compresser : compromis honnêtes',
       sectionBody:
-        'Réduire une photo de 4000×3000 px à 1200×900 px supprime définitivement les pixels superflus et allège fortement le fichier. Agrandir une petite image ne crée pas de nouveaux détails nets ; partez toujours du master le plus grand.',
+        'Réduire une photo de 4000×3000 px à 1200×900 px supprime définitivement les pixels superflus, allège fortement le fichier et réduit le Cumulative Layout Shift (CLS) lorsque la taille correspond aux attributs HTML. Agrandir une petite image ne crée pas de nouveaux détails nets ; partez toujours du master le plus grand.',
       card1Title: 'Viser plutôt un poids en Ko ?',
       card1Desc: 'Compressez directement à 50 Ko, 100 Ko ou valeur libre.',
       card2Title: 'Optimiser pour le Web',
@@ -1894,6 +1942,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: 'Les proportions d’origine sont-elles conservées ?',
           a: 'Oui. Avec "Ratio verrouillé" actif, la hauteur s’ajuste automatiquement lorsque vous modifiez la largeur.',
+        },
+        {
+          q: 'Pourquoi redimensionner avant de viser un plafond strict en Ko ?',
+          a: 'Retirer d’abord les pixels en surplus permet à l’encodeur de garder une nettement meilleure précision visuelle sous 50 Ko ou 100 Ko.',
+        },
+        {
+          q: 'Les images redimensionnées sont-elles envoyées sur un serveur ?',
+          a: 'Non. Le rééchantillonnage Canvas et le réencodage s’exécutent uniquement dans la mémoire de votre navigateur.',
         },
       ],
     },
@@ -1909,11 +1965,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'Préréglage d’optimisation web',
       sectionHeading: 'Optimisation avec perte vs sans perte',
       sectionBody:
-        'L’optimisation sans perte supprime les en-têtes superflus sans modifier les pixels (idéal pour logos PNG). L’optimisation avec perte (JPG/WebP) allège les photos web de 60% à 85% pour améliorer le LCP.',
+        'L’optimisation sans perte supprime les en-têtes superflus sans modifier les tracés (idéal pour logos PNG ou SVG). L’optimisation avec perte (JPG, WebP et AVIF) allège les photos web de 60 % à 85 % pour accélérer nettement le Largest Contentful Paint (LCP).',
       faqs: [
         {
           q: 'Comment cet outil améliore-t-il les Core Web Vitals ?',
           a: 'En limitant les photos géantes à 1920 px, en retirant les tags EXIF et en exportant en WebP ou JPG 82%, le chargement visuel est nettement plus rapide.',
+        },
+        {
+          q: 'Faut-il choisir WebP ou AVIF pour optimiser un site ?',
+          a: 'WebP est compatible avec la quasi-totalité des navigateurs et CMS tout en gagnant 25 %–35 % sur JPG ; AVIF réduit encore davantage les photos si votre plateforme le gère.',
+        },
+        {
+          q: 'L’optimisation web préserve-t-elle la transparence ?',
+          a: 'Oui. Choisir WebP ou conserver PNG préserve intégralement le canal alpha.',
         },
       ],
     },
@@ -1989,7 +2053,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         'Ändern Sie Breite und Höhe in Pixeln oder Prozent, sperren Sie das Seitenverhältnis und kombinieren Sie auf Wunsch direkt die Komprimierung.',
       sectionHeading: 'Skalieren vs. Komprimieren: Ehrliche Qualitätsabwägung',
       sectionBody:
-        'Das Herunterskalieren eines 4000×3000-px-Fotos auf 1200×900 px entfernt überschüssige Pixel dauerhaft und senkt die Dateigröße enorm. Vergrößern über die Originalmaße hinaus kann keine fehlenden Details ergänzen.',
+        'Das Herunterskalieren eines 4000×3000-px-Fotos auf 1200×900 px entfernt überschüssige Pixel dauerhaft, senkt die Dateigröße enorm und vermeidet Layout-Verschiebungen (CLS) bei passenden HTML-Attributen. Vergrößern über die Originalmaße hinaus kann keine fehlenden Details ergänzen.',
       card1Title: 'Lieber auf KB-Größe komprimieren?',
       card1Desc: 'Direkt auf 50 KB, 100 KB oder Wunschwert verkleinern.',
       card2Title: 'Für Websites optimieren',
@@ -1998,6 +2062,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: 'Bleibt das Seitenverhältnis beim Skalieren erhalten?',
           a: 'Ja. Ist "Seitenverhältnis gesperrt" aktiv, passt sich die Höhe proportional zur neuen Breite an.',
+        },
+        {
+          q: 'Warum vor einer strengen KB-Komprimierung erst skalieren?',
+          a: 'Wer überdimensionierte Kamera-Pixel vorab reduziert, erhält bei 50 KB oder 100 KB deutlich schärfere Ergebnisse ohne grobe Blockartefakte.',
+        },
+        {
+          q: 'Werden skalierte Bilder auf einen Server geladen?',
+          a: 'Nein. Canvas-Skalierung und optionale Neukodierung laufen ausschließlich im Arbeitsspeicher Ihres Browsers.',
         },
       ],
     },
@@ -2013,11 +2085,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'Web-Optimierungs-Preset',
       sectionHeading: 'Verlustfreie vs. verlustbehaftete Optimierung',
       sectionBody:
-        'Verlustfreie Optimierung entfernt unnötige Header ohne Pixeländerung – ideal für PNG-Logos. Verlustbehaftete Optimierung (JPG/WebP) reduziert Webfotos um 60%–85% für bessere Core Web Vitals.',
+        'Verlustfreie Optimierung entfernt unnötige Header und strafft Farbpaletten ohne Kantenverlust – ideal für PNG-Logos oder SVG. Verlustbehaftete Optimierung (JPG, WebP, AVIF) reduziert Webfotos um 60 %–85 % für spürbar schnelleren Largest Contentful Paint (LCP).',
       faqs: [
         {
           q: 'Wie verbessert der Web-Optimierer die Core Web Vitals?',
           a: 'Durch 1920-px-Begrenzung, EXIF-Bereinigung und effiziente WebP/JPG-Kodierung laden große Hero-Bilder deutlich schneller (LCP).',
+        },
+        {
+          q: 'Sollte ich WebP oder AVIF für Websites wählen?',
+          a: 'WebP wird nahezu überall unterstützt und spart 25 %–35 % gegenüber JPG; AVIF erzeugt bei unterstützten Plattformen noch kompaktere Fotodateien.',
+        },
+        {
+          q: 'Bleibt Transparenz bei der Web-Optimierung erhalten?',
+          a: 'Ja. Mit WebP oder beibehaltenem PNG bleibt der vollständige Alphakanal für Freisteller und Logos intakt.',
         },
       ],
     },
@@ -2093,7 +2173,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         '縦横比を維持したままピクセル幅・高さや拡大縮小率を変更し、必要に応じてJPG・PNG・WebP圧縮も同時に実行できます。',
       sectionHeading: 'リサイズと圧縮の画質トレードオフ',
       sectionBody:
-        '4000×3000pxの写真を1200×900pxに縮小すると余剰ピクセルが削減され容量が大きく減ります。逆に小さい画像を拡大しても元の精細さは増えないため、常に最大解像度の元画像から縮小してください。',
+        '4000×3000pxの写真を1200×900pxに縮小すると余剰ピクセルが削減されて容量が大きく減り、HTMLのwidth/height属性と合わせることでCLS（レイアウトシフト）の防止にも役立ちます。逆に小さい画像を拡大しても元の精細さは増えないため、常に最大解像度の元画像から縮小してください。',
       card1Title: '特定のKBサイズに合わせたい場合',
       card1Desc: '50KB・100KB・任意KBへの直接圧縮へ。',
       card2Title: 'Webページ向けに最適化',
@@ -2102,6 +2182,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: 'リサイズ時に元の縦横比を保てますか？',
           a: 'はい。「縦横比を固定」が有効な状態で幅を入力すると、高さが自動的に比例計算されます。',
+        },
+        {
+          q: '厳しいKB上限の前にリサイズするメリットは？',
+          a: '余分なピクセルを先に減らすことで、50KBや100KBでもブロックノイズを抑えて高い鮮明さを維持できます。',
+        },
+        {
+          q: 'リサイズした画像はサーバーへ送信されますか？',
+          a: 'いいえ。Canvasによる再サンプリングと再エンコードはお使いのブラウザメモリ内のみで完結します。',
         },
       ],
     },
@@ -2117,11 +2205,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'Web最適化プリセット',
       sectionHeading: '非可逆最適化と可逆最適化の違い',
       sectionBody:
-        '可逆最適化は画素を変えずにメタデータを削除するためPNGロゴに適しています。非可逆最適化（JPGおよび非可逆WebP）は視覚上目立たないノイズを省き、Web写真の容量を60%〜85%削減してLCPを向上させます。',
+        '可逆最適化は輪郭を変えずにメタデータ削除やパレット整理を行うためPNGロゴやSVGに適しています。非可逆最適化（JPG・非可逆WebP・AVIF）は視覚上目立たないノイズを省き、Web写真の容量を60%〜85%削減してLCP（最大コンテンツ描画）を改善します。',
       faqs: [
         {
           q: 'Core Web Vitalsにどのような効果がありますか？',
           a: '過大な解像度を1920pxに抑え、EXIF除去とWebP/82%品質変換を組み合わせることでLCP（最大コンテンツ描画）を大幅に短縮します。',
+        },
+        {
+          q: 'Web最適化ではWebPとAVIFのどちらを選ぶべきですか？',
+          a: 'WebPはほぼすべての主要ブラウザ・CMSで表示できJPGより25%〜35%軽量です。AVIFは対応環境でさらなる容量削減を実現します。',
+        },
+        {
+          q: 'Web最適化で透過背景は維持されますか？',
+          a: 'はい。WebP出力またはPNG形式維持を選択すれば透過アルファチャンネルがそのまま保持されます。',
         },
       ],
     },
@@ -2197,7 +2293,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         '按像素宽度与高度或百分比缩放图片，锁定长宽比例，并可选配合 JPG、PNG 或 WebP 压缩，全部本地完成。',
       sectionHeading: '调整尺寸与压缩画质的真实取舍',
       sectionBody:
-        '将 4000×3000px 的原图缩小到 1200×900px 会永久舍弃多余像素从而大幅减重；但将小图硬性放大不会凭空增加清晰细节，请始终以最高分辨率原图为起点。',
+        '将 4000×3000px 的原图缩小到 1200×900px 会永久舍弃多余像素从而大幅减重，配合精确 HTML 宽高属性还能避免累积布局偏移（CLS）。但将小图硬性放大不会凭空增加清晰细节，请始终以最高分辨率原图为起点。',
       card1Title: '想按 KB 目标压缩？',
       card1Desc: '直接压缩到 50KB、100KB 或自定义大小。',
       card2Title: '面向网站性能优化',
@@ -2206,6 +2302,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: '修改宽度时会自动保持原图比例吗？',
           a: '是的，开启“锁定宽高比”后修改宽度会自动按比例换算高度。',
+        },
+        {
+          q: '为什么在严苛 KB 压缩前先调整像素尺寸？',
+          a: '先削减冗余高像素可让编码器在 50KB–100KB 范围内保持更高的清晰度，显著减少压缩块状噪点。',
+        },
+        {
+          q: '调整尺寸后的图片会上传服务器吗？',
+          a: '不会。Canvas 重采样与格式编码完全在您的本地浏览器内存中运行。',
         },
       ],
     },
@@ -2221,11 +2325,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: '网页优化预设',
       sectionHeading: '有损优化与无损优化的区别',
       sectionBody:
-        '无损优化在不改动像素颜色的前提下清理冗余文件头，适合 PNG 标志；有损优化（JPG 与有损 WebP）去除人眼极难分辨的高频噪点，可将网页摄影图体积减少 60%–85%。',
+        '无损优化在不损伤图形边缘的前提下清理冗余文件头与调色板，适合 PNG 标志或 SVG；有损优化（JPG、有损 WebP 与 AVIF）去除人眼极难分辨的高频噪点，可将网页摄影图体积减少 60%–85%，显著加速 LCP 首屏绘制。',
       faqs: [
         {
           q: '网站图片优化器如何改善 Core Web Vitals？',
           a: '通过限制首屏大图宽度在 1920px 以内、去除 EXIF 并采用 WebP 或 82% 画质编码，显著缩短 LCP 加载耗时。',
+        },
+        {
+          q: '网页优化应该选择 WebP 还是 AVIF？',
+          a: 'WebP 几乎兼容所有主流浏览器与建站系统且比 JPG 小 25%–35%；在支持环境中 AVIF 可提供更小的摄影体积。',
+        },
+        {
+          q: '网页优化会保留透明背景吗？',
+          a: '会的。选择输出 WebP 或保留 PNG 格式均可完整保留 Alpha 透明通道。',
         },
       ],
     },
@@ -2301,7 +2413,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         'पिक्सल चौड़ाई व ऊंचाई बदलें, प्रतिशत से स्केल करें, आस्पेक्ट रेशियो लॉक रखें और बिना सर्वर अपलोड किए JPG, PNG या WebP आउटपुट कंप्रेस करें।',
       sectionHeading: 'रीसाइज़िंग बनाम कम्प्रेशन: क्वालिटी का सही संतुलन',
       sectionBody:
-        '4000×3000px फोटो को 1200×900px पर छोटा करने से अतिरिक्त पिक्सल हट जाते हैं और साइज काफी कम होता है। छोटी इमेज को बड़ा करने पर नया शार्प विवरण नहीं बनता—हमेशा उच्चतम उपलब्ध मूल फाइल से शुरू करें।',
+        '4000×3000px फोटो को 1200×900px पर छोटा करने से अतिरिक्त पिक्सल हट जाते हैं, साइज काफी कम होता है और सही HTML डाइमेंशन से CLS (लेआउट शिफ्ट) भी रुकता है। छोटी इमेज को बड़ा करने पर नया शार्प विवरण नहीं बनता—हमेशा उच्चतम उपलब्ध मूल फाइल से शुरू करें।',
       card1Title: 'क्या सटीक KB साइज चाहिए?',
       card1Desc: 'सीधे 50KB, 100KB या मनचाहे KB में कंप्रेस करें।',
       card2Title: 'वेबसाइट के लिए ऑप्टिमाइज़ करें',
@@ -2310,6 +2422,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: 'क्या रीसाइज़ करने पर असली आस्पेक्ट रेशियो सुरक्षित रहता है?',
           a: 'हाँ। "अनुपात लॉक है" चालू रहने पर चौड़ाई बदलने से ऊंचाई अपने आप अनुपात में बदल जाती है।',
+        },
+        {
+          q: 'सख्त KB सीमा के लिए कम्प्रेस करने से पहले रीसाइज़ क्यों करें?',
+          a: 'अतिरिक्त पिक्सल पहले कम कर देने से 50KB या 100KB के भीतर भी ब्लॉक आर्टिफैक्ट्स के बिना कहीं ज़्यादा स्पष्टता मिलती है।',
+        },
+        {
+          q: 'क्या रीसाइज़ की गई इमेज किसी सर्वर पर भेजी जाती हैं?',
+          a: 'नहीं। Canvas रीसैंपलिंग और फॉर्मेट एनकोडिंग पूरी तरह आपके ब्राउज़र की मेमोरी में होती है।',
         },
       ],
     },
@@ -2325,11 +2445,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'वेब ऑप्टिमाइज़ेशन प्रीसेट',
       sectionHeading: 'लॉसी बनाम लॉसलेस ऑप्टिमाइज़ेशन',
       sectionBody:
-        'लॉसलेस ऑप्टिमाइज़ेशन पिक्सल बदले बिना अतिरिक्त हेडर हटाता है (PNG लोगो के लिए उत्तम)। लॉसी ऑप्टिमाइज़ेशन (JPG और WebP) वेब तस्वीरों को 60%–85% छोटा करके Core Web Vitals बेहतर बनाता है।',
+        'लॉसलेस ऑप्टिमाइज़ेशन किनारों को खराब किए बिना अतिरिक्त हेडर हटाता है (PNG लोगो व SVG के लिए उत्तम)। लॉसी ऑप्टिमाइज़ेशन (JPG, WebP और AVIF) वेब तस्वीरों को 60%–85% छोटा करके Largest Contentful Paint (LCP) को तेज़ बनाता है।',
       faqs: [
         {
           q: 'वेब ऑप्टिमाइज़र Core Web Vitals को कैसे सुधारता है?',
           a: '1920px अधिकतम चौड़ाई, EXIF हटाने और WebP/82% एन्कोडिंग से मुख्य तस्वीरें तेजी से लोड होती हैं और LCP सुधरता है।',
+        },
+        {
+          q: 'वेबसाइट के लिए WebP या AVIF में किसे चुनें?',
+          a: 'WebP लगभग हर आधुनिक ब्राउज़र और CMS पर चलता है और JPG से 25%–35% बचत देता है; समर्थित प्लेटफ़ॉर्म पर AVIF और भी छोटी फ़ाइल बनाता है।',
+        },
+        {
+          q: 'क्या वेब ऑप्टिमाइज़ेशन पारदर्शी बैकग्राउंड बनाए रखता है?',
+          a: 'हाँ। WebP चुनने या PNG फ़ॉर्मेट रखने पर पूर्ण अल्फा पारदर्शिता सुरक्षित रहती है।',
         },
       ],
     },
@@ -2405,7 +2533,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         'عدّل العرض والارتفاع بالبكسل أو النسبة المئوية مع قفل التناسب ودمج ضغط JPG أو PNG أو WebP محليًا دون رفع الملفات.',
       sectionHeading: 'تغيير الأبعاد مقابل الضغط: المفاضلة الواقعية للجودة',
       sectionBody:
-        'تصغير صورة 4000×3000 بكسل إلى 1200×900 بكسل يزيل البكسلات الفائضة ويخفض الحجم كثيرًا، بينما تكبير صورة صغيرة لا يضيف تفاصيل حقيقية حادة—ابدأ دائمًا بأعلى دقة أصلية.',
+        'تصغير صورة 4000×3000 بكسل إلى 1200×900 بكسل يزيل البكسلات الفائضة ويخفض الحجم كثيرًا، كما يمنع إزاحة التخطيط (CLS) عند مطابقة أبعاد HTML، بينما تكبير صورة صغيرة لا يضيف تفاصيل حقيقية حادة—ابدأ دائمًا بأعلى دقة أصلية.',
       card1Title: 'تستهدف حجمًا معينًا بالكيلوبايت؟',
       card1Desc: 'اضغط مباشرة إلى 50KB أو 100KB أو أي حجم.',
       card2Title: 'تحسين صور المواقع',
@@ -2414,6 +2542,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: 'هل يحافظ تغيير الحجم على نسبة العرض إلى الارتفاع؟',
           a: 'نعم. عند تفعيل "تثبيت النسبة"، يتغير الارتفاع تلقائيًا بشكل متناسب مع العرض.',
+        },
+        {
+          q: 'لماذا أصغّر الأبعاد قبل الضغط إلى حد كيلوبايت صارم؟',
+          a: 'إزالة البكسلات الزائدة أولاً تتيح للمُرمّز الحفاظ على وضوح أعلى بكثير ضمن 50KB أو 100KB دون مربعات تشوه واضحة.',
+        },
+        {
+          q: 'هل تُرفع الصور بعد تغيير الأبعاد إلى الخادم؟',
+          a: 'لا، جميع عمليات إعادة التحجيم والترميز عبر Canvas تتم محليًا داخل ذاكرة متصفحك فقط.',
         },
       ],
     },
@@ -2429,11 +2565,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'إعداد مسبق لتحسين الويب',
       sectionHeading: 'الفرق بين التحسين بفقدان وبدون فقدان',
       sectionBody:
-        'التحسين بدون فقدان يزيل الترويسات الزائدة دون تغيير البكسلات وهو مثالي لشعارات PNG. أما التحسين بفقدان طفيف في JPG وWebP فيقلّص صور الويب بنسبة 60%–85% لتحسين مؤشر LCP.',
+        'التحسين بدون فقدان يزيل الترويسات الزائدة دون إتلاف الحواف وهو مثالي لشعارات PNG وSVG. أما التحسين بفقدان طفيف في JPG وWebP وAVIF فيقلّص صور الويب بنسبة 60%–85% لتسريع مؤشر LCP.',
       faqs: [
         {
           q: 'كيف يحسّن هذا الأداء مؤشرات Core Web Vitals؟',
           a: 'عبر حصر العرض عند 1920 بكسل وحذف EXIF والترميز بصيغة WebP أو جودة 82%، تتحمل الصور الرئيسية أسرع بكثير.',
+        },
+        {
+          q: 'هل أختار WebP أم AVIF لتحسين صور الموقع؟',
+          a: 'تعمل WebP عبر كل المتصفحات ومنصات إدارة المحتوى تقريبًا مع توفير 25%–35% مقارنة بـ JPG، بينما توفر AVIF ملفات أصغر عند توفر الدعم.',
+        },
+        {
+          q: 'هل يحافظ تحسين الويب على الخلفية الشفافة؟',
+          a: 'نعم، اختيار WebP أو إبقاء PNG يحفظ قناة الشفافية الكاملة دون تغيير.',
         },
       ],
     },
@@ -2509,7 +2653,7 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         'Ubah lebar dan tinggi piksel, skalakan menurut persentase, kunci rasio aspek, dan gabungkan kompresi JPG, PNG, atau WebP langsung di browser.',
       sectionHeading: 'Mengubah Ukuran vs. Mengompresi: Keseimbangan Kualitas',
       sectionBody:
-        'Mengecilkan foto 4000×3000px ke 1200×900px membuang piksel berlebih sehingga ukuran file menyusut drastis. Memperbesar gambar kecil melebihi dimensi aslinya tidak menambah ketajaman baru—selalu mulai dari file beresolusi tertinggi.',
+        'Mengecilkan foto 4000×3000px ke 1200×900px membuang piksel berlebih sehingga ukuran file menyusut drastis serta membantu mencegah pergeseran tata letak (CLS) saat cocok dengan atribut HTML. Memperbesar gambar kecil melebihi dimensi aslinya tidak menambah ketajaman baru—selalu mulai dari file beresolusi tertinggi.',
       card1Title: 'Ingin Menargetkan Ukuran KB?',
       card1Desc: 'Kompres langsung ke 50KB, 100KB, atau target kustom.',
       card2Title: 'Optimalkan untuk Website',
@@ -2518,6 +2662,14 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
         {
           q: 'Apakah rasio aspek asli tetap terjaga?',
           a: 'Ya. Saat "Rasio Terkunci" aktif, mengubah lebar akan otomatis menghitung tinggi secara proporsional.',
+        },
+        {
+          q: 'Mengapa mengubah ukuran dulu sebelum mengompres ke batas KB ketat?',
+          a: 'Mengurangi piksel kamera berlebih lebih dulu memberi ruang bagi encoder mempertahankan detail jauh lebih tajam pada 50KB–100KB tanpa bercak kotak.',
+        },
+        {
+          q: 'Apakah gambar yang diubah ukurannya diunggah ke server?',
+          a: 'Tidak. Resampling Canvas dan pengodean ulang format berjalan sepenuhnya di dalam memori browser Anda.',
         },
       ],
     },
@@ -2533,11 +2685,19 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
       headingHint: 'Preset Optimasi Web',
       sectionHeading: 'Optimasi Lossy vs. Lossless',
       sectionBody:
-        'Optimasi lossless menghapus header berlebih tanpa mengubah piksel (ideal untuk logo PNG). Optimasi lossy (JPG dan WebP) memangkas derau halus hingga 60%–85% demi skor Core Web Vitals yang lebih baik.',
+        'Optimasi lossless menghapus header berlebih tanpa merusak ketajaman tepi (ideal untuk logo PNG atau SVG). Optimasi lossy (JPG, WebP, dan AVIF) memangkas derau halus hingga 60%–85% demi percepatan Largest Contentful Paint (LCP).',
       faqs: [
         {
           q: 'Bagaimana ini meningkatkan skor Core Web Vitals?',
           a: 'Dengan membatasi lebar maksimal 1920px, menghapus tag EXIF, dan memakai WebP atau kualitas 82%, gambar hero dimuat jauh lebih cepat untuk LCP.',
+        },
+        {
+          q: 'Sebaiknya pilih WebP atau AVIF untuk optimasi web?',
+          a: 'WebP kompatibel di hampir semua browser dan CMS dengan penghematan 25%–35% dibanding JPG, sementara AVIF menghasilkan bobot foto lebih kecil lagi bila didukung.',
+        },
+        {
+          q: 'Apakah optimasi web mempertahankan latar belakang transparan?',
+          a: 'Ya. Memilih WebP atau mempertahankan PNG akan menjaga kanal alfa transparansi tetap utuh.',
         },
       ],
     },

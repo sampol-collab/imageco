@@ -16,9 +16,9 @@
 - [Image Optimizer](https://imagecompressplus.com/image-optimizer): Web performance and Core Web Vitals optimization
 - [Compression Ratio & File Size Calculator](https://imagecompressplus.com/image-compression-ratio-calculator): Compute compression ratio (`X:1`), bandwidth savings, and estimated KB from resolution
 
-## Target-Size Pages
-- Micro & Portal Limits: `/compress-image-to-10kb`, `/compress-image-to-20kb`, `/compress-image-to-25kb`, `/compress-image-to-30kb`, `/compress-image-to-40kb`, `/compress-image-to-50kb`, `/compress-image-to-60kb`, `/compress-image-to-75kb`, `/compress-image-to-80kb`, `/compress-image-to-90kb`, `/compress-image-to-100kb`
-- Web & Document Limits: `/compress-image-to-120kb`, `/compress-image-to-150kb`, `/compress-image-to-200kb`, `/compress-image-to-250kb`, `/compress-image-to-300kb`, `/compress-image-to-400kb`, `/compress-image-to-500kb`, `/compress-image-to-600kb`, `/compress-image-to-800kb`, `/compress-image-to-1mb`
+## Target-Size Milestones
+- Micro & Portal Limits: `/compress-image-to-10kb`, `/compress-image-to-20kb`, `/compress-image-to-30kb`, `/compress-image-to-50kb`, `/compress-image-to-75kb`, `/compress-image-to-100kb`
+- Web & Document Limits: `/compress-image-to-150kb`, `/compress-image-to-200kb`, `/compress-image-to-300kb`, `/compress-image-to-500kb`, `/compress-image-to-1mb`
 
 ## Format & Workflow Pages
 - Formats: `/compress-jpg`, `/compress-jpeg`, `/compress-png`, `/compress-webp`, `/compress-svg`, `/compress-avif`, `/compress-bmp`, `/compress-gif`, `/compress-heic`, `/compress-tiff`
@@ -28,6 +28,7 @@
 - [Guides Hub](https://imagecompressplus.com/guides)
 - [20 Essential Image Compression Questions & Ratio Guide](https://imagecompressplus.com/guides/image-compression-faq-and-ratio-guide)
 - [JPG vs PNG vs WebP Format Comparison](https://imagecompressplus.com/guides/jpg-vs-png-vs-webp)
+- [Real Image Compression Benchmarks](https://imagecompressplus.com/guides/image-compression-benchmarks)
 
 ## Localized Versions
 - Spanish (`/es`), Portuguese (`/pt`), French (`/fr`), German (`/de`), Japanese (`/ja`), Simplified Chinese (`/zh-cn`), Hindi (`/hi`), Arabic (`/ar`, RTL), Indonesian (`/id`)

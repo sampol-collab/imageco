@@ -1,0 +1,19 @@
+---
+import AboutPageView from '../../components/trust/AboutPageView.astro';
+import { NON_ENGLISH_LOCALES, type LocaleCode } from '../../i18n/locales';
+
+export function getStaticPaths() {
+  return NON_ENGLISH_LOCALES.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }));
+}
+
+interface Props {
+  lang: LocaleCode;
+}
+
+const { lang } = Astro.props;
+---
+
+<AboutPageView locale={lang} />

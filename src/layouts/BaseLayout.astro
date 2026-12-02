@@ -175,8 +175,8 @@ const needsConsentMode = hasGa4 || hasAdSense;
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${SITE_CONFIG.brand} — ${SITE_CONFIG.tagline}`} />
     <meta property="og:locale" content={localeConfig.ogLocale} />
     {isLocalizedRoute &&
@@ -197,8 +197,34 @@ const needsConsentMode = hasGa4 || hasAdSense;
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&family=Roboto:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      data-async-font
     />
-    {extraFontUrl && <link href={extraFontUrl} rel="stylesheet" />}
+    {extraFontUrl && <link href={extraFontUrl} rel="stylesheet" media="print" data-async-font />}
+    <script is:inline>
+      (() => {
+        document.querySelectorAll('link[data-async-font]').forEach((link) => {
+          if (link.sheet) {
+            link.media = 'all';
+          } else {
+            link.addEventListener(
+              'load',
+              () => {
+                link.media = 'all';
+              },
+              { once: true },
+            );
+          }
+        });
+      })();
+    </script>
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&family=Roboto:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+      {extraFontUrl && <link href={extraFontUrl} rel="stylesheet" />}
+    </noscript>
 
     {allSchemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />

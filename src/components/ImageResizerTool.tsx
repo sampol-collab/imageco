@@ -61,6 +61,8 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const folderInputRef = useRef<HTMLInputElement | null>(null);
+  const dimTabRef = useRef<HTMLButtonElement | null>(null);
+  const pctTabRef = useRef<HTMLButtonElement | null>(null);
   const queueRef = useRef<QueueItem[]>(queue);
   queueRef.current = queue;
 
@@ -122,17 +124,21 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
     for (const { file, relativePath } of normalized) {
       if (isIgnorableSystemFile(file.name)) continue;
 
-      const validation = await validateImageFile(file);
+      const validation = await validateImageFile(file, locale);
       if (!validation.valid || !validation.detectedMime) {
         if (isFolderBatch && !/\.(heic|heif|tif|tiff|gif|raw|cr2|nef|psd|pdf)$/i.test(file.name)) {
           continue;
         }
-        newErrors.push(validation.error || `Unsupported file: ${file.name}`);
+        newErrors.push(
+          validation.unsupportedReason
+            ? `${validation.error} ${validation.unsupportedReason}`
+            : validation.error || `${extUi.unsupportedFileLabel}: ${file.name}`,
+        );
         continue;
       }
 
       try {
-        const dims = await readImageDimensions(file, validation.detectedMime);
+        const dims = await readImageDimensions(file, validation.detectedMime, locale);
         const url = URL.createObjectURL(file);
         const id =
           typeof crypto !== 'undefined' && crypto.randomUUID
@@ -152,7 +158,7 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
           progress: 0,
         });
       } catch {
-        newErrors.push(`Could not read "${file.name}".`);
+        newErrors.push(`${extUi.decodeImageError} (${file.name})`);
       }
     }
 
@@ -169,7 +175,7 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
       });
       trackEvent('image_uploaded', { count: added.length });
     }
-  }, []);
+  }, [extUi.decodeImageError, extUi.unsupportedFileLabel, locale]);
 
   const handleResizeAll = async () => {
     if (queue.length === 0 || isProcessing) return;
@@ -196,6 +202,7 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
         maxWidth: resizeBy === 'dimensions' ? widthPx : undefined,
         maxHeight: resizeBy === 'dimensions' ? heightPx : undefined,
         resizePercent: resizeBy === 'percent' ? percent : undefined,
+        locale,
       };
 
       try {
@@ -222,7 +229,7 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
                   ...it,
                   status: 'error',
                   progress: 0,
-                  error: err instanceof Error ? err.message : 'Resize failed.',
+                  error: err instanceof Error ? err.message : extUi.resizeFailed,
                 }
               : it,
           ),
@@ -235,18 +242,40 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
 
   const doneCount = queue.filter((i) => i.status === 'done' && i.result).length;
 
+  const handleResizerTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = resizeBy === 'dimensions' ? 'percent' : 'dimensions';
+      setResizeBy(next);
+      (next === 'dimensions' ? dimTabRef.current : pctTabRef.current)?.focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setResizeBy('dimensions');
+      dimTabRef.current?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setResizeBy('percent');
+      pctTabRef.current?.focus();
+    }
+  };
+
   return (
     <section
-      aria-label="Image Resizer Tool"
+      aria-label={extUi.resizerAria}
       className="bg-[#F5F5F4] dark:bg-[#1C1917] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl overflow-hidden transition-colors duration-150"
     >
       <div className="px-4 sm:px-6 border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-1" role="tablist">
+        <div className="flex items-center gap-1" role="tablist" aria-label={extUi.resizerAria}>
           <button
+            ref={dimTabRef}
+            id="resizer-tab-dimensions"
             type="button"
             role="tab"
             aria-selected={resizeBy === 'dimensions'}
+            aria-controls="resizer-tabpanel"
+            tabIndex={resizeBy === 'dimensions' ? 0 : -1}
             onClick={() => setResizeBy('dimensions')}
+            onKeyDown={handleResizerTabKeyDown}
             className={`px-3.5 py-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
               resizeBy === 'dimensions'
                 ? 'border-[#C2410C] text-[#C2410C] dark:text-[#FB923C]'
@@ -256,10 +285,15 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
             {ui.byDimensions}
           </button>
           <button
+            ref={pctTabRef}
+            id="resizer-tab-percent"
             type="button"
             role="tab"
             aria-selected={resizeBy === 'percent'}
+            aria-controls="resizer-tabpanel"
+            tabIndex={resizeBy === 'percent' ? 0 : -1}
             onClick={() => setResizeBy('percent')}
+            onKeyDown={handleResizerTabKeyDown}
             className={`px-3.5 py-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
               resizeBy === 'percent'
                 ? 'border-[#C2410C] text-[#C2410C] dark:text-[#FB923C]'
@@ -270,12 +304,18 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
           </button>
         </div>
 
-        <span className="text-xs text-[#78716C] dark:text-[#A8A29E] pb-2 sm:pb-0">
+        <span className="text-xs text-[#57534E] dark:text-[#A8A29E] pb-2 sm:pb-0">
           {ui.localCanvasHint}
         </span>
       </div>
 
-      <div className="px-4 sm:px-6 py-5 border-b border-[#D6D3D1] dark:border-[#3F3A36] space-y-5">
+      <div
+        id="resizer-tabpanel"
+        role="tabpanel"
+        aria-labelledby={resizeBy === 'dimensions' ? 'resizer-tab-dimensions' : 'resizer-tab-percent'}
+        tabIndex={0}
+        className="px-4 sm:px-6 py-5 border-b border-[#D6D3D1] dark:border-[#3F3A36] space-y-5 focus:outline-none"
+      >
         {resizeBy === 'dimensions' ? (
           <div className="space-y-4">
             <div className="flex flex-wrap items-end gap-4">
@@ -529,8 +569,12 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
               <button
                 type="button"
                 onClick={async () => {
-                  const sample = await createSampleImageFile();
-                  await addFiles([sample]);
+                  try {
+                    const sample = await createSampleImageFile(locale);
+                    await addFiles([sample]);
+                  } catch (err) {
+                    setErrors([err instanceof Error ? err.message : extUi.sampleGenerateError]);
+                  }
                 }}
                 className="inline-flex items-center gap-2 px-4 h-10 bg-transparent hover:bg-[#E7E5E4] dark:hover:bg-[#292524] border border-[#D6D3D1] dark:border-[#44403C] text-[#1C1917] dark:text-[#F5F5F4] text-sm font-semibold rounded-lg whitespace-nowrap"
               >
@@ -623,7 +667,7 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
                       </p>
                       <p className="text-xs text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums">
                         {ui.originalLabel} {item.originalWidth}×{item.originalHeight}px ·{' '}
-                        {formatBytes(item.file.size)}
+                        {formatBytes(item.file.size, 1, locale)}
                       </p>
                     </div>
                   </div>
@@ -636,7 +680,7 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
                             {item.result.outputWidth}×{item.result.outputHeight}px
                           </div>
                           <div className="text-xs text-[#57534E] dark:text-[#A8A29E]">
-                            {formatBytes(item.result.compressedBytes)} ·{' '}
+                            {formatBytes(item.result.compressedBytes, 1, locale)} ·{' '}
                             {item.result.outputExtension.toUpperCase()}
                           </div>
                         </div>
@@ -665,7 +709,7 @@ export default function ImageResizerTool({ locale = 'en' }: ImageResizerToolProp
                         setQueue((prev) => prev.filter((it) => it.id !== item.id))
                       }
                       aria-label={`${wbUi.removeFileLabel} ${item.file.name}`}
-                      className="p-2 text-[#78716C] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524]"
+                      className="p-2 text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524]"
                     >
                       <X className="w-4 h-4" />
                     </button>

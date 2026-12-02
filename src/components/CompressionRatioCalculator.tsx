@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ArrowRight, Calculator, Sliders } from 'lucide-react';
-import { formatPresetSlug, TARGET_SIZE_PRESETS_KB } from '../config/site';
+import { formatPresetLabel, formatPresetSlug, TARGET_SIZE_PRESETS_KB } from '../config/site';
 import { formatBytes } from '../lib/compression/validation';
 import { localizePath, type LocaleCode } from '../i18n/locales';
 import { getExtensionsUi } from '../i18n/extensionsUi';
@@ -12,9 +12,12 @@ export interface CompressionRatioCalculatorProps {
 export default function CompressionRatioCalculator({
   locale = 'en',
 }: CompressionRatioCalculatorProps) {
-  const ui = getExtensionsUi(locale).calculator;
+  const extUi = getExtensionsUi(locale);
+  const ui = extUi.calculator;
 
   const [tab, setTab] = useState<'ratio' | 'estimator'>('ratio');
+  const ratioTabRef = useRef<HTMLButtonElement | null>(null);
+  const estTabRef = useRef<HTMLButtonElement | null>(null);
 
   // Ratio calculator state
   const [origVal, setOrigVal] = useState<number>(2.4);
@@ -82,9 +85,28 @@ export default function CompressionRatioCalculator({
       midKb,
       bpp,
       targetUrl: localizePath(formatPresetSlug(nearestPreset), locale),
-      nearestPresetLabel: nearestPreset >= 1024 ? `${nearestPreset / 1024} MB` : `${nearestPreset} KB`,
+      nearestPresetLabel: formatPresetLabel(nearestPreset, locale),
     };
   }, [widthPx, heightPx, format, tier, locale]);
+
+  const zeroSizeLabel = locale === 'fr' ? '0 o' : '0 B';
+
+  const handleCalcTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = tab === 'ratio' ? 'estimator' : 'ratio';
+      setTab(next);
+      (next === 'ratio' ? ratioTabRef.current : estTabRef.current)?.focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setTab('ratio');
+      ratioTabRef.current?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setTab('estimator');
+      estTabRef.current?.focus();
+    }
+  };
 
   return (
     <section
@@ -92,10 +114,21 @@ export default function CompressionRatioCalculator({
       className="bg-[#F5F5F4] dark:bg-[#1C1917] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl overflow-hidden"
     >
       {/* Tabs */}
-      <div className="px-4 sm:px-6 border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] flex flex-wrap items-center gap-2">
+      <div
+        role="tablist"
+        aria-label={ui.tabRatioCalc}
+        className="px-4 sm:px-6 border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] flex flex-wrap items-center gap-2"
+      >
         <button
+          ref={ratioTabRef}
+          id="calc-tab-ratio"
           type="button"
+          role="tab"
+          aria-selected={tab === 'ratio'}
+          aria-controls="calc-tabpanel"
+          tabIndex={tab === 'ratio' ? 0 : -1}
           onClick={() => setTab('ratio')}
+          onKeyDown={handleCalcTabKeyDown}
           className={`inline-flex items-center gap-2 px-3.5 py-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
             tab === 'ratio'
               ? 'border-[#C2410C] text-[#C2410C] dark:text-[#FB923C]'
@@ -107,8 +140,15 @@ export default function CompressionRatioCalculator({
         </button>
 
         <button
+          ref={estTabRef}
+          id="calc-tab-estimator"
           type="button"
+          role="tab"
+          aria-selected={tab === 'estimator'}
+          aria-controls="calc-tabpanel"
+          tabIndex={tab === 'estimator' ? 0 : -1}
           onClick={() => setTab('estimator')}
+          onKeyDown={handleCalcTabKeyDown}
           className={`inline-flex items-center gap-2 px-3.5 py-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
             tab === 'estimator'
               ? 'border-[#C2410C] text-[#C2410C] dark:text-[#FB923C]'
@@ -120,7 +160,13 @@ export default function CompressionRatioCalculator({
         </button>
       </div>
 
-      <div className="p-5 sm:p-6 space-y-6">
+      <div
+        id="calc-tabpanel"
+        role="tabpanel"
+        aria-labelledby={tab === 'ratio' ? 'calc-tab-ratio' : 'calc-tab-estimator'}
+        tabIndex={0}
+        className="p-5 sm:p-6 space-y-6 focus:outline-none"
+      >
         {tab === 'ratio' ? (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -199,29 +245,29 @@ export default function CompressionRatioCalculator({
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-xl bg-[#FAFAF9] dark:bg-[#141210] border border-[#D6D3D1] dark:border-[#3F3A36]">
               <div>
-                <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.ratioMetric}</span>
+                <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.ratioMetric}</span>
                 <span className="text-xl font-bold font-mono tabular-nums text-[#C2410C] dark:text-[#FB923C] mt-1 block">
                   {ratioResults.ratio.toFixed(2)} : 1
                 </span>
               </div>
               <div>
-                <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.reductionMetric}</span>
+                <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.reductionMetric}</span>
                 <span className="text-xl font-bold font-mono tabular-nums text-[#16A34A] dark:text-[#4ADE80] mt-1 block">
                   {ratioResults.reductionPct.toFixed(1)}%
                 </span>
               </div>
               <div>
-                <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.savedMetric}</span>
+                <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.savedMetric}</span>
                 <span className="text-xl font-bold font-mono tabular-nums text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
-                  {ratioResults.savedBytes >= 0 ? formatBytes(ratioResults.savedBytes) : '0 B'}
+                  {ratioResults.savedBytes >= 0 ? formatBytes(ratioResults.savedBytes, 1, locale) : zeroSizeLabel}
                 </span>
               </div>
               <div>
-                <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">
+                <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">
                   {ui.bandwidthMetric} ({ui.per10kViews})
                 </span>
                 <span className="text-xl font-bold font-mono tabular-nums text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
-                  {formatBytes(ratioResults.bandwidthPer10k)}
+                  {formatBytes(ratioResults.bandwidthPer10k, 1, locale)}
                 </span>
               </div>
             </div>
@@ -272,7 +318,7 @@ export default function CompressionRatioCalculator({
                   <option value="webp">WebP</option>
                   <option value="jpeg">JPG / JPEG</option>
                   <option value="avif">AVIF</option>
-                  <option value="png">PNG (Lossless)</option>
+                  <option value="png">{extUi.pngLosslessOption}</option>
                 </select>
               </div>
 
@@ -295,19 +341,19 @@ export default function CompressionRatioCalculator({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-xl bg-[#FAFAF9] dark:bg-[#141210] border border-[#D6D3D1] dark:border-[#3F3A36] items-center">
               <div>
-                <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.rawBitmapLabel}</span>
+                <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.rawBitmapLabel}</span>
                 <span className="text-base font-bold font-mono tabular-nums text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
-                  {formatBytes(estimatorResults.rawRgbBytes)}
+                  {formatBytes(estimatorResults.rawRgbBytes, 1, locale)}
                 </span>
               </div>
               <div>
-                <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.estimatedOutputLabel}</span>
+                <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.estimatedOutputLabel}</span>
                 <span className="text-base font-bold font-mono tabular-nums text-[#C2410C] dark:text-[#FB923C] mt-1 block">
-                  {formatBytes(estimatorResults.lowBytes, 0)} – {formatBytes(estimatorResults.highBytes, 0)}
+                  {formatBytes(estimatorResults.lowBytes, 0, locale)} – {formatBytes(estimatorResults.highBytes, 0, locale)}
                 </span>
               </div>
               <div>
-                <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.bppLabel}</span>
+                <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.bppLabel}</span>
                 <span className="text-base font-bold font-mono tabular-nums text-[#1C1917] dark:text-[#F5F5F4] mt-1 block">
                   {estimatorResults.bpp.toFixed(2)} bpp
                 </span>
@@ -324,7 +370,7 @@ export default function CompressionRatioCalculator({
                 </a>
               </div>
             </div>
-            <p className="text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.noteText}</p>
+            <p className="text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.noteText}</p>
           </>
         )}
       </div>

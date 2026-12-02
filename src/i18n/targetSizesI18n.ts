@@ -1,5 +1,7 @@
 import type { LocaleCode } from './locales';
 import { TARGET_SIZE_PROFILES, type TargetSizeProfile } from '../data/targetSizes';
+import { TARGET_MILESTONES_A } from './targetMilestonesA';
+import { TARGET_MILESTONES_B } from './targetMilestonesB';
 
 export interface TargetSizeSectionLabels {
   presetPrefix: string;
@@ -1127,25 +1129,44 @@ export function getLocalizedTargetSizeProfile(
   if (!base) return undefined;
   if (locale === 'en') return base;
 
+  const milestoneOverride =
+    locale in TARGET_MILESTONES_A
+      ? TARGET_MILESTONES_A[locale as keyof typeof TARGET_MILESTONES_A]?.[slug]
+      : TARGET_MILESTONES_B[locale as keyof typeof TARGET_MILESTONES_B]?.[slug];
+
+  if (milestoneOverride) {
+    return {
+      slug: base.slug,
+      kb: base.kb,
+      ...milestoneOverride,
+    };
+  }
+
   const tpl = LOCALE_TARGET_TEMPLATES[locale];
   const tier = getTier(base.kb);
   const tierCopy = tpl.tiers[tier];
-  const compact = base.label.replace(' ', '');
+  const localizedLabel =
+    locale === 'fr'
+      ? base.kb >= 1024
+        ? `${base.kb / 1024} Mo`
+        : `${base.kb} Ko`
+      : base.label;
+  const compact = localizedLabel.replace(' ', '');
 
   return {
     slug: base.slug,
     kb: base.kb,
-    label: base.label,
-    title: tpl.title(base.label, compact),
-    metaDescription: tpl.metaDescription(base.label, compact, tier),
-    h1: tpl.h1(base.label),
-    directAnswer: tierCopy.directAnswer(base.label, base.recommendedDimensions),
-    idealUseCases: tierCopy.useCases(base.label),
+    label: localizedLabel,
+    title: tpl.title(localizedLabel, compact),
+    metaDescription: tpl.metaDescription(localizedLabel, compact, tier),
+    h1: tpl.h1(localizedLabel),
+    directAnswer: tierCopy.directAnswer(localizedLabel, base.recommendedDimensions),
+    idealUseCases: tierCopy.useCases(localizedLabel),
     recommendedDimensions: base.recommendedDimensions,
     recommendedFormat: tierCopy.format,
     expectedQualityRange: base.expectedQualityRange,
-    limitations: tierCopy.limitations(base.label),
-    steps: tierCopy.steps(base.label),
-    faqs: tierCopy.faqs(base.label),
+    limitations: tierCopy.limitations(localizedLabel),
+    steps: tierCopy.steps(localizedLabel),
+    faqs: tierCopy.faqs(localizedLabel),
   };
 }

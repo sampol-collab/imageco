@@ -1,4 +1,5 @@
 import { compressImageInBrowser } from './engine';
+import { getCompressionMessages } from './messages';
 import type { CompressionOptions, CompressionResult, SupportedMime } from './types';
 
 export interface WorkerRequest {
@@ -36,10 +37,11 @@ if (typeof window === 'undefined' && typeof self !== 'undefined') {
         });
         workerSelf.postMessage({ id, type: 'done', result });
       } catch (err) {
+        const msg = getCompressionMessages(options.locale ?? 'en');
         workerSelf.postMessage({
           id,
           type: 'error',
-          error: err instanceof Error ? err.message : 'Compression failed inside worker.',
+          error: err instanceof Error ? err.message : msg.workerFailed,
         });
       }
     });

@@ -1,21 +1,36 @@
 ---
+import type { LocaleCode } from '../i18n/locales';
 import type { BreadcrumbItem } from '../lib/seo/structuredData';
 
 interface Props {
   items: BreadcrumbItem[];
   ariaLabel?: string;
+  locale?: LocaleCode;
 }
 
-const { items, ariaLabel = 'Breadcrumb' } = Astro.props;
+const BREADCRUMB_LABELS: Record<LocaleCode, string> = {
+  en: 'Breadcrumb',
+  es: 'Ruta de navegación',
+  pt: 'Navegação estrutural',
+  fr: 'Fil d’Ariane',
+  de: 'Brotkrümelnavigation',
+  ja: 'パンくずリスト',
+  'zh-cn': '面包屑导航',
+  hi: 'ब्रेडक्रंब नेविगेशन',
+  ar: 'مسار التنقل',
+  id: 'Jejak navigasi',
+};
+
+const { items, locale = 'en', ariaLabel = BREADCRUMB_LABELS[locale] ?? 'Breadcrumb' } = Astro.props;
 ---
 
-<nav aria-label={ariaLabel} class="mb-4 text-xs text-[#78716C] dark:text-[#A8A29E]">
+<nav aria-label={ariaLabel} class="mb-4 text-xs text-[#57534E] dark:text-[#A8A29E]">
   <ol class="flex flex-wrap items-center gap-1.5">
     {items.map((item, idx) => {
       const isLast = idx === items.length - 1;
       return (
         <li class="inline-flex items-center gap-1.5">
-          {idx > 0 && <span aria-hidden="true" class="text-[#78716C]">/</span>}
+          {idx > 0 && <span aria-hidden="true" class="text-[#57534E] dark:text-[#A8A29E]">/</span>}
           {isLast ? (
             <span class="font-semibold text-[#1C1917] dark:text-[#F5F5F4]" aria-current="page">
               {item.name}

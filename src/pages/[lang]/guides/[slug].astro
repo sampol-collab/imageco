@@ -78,7 +78,7 @@ if (article.faqs && article.faqs.length > 0) {
   <article class="max-w-4xl mx-auto px-6 pt-8 pb-14 space-y-8">
     <header class="space-y-4 pb-6 border-b border-[#D6D3D1] dark:border-[#3F3A36]">
       <Breadcrumbs items={breadcrumbs} />
-      <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+      <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">
         {article.category} · {article.readTime} · {commonUi.updated} {article.publishedDate}
       </p>
       <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-tight">
@@ -148,7 +148,7 @@ if (article.faqs && article.faqs.length > 0) {
             <details class="group p-5">
               <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-[#1C1917] dark:text-[#F5F5F4] text-start">
                 <span>{faq.q}</span>
-                <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+                <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
               </summary>
               <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed text-start">{faq.a}</p>
             </details>

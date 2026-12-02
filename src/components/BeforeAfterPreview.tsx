@@ -137,7 +137,7 @@ export default function BeforeAfterPreview({
               {ui.titlePrefix} {item.file.name}
             </h3>
             <p className="text-xs text-[#57534E] dark:text-[#A8A29E] mt-0.5 font-mono tabular-nums">
-              {formatBytes(result.originalBytes)} → {formatBytes(result.compressedBytes)} ·{' '}
+              {formatBytes(result.originalBytes, 1, locale)} → {formatBytes(result.compressedBytes, 1, locale)} ·{' '}
               {result.savedPercent >= 0
                 ? `${result.savedPercent.toFixed(1)}% ${ui.smaller} (${result.compressionRatio.toFixed(2)}:1)`
                 : ui.noReduction}{' '}
@@ -224,10 +224,10 @@ export default function BeforeAfterPreview({
                 </div>
 
                 <span className="absolute top-3 left-3 bg-[#1C1917]/85 text-[#FAFAF9] text-xs font-semibold px-2.5 py-1 rounded pointer-events-none font-mono tabular-nums">
-                  {ui.originalBadge} · {formatBytes(result.originalBytes)}
+                  {ui.originalBadge} · {formatBytes(result.originalBytes, 1, locale)}
                 </span>
                 <span className="absolute top-3 right-3 bg-[#C2410C]/90 text-[#FAFAF9] text-xs font-semibold px-2.5 py-1 rounded pointer-events-none font-mono tabular-nums">
-                  {ui.compressedBadge} · {formatBytes(result.compressedBytes)}
+                  {ui.compressedBadge} · {formatBytes(result.compressedBytes, 1, locale)}
                 </span>
               </div>
 
@@ -255,7 +255,7 @@ export default function BeforeAfterPreview({
                 <div className="flex items-center justify-between text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] mb-2">
                   <span>{ui.originalLabel} ({item.formatLabel})</span>
                   <span className="font-mono tabular-nums">
-                    {formatBytes(result.originalBytes)} · {result.originalWidth}×{result.originalHeight}px
+                    {formatBytes(result.originalBytes, 1, locale)} · {result.originalWidth}×{result.originalHeight}px
                   </span>
                 </div>
                 <div className="bg-[repeating-conic-gradient(#e7e5e4_0%_25%,#fafaf9_0%_50%)] dark:bg-[repeating-conic-gradient(#292524_0%_25%,#1c1917_0%_50%)] bg-[length:16px_16px] rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] flex items-center justify-center p-2 min-h-[220px]">
@@ -271,7 +271,7 @@ export default function BeforeAfterPreview({
                 <div className="flex items-center justify-between text-xs font-semibold text-[#57534E] dark:text-[#A8A29E] mb-2">
                   <span>{ui.compressedLabel} ({result.outputExtension.toUpperCase()})</span>
                   <span className="font-mono tabular-nums">
-                    {formatBytes(result.compressedBytes)} · {result.outputWidth}×{result.outputHeight}px
+                    {formatBytes(result.compressedBytes, 1, locale)} · {result.outputWidth}×{result.outputHeight}px
                   </span>
                 </div>
                 <div className="bg-[repeating-conic-gradient(#e7e5e4_0%_25%,#fafaf9_0%_50%)] dark:bg-[repeating-conic-gradient(#292524_0%_25%,#1c1917_0%_50%)] bg-[length:16px_16px] rounded-lg border border-[#D6D3D1] dark:border-[#3F3A36] flex items-center justify-center p-2 min-h-[220px]">
@@ -296,7 +296,7 @@ export default function BeforeAfterPreview({
                   {ui.qualityLabel} {result.qualityUsed}%
                 </span>
               )}
-              <span className="text-xs text-[#78716C] dark:text-[#A8A29E] font-mono tabular-nums">
+              <span className="text-xs text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums">
                 · {result.iterations} {result.iterations === 1 ? wbUi.passSingular : wbUi.passPlural}
               </span>
             </div>
@@ -312,7 +312,7 @@ export default function BeforeAfterPreview({
             className="inline-flex items-center justify-center gap-2 px-4 h-10 ember-btn-primary text-sm font-semibold rounded-lg whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
-            {ui.downloadPrefix} {result.outputExtension.toUpperCase()} ({formatBytes(result.compressedBytes)})
+            {ui.downloadPrefix} {result.outputExtension.toUpperCase()} ({formatBytes(result.compressedBytes, 1, locale)})
           </button>
         </div>
       </div>

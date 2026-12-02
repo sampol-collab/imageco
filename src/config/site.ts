@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   defaultTitle: 'Free Online Image Compressor – Reduce Image to KB | ImageCompressPlus',
   defaultDescription:
     'Compress JPG, JPEG, PNG, and WebP images to your desired KB size directly in your browser. Get instant before-and-after previews, clear image quality feedback, batch compression, and convenient ZIP downloads.',
-  ogImagePath: '/web-app-manifest-512x512.png',
+  ogImagePath: '/og-image.png',
   supportEmail: 'support@imagecompressplus.com',
   googleSiteVerification,
   adsense: {
@@ -33,7 +33,20 @@ export const TARGET_SIZE_PRESETS_KB = [
   10, 20, 25, 30, 40, 50, 60, 75, 80, 90, 100, 120, 150, 200, 250, 300, 400, 500, 600, 800, 1024,
 ] as const;
 
-export function formatPresetLabel(kb: number): string {
+export const INDEXABLE_TARGET_PRESETS_KB = [
+  10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1024,
+] as const;
+
+const INDEXABLE_TARGET_SET = new Set<number>(INDEXABLE_TARGET_PRESETS_KB);
+
+export function isIndexableTargetSizeKb(kb: number): boolean {
+  return INDEXABLE_TARGET_SET.has(kb);
+}
+
+export function formatPresetLabel(kb: number, locale = 'en'): string {
+  if (locale === 'fr') {
+    return kb >= 1024 ? `${kb / 1024} Mo` : `${kb} Ko`;
+  }
   return kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`;
 }
 

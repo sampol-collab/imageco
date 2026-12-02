@@ -1219,27 +1219,39 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
     'lossless-image-compression': {
       title: 'Herramienta de Compresión Sin Pérdida — Optimizar PNG y SVG',
       metaDescription:
-        'Comprime PNG y SVG sin artefactos borrosos JPEG. Limpia XML/metadatos y optimiza la entropía PNG localmente en tu navegador.',
+        'Comprime PNG y SVG sin artefactos borrosos JPEG. Limpia XML/metadatos, optimiza la entropía PNG y conserva bordes nítidos en tu navegador.',
       h1: 'Herramienta de Optimización de Imágenes Sin Pérdida',
       directAnswer:
-        'La compresión sin pérdida empaqueta patrones de píxeles de forma más eficiente (PNG) o limpia código XML redundante (SVG) sin crear halos ni bloques borrosos alrededor de letras o logotipos.',
+        'La compresión sin pérdida real empaqueta patrones de píxeles repetidos de forma más eficiente (PNG DEFLATE / WebP sin pérdida) o limpia código XML redundante (SVG) sin crear halos ni bloques borrosos alrededor de letras, logotipos o gráficos transparentes.',
       recommendedSpecs: [
-        { label: 'Formatos Sin Pérdida', value: 'PNG (raster) y SVG (vector)' },
-        { label: 'Ideal Para', value: 'Logotipos, capturas UI, gráficos e iconos' },
-        { label: 'Extra Opcional', value: 'Optimización de paleta manteniendo transparencia' },
+        { label: 'Formatos Sin Pérdida', value: 'PNG (raster) y SVG (vector escalable)' },
+        { label: 'Ideal Para', value: 'Logotipos, capturas UI, diagramas CAD e iconos' },
+        { label: 'Ahorro Típico', value: '15% – 55% sin pérdida · hasta 70% con paleta PNG' },
+        { label: 'Metadatos', value: 'Elimina comentarios de editor y bloques EXIF localmente' },
       ],
       workflowSteps: [
-        'Carga tus capturas PNG, logotipos o iconos SVG.',
-        'Mantén el formato original (u Optimizar para Web en PNG).',
-        'Descarga tus recursos limpios sin metadatos.',
+        'Suelta tus capturas PNG, recortes transparentes o logotipos vectoriales SVG en el área de trabajo.',
+        'Elige "Mantener formato original" (u Optimizar para Web con PNG seleccionado para no pasar a JPG).',
+        'Desmarca "Optimizar paleta PNG" si necesitas paridad bit a bit exacta, o déjala activa para ahorrar más KB en gráficos planos.',
+        'Inspecciona tipografía fina y bordes alfa transparentes en el deslizador Antes/Después antes de descargar.',
       ],
       deepGuidance: [
-        'Comprimir una foto de 8 MB a 50 KB "sin pérdida" es matemáticamente imposible; usa compresión sin pérdida real para PNG y SVG, y pérdida perceptual alta (80%+) para fotografías.',
+        'Desconfía de herramientas que prometen comprimir una foto de cámara de 8 MB a 50 KB "sin pérdida": es matemáticamente imposible sin descartar píxeles. La compresión sin pérdida real conserva cada píxel exacto y suele ahorrar entre un 15% y un 55% en capturas sin optimizar y SVG.',
+        'Para logotipos corporativos, iconos e ilustraciones vectoriales, SVG es la opción sin pérdida más limpia: ImageCompressPlus depura atributos peligrosos, elimina comentarios de Figma o Illustrator y compacta precisión decimal en tu navegador sin rasterizar curvas.',
+        'En capturas RGBA de 24 bits desde pantallas Retina que requieren formato .png, activar la cuantización de paleta PNG o exportar a WebP sin pérdida/alta fidelidad reduce varios megabytes a decenas de kilobytes conservando la nitidez del texto.',
       ],
       faqs: [
         {
           q: '¿Se puede comprimir cualquier imagen sin perder nada de calidad?',
-          a: 'PNG y SVG permiten compresión sin pérdida real (ahorros típicos de 15%–55%), mientras JPG siempre es con pérdida.',
+          a: 'PNG, SVG y WebP sin pérdida ofrecen optimización matemática exacta donde cada píxel coincide con el original, aunque en fotografías reales solo ahorran un 10%–30% frente al 70%–90% de WebP o JPG con pérdida.',
+        },
+        {
+          q: '¿Por qué importa desactivar la optimización de paleta PNG en ciertos archivos?',
+          a: 'La cuantización agrupa tonos parecidos en una paleta compacta de 256 colores, ideal para interfaces planas pero capaz de crear ligeras bandas en degradados fotográficos. Desactívala cuando necesites precisión RGB exacta de 24 bits.',
+        },
+        {
+          q: '¿Cuándo usar PNG sin pérdida frente a WebP de alta calidad?',
+          a: 'Conserva PNG para archivos maestros, pruebas de imprenta o portales antiguos que rechacen WebP; elige WebP en sitios web modernos para acelerar Core Web Vitals.',
         },
       ],
     },
@@ -1249,24 +1261,36 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
         'Reduce fotografías entre un 70% y 92% con compresión con pérdida perceptual controlada en JPG, WebP o AVIF dentro de tu navegador.',
       h1: 'Compresión Controlada Con Pérdida para Fotografías',
       directAnswer:
-        'La compresión con pérdida descarta matices de color imperceptibles para el ojo humano, logrando reducciones del 60% al 92% en fotografías reales con alta nitidez visual.',
+        'La compresión con pérdida controlada separa la luminancia de las variaciones sutiles de color para descartar ruido de sensor imperceptible al ojo humano, recortando fotos de móvil o DSLR entre un 60% y un 92% en JPG, WebP o AVIF.',
       recommendedSpecs: [
-        { label: 'Formatos Recomendados', value: 'WebP, JPG / JPEG, AVIF' },
-        { label: 'Rango Sin Artefactos', value: 'Control de Calidad 75% – 86%' },
-        { label: 'Ratio Típico', value: 'De 5:1 a 14:1 en fotos de cámara' },
+        { label: 'Formatos Recomendados', value: 'WebP (web), JPG / JPEG (universal), AVIF' },
+        { label: 'Rango Sin Artefactos', value: 'Control de Calidad 75% – 86% para fotografía' },
+        { label: 'Ratio Típico', value: 'De 5:1 a 14:1 en fotos de cámara multipíxel' },
+        { label: 'Transparencia', value: 'Canal alfa completo en WebP/AVIF · blanco en JPG' },
       ],
       workflowSteps: [
-        'Arrastra tus fotos y selecciona Control de Calidad o Tamaño Objetivo.',
-        'Empieza entre 78% y 84% (o usa WebP para mejor rendimiento).',
-        'Compara píxeles en el deslizador Antes/Después antes de guardar.',
+        'Arrastra tus fotos y selecciona Control de Calidad (o Tamaño Objetivo para topes estrictos en KB).',
+        'Empieza entre 78% y 84% de calidad o elige salida WebP para ahorrar un 25%–35% más que JPG con igual nitidez.',
+        'Mantén activo "Escalado gradual de dimensiones" si comprimes fotos de 4000 px bajo límites ajustados en KB.',
+        'Haz zoom y mueve el deslizador Antes/Después sobre rostros, cielos y texto fino antes de descargar o exportar en ZIP.',
       ],
       deepGuidance: [
-        'Podrás inspeccionar ratios de compresión exactos y vista comparativa en lugar de aplicar recortes ciegos.',
+        'La compresión con pérdida aprovecha la percepción visual humana: notamos antes cambios bruscos de brillo que microvariaciones de color contiguas. Códecs como JPEG (DCT), WebP (VP8) y AVIF transforman RGB a luminancia/crominancia y cuantizan primero detalles de alta frecuencia.',
+        'El error más común es forzar una foto de 4000×3000 px al 15% de calidad para cumplir 50 KB, generando bloques cuadrados y bandas. Reducir primero la escala hacia ~900×600 px permite codificar al 72%–78% de calidad con una nitidez muy superior.',
+        'A diferencia de compresores opacos de un clic, ImageCompressPlus muestra el ratio real (p. ej. 8.5:1), la calidad aplicada, las dimensiones finales y avisos transparentes para controlar siempre el límite exacto entre ahorro y detalle.',
       ],
       faqs: [
         {
           q: '¿Cómo evitar bloques pixelados en compresión con pérdida?',
-          a: 'Mantén la calidad igual o superior al 70% y deja activo el escalado gradual de dimensiones.',
+          a: 'Mantén la calidad en 72% o superior para uso habitual, activa el escalado inteligente ante topes estrictos en KB sobre fotos gigantes y elige WebP o AVIF cuando la plataforma los admita.',
+        },
+        {
+          q: '¿Es segura la compresión con pérdida para tiendas online y portafolios?',
+          a: 'Sí: calibrada entre 78% y 88% (junto a dimensiones acordes al diseño), las imágenes JPG y WebP resultan indistinguibles del 100% en pantalla y mejoran mucho el LCP.',
+        },
+        {
+          q: '¿Puedo recuperar después los detalles descartados por compresión con pérdida?',
+          a: 'No. Al ser matemática irreversible, re-exportar un JPG ya comprimido al 100% solo infla los KB sin restaurar detalle; conserva siempre una copia maestra original.',
         },
       ],
     },
@@ -1404,52 +1428,80 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
       ],
     },
     'lossless-image-compression': {
-      title: 'Compressão de Imagem Sem Perdas — Otimizar PNG e SVG',
+      title: 'Compressão de Imagem Sem Perdas — Otimizar PNG e SVG com Segurança',
       metaDescription:
-        'Comprima PNG e SVG sem artefatos JPG borrados. Limpe XML e otimize entropia PNG diretamente no navegador.',
+        'Comprima PNG e SVG sem artefatos borrados de JPG. Limpe XML/metadados, otimize a entropia PNG e mantenha pixels nítidos no navegador.',
       h1: 'Ferramenta de Otimização Sem Perdas (Lossless)',
       directAnswer:
-        'A compressão sem perdas reorganiza padrões de pixels (PNG) ou limpa marcações XML redundantes (SVG) sem criar borrões em volta de textos ou logotipos.',
+        'A compressão sem perdas real reduz bytes organizando padrões repetidos de pixels (PNG DEFLATE / WebP lossless) ou removendo marcações XML redundantes (SVG) sem gerar borrões ao redor de textos, logotipos ou transparências.',
       recommendedSpecs: [
-        { label: 'Formatos Sem Perdas', value: 'PNG e SVG' },
-        { label: 'Melhores Casos', value: 'Logos, capturas UI, gráficos e ícones' },
-        { label: 'Bônus', value: 'Otimização de paleta preservando transparência' },
+        { label: 'Formatos Sem Perdas', value: 'PNG (raster) e SVG (vetorial escalável)' },
+        { label: 'Melhores Casos', value: 'Logotipos, capturas UI, gráficos e ícones' },
+        { label: 'Economia Típica', value: '15% – 55% sem perdas · até 70% com paleta PNG' },
+        { label: 'Metadados', value: 'Remove comentários de editor e blocos EXIF localmente' },
       ],
       workflowSteps: [
-        'Envie PNGs ou SVGs.',
-        'Mantenha o formato original.',
-        'Baixe arquivos limpos e sem metadados.',
+        'Solte suas capturas PNG, recortes transparentes ou logotipos SVG na área de trabalho.',
+        'Selecione "Manter formato original" (ou Otimizar para Web com PNG para evitar conversão em JPG).',
+        'Desmarque "Otimizar paleta de cores PNG" se exigir fidelidade exata de 24 bits, ou ative-a para maior redução em gráficos planos.',
+        'Inspecione textos e transparência alfa no comparador Antes/Depois antes de baixar.',
       ],
-      deepGuidance: ['Use compressão sem perdas para PNG e SVG, e perda perceptual controlada (80%+) para fotos.'],
+      deepGuidance: [
+        'Desconfie de ferramentas que prometem comprimir uma foto de 8 MB para 50 KB "sem perdas" — isso é matematicamente impossível sem descartar pixels. A otimização sem perdas preserva cada pixel intacto e economiza 15%–55% em interfaces e vetores SVG.',
+        'Para logotipos vetoriais e ícones, o SVG é a escolha sem perdas mais limpa: o ImageCompressPlus sanitiza scripts inseguros, limpa metadados do Figma ou Illustrator e compacta decimais localmente sem rasterizar.',
+        'Em capturas RGBA de alta resolução que precisam continuar em .png, ativar a quantização de paleta ou exportar em WebP de alta fidelidade corta megabytes mantendo bordas nítidas.',
+      ],
       faqs: [
         {
           q: 'Qualquer imagem pode ser comprimida sem perda alguma?',
-          a: 'PNG e SVG permitem redução sem perdas real (15%–55%); JPG é sempre com perdas.',
+          a: 'PNG, SVG e WebP sem perdas oferecem otimização exata em pixels/vetores (15%–55% típicos), mas fotos naturais economizam apenas 10%–30% sem perdas frente a 70%–90% no WebP ou JPG com perdas.',
+        },
+        {
+          q: 'Quando devo desativar a otimização de paleta PNG?',
+          a: 'A paleta reduz cores próximas a 256 tons, ótima para interfaces planas mas sujeita a leves faixas em degradês fotográficos. Desative se precisar de precisão RGB de 24 bits.',
+        },
+        {
+          q: 'Quando manter PNG sem perdas em vez de usar WebP?',
+          a: 'Mantenha PNG para arquivos-mestre, provas gráficas e sistemas antigos que rejeitam WebP; escolha WebP em sites modernos para acelerar Core Web Vitals.',
         },
       ],
     },
     'lossy-image-compression': {
-      title: 'Compressão de Imagem Com Perdas Controlada para Fotos',
+      title: 'Compressão de Imagem Com Perdas Controlada — Redução Máxima em Fotos',
       metaDescription:
-        'Encolha fotografias em 70%–92% usando compressão perceptual controlada em JPG, WebP ou AVIF no navegador.',
+        'Encolha fotografias em 70%–92% usando compressão perceptual controlada em JPG, WebP ou AVIF diretamente no navegador.',
       h1: 'Compressão Controlada Com Perdas (Lossy)',
       directAnswer:
-        'A compressão com perdas descarta microvariações imperceptíveis ao olho humano, atingindo reduções de 60% a 92% em fotografias com ótima nitidez.',
+        'A compressão com perdas controlada separa brilho de variações sutis de cor e descarta ruídos imperceptíveis ao olho humano, reduzindo fotos de câmera e celular em 60%–92% em JPG, WebP ou AVIF com ótima nitidez.',
       recommendedSpecs: [
-        { label: 'Formatos Recomendados', value: 'WebP, JPG / JPEG, AVIF' },
-        { label: 'Faixa Sem Blocos', value: 'Qualidade entre 75% e 86%' },
-        { label: 'Taxa Típica', value: '5:1 a 14:1 em fotos de câmera' },
+        { label: 'Formatos Recomendados', value: 'WebP (padrão web), JPG / JPEG (universal), AVIF' },
+        { label: 'Faixa Sem Blocos', value: 'Controle de Qualidade entre 75% e 86%' },
+        { label: 'Taxa Típica', value: '5:1 a 14:1 em fotografias de câmera' },
+        { label: 'Transparência', value: 'Canal alfa completo em WebP/AVIF · fundo branco no JPG' },
       ],
       workflowSteps: [
-        'Solte suas fotos e escolha Controle de Qualidade.',
-        'Use 78%–84% (ou WebP para arquivos ainda menores).',
-        'Inspecione no slider Antes/Depois antes de baixar.',
+        'Solte suas fotos e selecione Controle de Qualidade (ou Tamanho Alvo para tetos rígidos em KB).',
+        'Comece entre 78% e 84% de qualidade, ou selecione saída WebP para arquivos 25%–35% menores que JPG.',
+        'Mantenha "Redimensionamento gradual" ativo ao mirar tetos apertados em fotos de 4000 px para evitar blocos.',
+        'Amplie e mova o slider Antes/Depois sobre rostos, céus e textos finos antes de baixar ou gerar ZIP.',
       ],
-      deepGuidance: ['Acompanhe taxa exata de compressão e comparação visual em tempo real.'],
+      deepGuidance: [
+        'A compressão com perdas explora a visão humana: notamos muito mais alterações bruscas de luminância do que microvariações de cor. Codecs como JPEG (DCT), WebP (VP8) e AVIF descartam primeiro detalhes redundantes de alta frequência.',
+        'O maior erro é espremer uma foto de 4000×3000 px a 15% de qualidade para caber em 50 KB, gerando quadrados visíveis. Reduzir suavemente para ~900×600 px primeiro permite rodar a ~72%–78% de qualidade com resultado muito superior.',
+        'Ao contrário de compressores opacos, o ImageCompressPlus informa a taxa exata (ex.: 8.5:1), a qualidade final e as dimensões atingidas para você equilibrar economia e definição.',
+      ],
       faqs: [
         {
-          q: 'Como evitar blocos quadrados na imagem?',
-          a: 'Mantenha qualidade acima de 70% e deixe o redimensionamento gradual habilitado.',
+          q: 'Como evitar blocos quadrados na imagem com perdas?',
+          a: 'Mantenha qualidade a partir de 72%, deixe o redimensionamento inteligente ativo em limites apertados e prefira WebP ou AVIF quando suportados.',
+        },
+        {
+          q: 'A compressão com perdas é segura para lojas virtuais e portfólios?',
+          a: 'Sim — entre 78% e 88% com dimensões adequadas ao layout, JPG e WebP parecem idênticos ao original em telas modernas e melhoram o LCP.',
+        },
+        {
+          q: 'Posso recuperar detalhes descartados depois de comprimir com perdas?',
+          a: 'Não. Reexportar um JPG já comprimido em 100% apenas aumenta os bytes sem restaurar nitidez; guarde sempre o original.',
         },
       ],
     },
@@ -1581,27 +1633,41 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
       ],
     },
     'lossless-image-compression': {
-      title: 'Compression d’Image Sans Perte — Optimiser PNG & SVG',
+      title: 'Compression d’Image Sans Perte — Optimiser PNG & SVG en Sécurité',
       metaDescription:
-        'Compressez PNG et SVG sans artefacts JPEG flous. Nettoyez le XML et optimisez l’entropie PNG localement.',
+        'Compressez PNG et SVG sans artefacts JPEG flous. Nettoyez le XML, optimisez l’entropie PNG et gardez des pixels nets localement.',
       h1: 'Outil d’Optimisation d’Image Sans Perte',
       directAnswer:
-        'La compression sans perte réorganise les motifs de pixels (PNG) ou épure le XML (SVG) sans jamais créer de bavures autour des lettres ou logos.',
+        'La vraie compression sans perte compacte les séquences de pixels identiques (PNG DEFLATE / WebP sans perte) ou nettoie le balisage XML superflu (SVG) sans jamais bavurer autour des textes, logos ou détourages transparents.',
       recommendedSpecs: [
-        { label: 'Formats Sans Perte', value: 'PNG et SVG' },
-        { label: 'Sujets idéaux', value: 'Logos, captures UI, schémas, icônes' },
-        { label: 'Option utile', value: 'Optimisation de palette avec transparence' },
+        { label: 'Formats Sans Perte', value: 'PNG (matriciel) et SVG (vectoriel)' },
+        { label: 'Sujets idéaux', value: 'Logos, captures UI, graphiques et icônes' },
+        { label: 'Gain typique', value: '15% – 55% sans perte · jusqu’à 70% avec palette PNG' },
+        { label: 'Métadonnées', value: 'Supprime commentaires d’éditeur et blocs EXIF localement' },
       ],
       workflowSteps: [
-        'Importez vos PNG ou SVG.',
-        'Conservez le format d’origine.',
-        'Téléchargez des fichiers propres sans métadonnées.',
+        'Déposez vos captures PNG, détourages transparents ou logos vectoriels SVG dans l’outil.',
+        'Choisissez « Conserver le format d’origine » (ou Optimiser pour le Web avec PNG sélectionné).',
+        'Décochez « Optimiser la palette PNG » pour une fidélité binaire 24 bits exacte, ou gardez-la active pour alléger davantage les aplats.',
+        'Contrôlez la netteté des textes et du canal alpha avec le curseur Avant/Après avant de télécharger.',
       ],
-      deepGuidance: ['Utilisez le sans perte pour PNG/SVG et une qualité 80%+ pour vos photographies.'],
+      deepGuidance: [
+        'Méfiez-vous des promesses de « compression sans perte » réduisant une photo de 8 Mo à 50 Ko : c’est mathématiquement impossible sans perte d’information. L’optimisation sans perte conserve chaque pixel intact et gagne typiquement 15% à 55% sur les captures et SVG.',
+        'Pour les logos et icônes, le SVG est le choix sans perte idéal : ImageCompressPlus assainit les attributs à risque, retire les balises superflues de Figma ou Illustrator et compresse les décimales dans votre navigateur sans pixelliser.',
+        'Pour les captures haute densité en .png, activer la quantification de palette PNG ou passer au WebP haute qualité permet de réduire fortement le poids tout en préservant des bords nets.',
+      ],
       faqs: [
         {
           q: 'Peut-on compresser n’importe quelle image sans aucune perte ?',
-          a: 'PNG et SVG gèrent la compression sans perte (15%–55% d’économie), contrairement au JPG qui reste avec perte.',
+          a: 'PNG, SVG et WebP sans perte permettent une optimisation exacte (15%–55% en moyenne), mais les photos naturelles n’y économisent que 10%–30% contre 70%–90% en WebP ou JPG avec perte.',
+        },
+        {
+          q: 'Pourquoi désactiver parfois l’optimisation de palette PNG ?',
+          a: 'La quantification réduit les nuances vers 256 couleurs, idéale pour les interfaces mais susceptible de marquer légèrement les dégradés photo. Décochez-la si vous exigez du RVB 24 bits strict.',
+        },
+        {
+          q: 'Quand préférer PNG sans perte au WebP ?',
+          a: 'Gardez le PNG pour vos archives maîtresses et les formulaires anciens refusant le WebP ; adoptez WebP sur votre site web pour accélérer le LCP.',
         },
       ],
     },
@@ -1611,22 +1677,36 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
         'Réduisez vos photos de 70% à 92% avec une compression perceptuelle maîtrisée en JPG, WebP ou AVIF dans votre navigateur.',
       h1: 'Outil de Compression Avec Perte Maîtrisée',
       directAnswer:
-        'La compression avec perte élimine les nuances chromatiques imperceptibles pour réduire le poids des photos de 60% à 92% tout en conservant un rendu net.',
+        'La compression avec perte contrôlée sépare la luminosité des écarts chrominiques subtils pour supprimer le bruit invisible à l’œil humain, réduisant le poids des photos de 60% à 92% en JPG, WebP ou AVIF.',
       recommendedSpecs: [
-        { label: 'Formats recommandés', value: 'WebP, JPG / JPEG, AVIF' },
-        { label: 'Plage sans artefacts', value: 'Qualité 75% – 86%' },
-        { label: 'Ratio courant', value: '5:1 à 14:1 sur photos' },
+        { label: 'Formats recommandés', value: 'WebP (web), JPG / JPEG (universel), AVIF' },
+        { label: 'Plage sans artefacts', value: 'Qualité 75% – 86% pour la photographie' },
+        { label: 'Ratio courant', value: '5:1 à 14:1 sur photos haute définition' },
+        { label: 'Transparence', value: 'Canal alpha complet en WebP/AVIF · fond blanc en JPG' },
       ],
       workflowSteps: [
-        'Déposez vos photos et choisissez Contrôle Qualité.',
-        'Démarrez à 78%–84% (ou choisissez WebP).',
-        'Vérifiez au curseur Avant/Après puis téléchargez.',
+        'Déposez vos photos et activez Contrôle Qualité (ou Taille Cible pour une limite stricte en Ko).',
+        'Commencez entre 78% et 84%, ou passez au format WebP pour économiser 25%–35% de plus que le JPG.',
+        'Conservez « Mise à l’échelle progressive » cochée sur les grands clichés 4000 px pour éviter les blocs carrés.',
+        'Zoomez et glissez le curseur Avant/Après sur les visages, ciels et détails fins avant de télécharger ou exporter en ZIP.',
       ],
-      deepGuidance: ['Suivez votre ratio exact au lieu de deviner à l’aveugle.'],
+      deepGuidance: [
+        'La compression avec perte s’appuie sur la perception humaine : l’œil repère beaucoup plus vite les variations de contraste que les micro-nuances de couleur. Les encodeurs JPEG (DCT), WebP (VP8) et AVIF quantifient d’abord ces hautes fréquences superflues.',
+        'L’erreur fréquente consiste à forcer une image de 4000×3000 px à 15% de qualité pour tenir dans 50 Ko, créant des carrés disgracieux. Réduire d’abord vers ~900×600 px autorise ~72%–78% de qualité pour un rendu nettement plus propre.',
+        'Contrairement aux outils opaques, ImageCompressPlus affiche le ratio exact (ex. 8,5:1), la qualité atteinte et les dimensions finales pour garder un contrôle total.',
+      ],
       faqs: [
         {
-          q: 'Comment éviter les blocs de pixels ?',
-          a: 'Restez à 70% minimum et laissez la mise à l’échelle intelligente activée.',
+          q: 'Comment éviter les blocs de pixels en compression avec perte ?',
+          a: 'Restez à 72% minimum pour vos photos courantes, laissez la mise à l’échelle intelligente active sur les cibles strictes en Ko et choisissez WebP ou AVIF quand c’est possible.',
+        },
+        {
+          q: 'La compression avec perte convient-elle à l’e-commerce et aux portfolios ?',
+          a: 'Oui : entre 78% et 88% avec des dimensions adaptées à la mise en page, JPG et WebP sont indiscernables du 100% à l’écran tout en boostant les Core Web Vitals.',
+        },
+        {
+          q: 'Peut-on récupérer ensuite les détails supprimés ?',
+          a: 'Non : ré-exporter un JPG déjà compressé à 100% augmente seulement son poids en Ko sans restaurer la netteté. Conservez toujours votre original.',
         },
       ],
     },
@@ -1760,25 +1840,39 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
     'lossless-image-compression': {
       title: 'Verlustfreie Bildkomprimierung — PNG & SVG sicher verkleinern',
       metaDescription:
-        'PNG und SVG ohne unscharfe JPG-Artefakte komprimieren. XML bereinigen und PNG-Entropie lokal optimieren.',
+        'PNG und SVG ohne unscharfe JPG-Artefakte komprimieren. XML bereinigen, PNG-Entropie optimieren und scharfe Pixel lokal erhalten.',
       h1: 'Verlustfreies Bildoptimierungs-Tool',
       directAnswer:
-        'Echte verlustfreie Komprimierung packt Pixelmuster effizienter (PNG) oder entfernt unnötiges XML (SVG) ganz ohne Kompressionsartefakte an Schrift oder Logos.',
+        'Echte verlustfreie Komprimierung packt Pixelmuster effizienter (PNG DEFLATE / WebP Lossless) oder entfernt unnötiges XML (SVG), ganz ohne blockige Artefakte um Schriftzüge, Logos oder transparente Grafiken.',
       recommendedSpecs: [
-        { label: 'Verlustfreie Formate', value: 'PNG und SVG' },
+        { label: 'Verlustfreie Formate', value: 'PNG (Raster) & SVG (skalierbarer Vektor)' },
         { label: 'Ideal für', value: 'Logos, UI-Screenshots, Diagramme, Icons' },
-        { label: 'Bonus', value: 'Palettenoptimierung mit voller Transparenz' },
+        { label: 'Typische Ersparnis', value: '15% – 55% verlustfrei · bis 70% mit PNG-Palette' },
+        { label: 'Metadaten', value: 'Entfernt Editor-Kommentare & EXIF-Blöcke lokal' },
       ],
       workflowSteps: [
-        'PNG-Screenshots oder SVG-Icons hochladen.',
-        'Originalformat beibehalten.',
-        'Saubere Dateien ohne Metadaten laden.',
+        'Ziehen Sie PNG-Screenshots, Freisteller oder SVG-Logos in den Arbeitsbereich.',
+        'Wählen Sie „Originalformat beibehalten“ (oder Web-Optimierung mit PNG statt JPG).',
+        'Deaktivieren Sie „PNG-Farbpalette optimieren“ für exakte 24-Bit-Treue oder lassen Sie es für flache Grafiken aktiv.',
+        'Prüfen Sie feine Typografie und Alpha-Transparenz im Vorher/Nachher-Slider vor dem Download.',
       ],
-      deepGuidance: ['Nutzen Sie Lossless für PNG/SVG und hohe Lossy-Qualität (80%+) für Fotos.'],
+      deepGuidance: [
+        'Seien Sie skeptisch bei Tools, die ein 8-MB-Kamerafoto „verlustfrei“ auf 50 KB schrumpfen wollen – das ist mathematisch unmöglich. Echte verlustfreie Optimierung bewahrt jedes einzelne Pixel und spart bei Screenshots und SVG typischerweise 15%–55%.',
+        'Für Vektorlogos und Icons ist SVG die sauberste verlustfreie Wahl: ImageCompressPlus bereinigt unsichere Attribute, streicht Ballast aus Figma oder Illustrator und kürzt Nachkommastellen lokal im Browser.',
+        'Bei großen 24-Bit-RGBA-Screenshots im .png-Format senkt aktivierte Paletten-Quantisierung oder verlustfreies WebP mehrere Megabyte auf wenige Kilobyte bei gestochen scharfen Kanten.',
+      ],
       faqs: [
         {
           q: 'Lässt sich jedes Bild komplett verlustfrei komprimieren?',
-          a: 'PNG und SVG unterstützen echte verlustfreie Optimierung (meist 15%–55% kleiner), während JPG immer verlustbehaftet ist.',
+          a: 'PNG, SVG und WebP Lossless arbeiten mathematisch verlustfrei (meist 15%–55% kleiner), während reale Kamerafotos verlustfrei nur 10%–30% sparen statt 70%–90% in WebP oder JPG.',
+        },
+        {
+          q: 'Wann sollte man die PNG-Farbpaletten-Optimierung ausschalten?',
+          a: 'Die Palettenreduktion auf 256 Farben spart bei UI-Grafiken enorm, kann aber bei weichen Fotoverläufen leichte Abstufungen erzeugen. Für exakte 24-Bit-RGB-Farbtreue deaktivieren.',
+        },
+        {
+          q: 'Wann PNG beibehalten und wann zu WebP wechseln?',
+          a: 'Nutzen Sie PNG für Archive, Druckvorstufen und ältere Behördenportale; setzen Sie WebP auf modernen Websites für bessere Core Web Vitals ein.',
         },
       ],
     },
@@ -1788,22 +1882,36 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
         'Verkleinern Sie Fotos um 70%–92% mit kontrollierter perzeptueller Komprimierung in JPG, WebP oder AVIF direkt im Browser.',
       h1: 'Kontrollierter Verlustbehafteter Bildkompressor',
       directAnswer:
-        'Verlustbehaftete Komprimierung entfernt für das Auge kaum sichtbare Farbnuancen und spart bei Fotos typischerweise 60%–92% Dateigröße.',
+        'Kontrollierte verlustbehaftete Komprimierung trennt Helligkeit von feinen Farbunterschieden und entfernt für das Auge kaum sichtbares Sensorrauschen – typischerweise 60%–92% kleiner bei natürlicher Bildschärfe.',
       recommendedSpecs: [
-        { label: 'Empfohlene Formate', value: 'WebP, JPG / JPEG, AVIF' },
-        { label: 'Artefaktfreier Bereich', value: '75% – 86% Qualität' },
-        { label: 'Typische Rate', value: '5:1 bis 14:1 bei Kamerabildern' },
+        { label: 'Empfohlene Formate', value: 'WebP (Web-Standard), JPG / JPEG, AVIF' },
+        { label: 'Artefaktfreier Bereich', value: '75% – 86% Qualität für Fotos' },
+        { label: 'Typische Rate', value: '5:1 bis 14:1 bei Megapixel-Kamerafotos' },
+        { label: 'Transparenz', value: 'Volles Alpha in WebP/AVIF · Weißfüllung in JPG' },
       ],
       workflowSteps: [
-        'Fotos ablegen und Qualitätssteuerung wählen.',
-        'Mit 78%–84% starten (oder WebP wählen).',
-        'Details im Vorher/Nachher-Slider kontrollieren.',
+        'Fotos ablegen und Qualitätssteuerung wählen (oder Zielgröße für strikte KB-Grenzen).',
+        'Bei 78%–84% starten oder WebP wählen, das gegenüber JPG weitere 25%–35% spart.',
+        'Bei engen KB-Limits auf 4000-px-Fotos „Schrittweise Skalierung“ aktiviert lassen.',
+        'Im Vorher/Nachher-Vergleich Gesichter, Himmel und feine Kanten prüfen und einzeln oder als ZIP laden.',
       ],
-      deepGuidance: ['Sie sehen exakte Kompressionsfaktoren statt blinder Einheitskompression.'],
+      deepGuidance: [
+        'Verlustbehaftete Komprimierung nutzt das menschliche Sehen: Helligkeitssprünge fallen stark auf, feine Farbschattierungen kaum. Codecs wie JPEG (DCT), WebP (VP8) und AVIF quantisieren daher zuerst hochfrequente Farbdetails.',
+        'Der häufigste Fehler ist das Herunterdrücken eines 4000×3000-px-Bildes auf 15% Qualität für 50 KB – das erzeugt sichtbare Blockbildung. Sanftes Skalieren auf ~900×600 px erlaubt 72%–78% Qualität mit deutlich saubererem Ergebnis.',
+        'Im Gegensatz zu blinden Ein-Klick-Tools zeigt ImageCompressPlus Kompressionsfaktor (z. B. 8.5:1), erreichte Qualität und Zielauflösung transparent an.',
+      ],
       faqs: [
         {
-          q: 'Wie vermeide ich unschöne Blockartefakte?',
-          a: 'Bleiben Sie bei mindestens 70% Qualität und nutzen Sie schrittweise Skalierung.',
+          q: 'Wie vermeide ich unschöne Blockartefakte bei verlustbehafteter Kompression?',
+          a: 'Bleiben Sie im Alltag bei mindestens 72% Qualität, lassen Sie intelligente Skalierung aktiv und nutzen Sie WebP oder AVIF, wo immer unterstützt.',
+        },
+        {
+          q: 'Ist verlustbehaftete Kompression für Online-Shops und Portfolios geeignet?',
+          a: 'Ja – zwischen 78% und 88% bei passender Layout-Auflösung sind JPG und WebP am Monitor nicht vom Original zu unterscheiden und beschleunigen LCP.',
+        },
+        {
+          q: 'Lassen sich verworfene Details später wiederherstellen?',
+          a: 'Nein. Ein bereits komprimiertes 50-KB-JPG wieder auf 100% zu speichern vergrößert nur die Dateigröße ohne neue Schärfe. Originaldatei immer sichern.',
         },
       ],
     },
@@ -1935,52 +2043,80 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
       ],
     },
     'lossless-image-compression': {
-      title: '可逆画像圧縮（Lossless）— PNG・SVGを劣化ゼロで軽量化',
+      title: '可逆画像圧縮（Lossless）— PNG・SVGを劣化ゼロで安全に軽量化',
       metaDescription:
-        'PNGやSVGをブロックノイズなしで圧縮。XML整理とPNGエントロピー最適化をブラウザ内で完結。',
+        'PNGやSVGをブロックノイズなしで圧縮。XML整理とPNGエントロピー最適化をブラウザ内で完結し、エッジの鮮明さを保ちます。',
       h1: '可逆（ロスレス）画像最適化ツール',
       directAnswer:
-        '可逆圧縮はピクセル配列の効率化（PNG）や不要XMLの削除（SVG）によって文字やロゴのエッジを一切にじませず軽量化します。',
+        '本来の可逆圧縮は重複ピクセルの効率的な再配置（PNG DEFLATE・可逆WebP）や不要XMLの削減（SVG）によってファイルサイズを下げ、文字やロゴ・透過素材の輪郭を一切ぼかしません。',
       recommendedSpecs: [
-        { label: '主な可逆形式', value: 'PNG・SVG' },
-        { label: '適した素材', value: 'ロゴ、UIスクショ、図表、アイコン' },
-        { label: '補助機能', value: '透過を保ったままのパレット減色' },
+        { label: '主な可逆形式', value: 'PNG（ラスター）＆ SVG（ベクター）' },
+        { label: '適した素材', value: '企業ロゴ、UIスクショ、図表、アイコン' },
+        { label: '削減目安', value: '可逆で15%〜55% · PNGパレット最適化で最大70%' },
+        { label: 'メタデータ除去', value: '制作ツールの不要コメント・EXIFをローカル削除' },
       ],
       workflowSteps: [
-        'PNGまたはSVGファイルを投入。',
-        '「元の形式を維持」を選択。',
-        'メタデータ除去済みの綺麗なファイルを保存。',
+        'PNGスクリーンショット、透過切り抜き画像、またはSVGロゴをドロップします。',
+        '「元の形式を維持」（またはPNG指定でWeb最適化）を選び、JPGへの非可逆変換を防ぎます。',
+        'ビット完全一致が必要なら「PNGカラーパレット最適化」をオフ、容量重視のフラット画像ならオンにします。',
+        '前後比較スライダーで文字輪郭や透過の境界を確認して保存します。',
       ],
-      deepGuidance: ['ロゴ等は可逆PNG/SVG、写真は高画質非可逆（80%以上）と使い分けるのが最善です。'],
+      deepGuidance: [
+        '8MBのカメラJPGを「無劣化で50KBに」と謳うツールは数学的にあり得ません。真の可逆圧縮はすべての画素値を保ったまま、未最適化のPNGやSVGで15%〜55%程度を削減します。',
+        'ロゴや線画アイコンにはSVG最適化が最もクリーンです。ImageCompressPlusは安全でない属性を除去しつつFigma/Illustrator由来の不要記述と小数桁を整理し、輪郭を一切劣化させません。',
+        '高解像度スクリーンショットを.pngのまま減量したい場合は、パレット減色または高品質WebPへの変換により見た目のにじみを抑えつつ大幅な容量削減が可能です。',
+      ],
       faqs: [
         {
           q: 'あらゆる画像を完全無劣化で大幅に圧縮できますか？',
-          a: 'PNGとSVGは完全可逆で15%〜55%程度減らせますが、写真は非可逆方式で大幅に減量するのが合理的です。',
+          a: 'PNG・SVG・可逆WebPは数学的に完全一致のまま15%〜55%削減できますが、写真は可逆だと10%〜30%程度にとどまるため70%〜90%減らせる非可逆WebP/JPGが適しています。',
+        },
+        {
+          q: 'PNGカラーパレット最適化をオフにすべき場面はありますか？',
+          a: '256色への減色はUI画面を劇的に軽くしますが、写真的なグラデーションではわずかな階調段差（バンディング）が出ることがあります。完全な24bit色が必須ならオフにしてください。',
+        },
+        {
+          q: '可逆PNGと高品質WebPはどちらを選ぶべきですか？',
+          a: '保存用マスターやWebP非対応の提出フォームではPNGを維持し、Webサイト掲載によるLCP高速化にはWebPをおすすめします。',
         },
       ],
     },
     'lossy-image-compression': {
-      title: '非可逆画像圧縮（Lossy）— 写真を最大90%以上軽量化',
+      title: '非可逆画像圧縮（Lossy）— 写真を鮮明なまま最大90%以上軽量化',
       metaDescription:
-        'JPG・WebP・AVIFの知覚圧縮によって写真のファイルサイズを70%〜92%削減するブラウザツール。',
+        'JPG・WebP・AVIFの知覚圧縮によって写真のファイルサイズを70%〜92%安全に削減するブラウザ完結ツール。',
       h1: '高画質コントロール付き非可逆画像圧縮ツール',
       directAnswer:
-        '非可逆圧縮は人間の視覚が区別しにくい微細な色調差を取り除き、自然写真の容量を60%〜92%削減します。',
+        'コントロールされた非可逆圧縮は輝度と微細な色差を分離し、人の目に見分けにくい高周波ノイズを省くことで、一眼・スマホ写真を自然な画質のまま60%〜92%軽量化します。',
       recommendedSpecs: [
-        { label: '推奨非可逆形式', value: 'WebP・JPG・AVIF' },
-        { label: '劣化の目立たない品質', value: '品質スライダー 75% – 86%' },
-        { label: '標準的な圧縮倍率', value: '5:1 〜 14:1' },
+        { label: '推奨非可逆形式', value: 'WebP（Web標準）、JPG / JPEG（汎用）、AVIF' },
+        { label: '劣化の目立たない範囲', value: '画質スライダー 75% – 86%' },
+        { label: '標準的な圧縮倍率', value: 'カメラ写真で 5:1 〜 14:1' },
+        { label: '透過サポート', value: 'WebP・AVIFは透過対応 · JPGは白背景補完' },
       ],
       workflowSteps: [
-        '写真をドロップして画質コントロールを開く。',
-        '78%〜84%（またはWebP出力）を選択。',
-        '前後比較スライダーで確認してダウンロード。',
+        '写真をドロップして「画質コントロール」（厳格なKB上限がある場合は「目標サイズ」）を選択します。',
+        'まずは78%〜84%を目安に設定するか、同画質でJPGより25%〜35%軽いWebP出力を選びます。',
+        '4000px超の写真で厳しいKB制限に合わせる際は「段階的な解像度縮小」をオンのままにします。',
+        '人物の肌・空のグラデーション・文字を前後比較スライダーで拡大確認し、個別またはZIPで保存します。',
       ],
-      deepGuidance: ['圧縮率倍率を確認しながら納得の境界線を自分で決められます。'],
+      deepGuidance: [
+        '非可逆圧縮は人間の視覚特性を利用しています。明暗差に比べて隣り合う微妙な色変化には鈍感なため、JPEG（DCT）・WebP（VP8）・AVIFは高周波の色情報から優先して間引きます。',
+        '最も多い失敗は4000×3000pxのまま品質15%へ下げて50KBを狙いブロックノイズだらけにすることです。横幅~900pxへ段階リサイズすれば品質72%〜78%でくっきり50KBに収まります。',
+        '数値を隠す一括ツールとは異なり、ImageCompressPlusは実際の圧縮倍率（例：8.5:1）、品質数値、出力解像度、試行結果を明確に表示します。',
+      ],
       faqs: [
         {
-          q: 'ブロックノイズが出ないようにするには？',
-          a: '品質70%以上を保ち、必要時は「段階的解像度縮小」を併用してください。',
+          q: '非可逆圧縮でブロックノイズを出さない方法は？',
+          a: '通常用途では品質72%以上を保ち、厳しいKB制限では自動リサイズを併用し、対応環境ではWebPやAVIFを選んでください。',
+        },
+        {
+          q: 'EC商品写真やポートフォリオでも非可逆圧縮は実用できますか？',
+          a: 'はい。78%〜88%品質と表示サイズへの最適化を組み合わせれば画面上で元画像と見分けがつかず、Core Web VitalsのLCPが大幅に改善します。',
+        },
+        {
+          q: '一度非可逆圧縮で減らした画質を後から100%保存で戻せますか？',
+          a: '戻せません。既に圧縮した50KBのJPGを品質100%で再保存しても容量が増えるだけで画質は回復しないため、必ず原本を残してください。',
         },
       ],
     },
@@ -2114,50 +2250,78 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
     'lossless-image-compression': {
       title: '无损图片压缩工具 — 安全瘦身 PNG 与 SVG 矢量图',
       metaDescription:
-        '无模糊块地缩小 PNG 和 SVG：在浏览器本地清理 SVG XML 冗余并优化 PNG 调色板与压缩熵。',
+        '无模糊块地缩小 PNG 和 SVG：在浏览器本地清理 SVG XML 冗余、优化 PNG 压缩熵并保留锐利边缘。',
       h1: '无损图片压缩与矢量瘦身工具',
       directAnswer:
-        '真正的无损压缩通过高效重排像素模式（PNG）或剔除冗余 XML 代码（SVG）减小体积，绝不会在文字和 Logo 边缘产生有损噪点。',
+        '真正的无损压缩通过高效重排重复像素规律（PNG DEFLATE / 无损 WebP）或精简冗余 XML 代码（SVG）减小体积，绝不在清晰文字、Logo 和透明素材边缘留下压缩块。',
       recommendedSpecs: [
-        { label: '无损格式支持', value: 'PNG 与 SVG' },
-        { label: '最佳适用对象', value: 'Logo、软件截图、图表与图标' },
-        { label: '进阶开关', value: '调色板优化（同时保留完整透明背景）' },
+        { label: '无损格式支持', value: 'PNG（位图）与 SVG（可缩放矢量）' },
+        { label: '最佳适用对象', value: '品牌 Logo、软件界面截图、图表与图标' },
+        { label: '典型体积节省', value: '纯无损 15% – 55% · 启用 PNG 调色板可达 70%' },
+        { label: '元数据处理', value: '本地清除编辑器注释与 EXIF 冗余区块' },
       ],
       workflowSteps: [
-        '上传 PNG 截图或 SVG 矢量文件。',
-        '输出格式选择“保留原格式”。',
-        '下载去除了多余元数据的纯净文件。',
+        '将 PNG 截图、透明抠图或 SVG 矢量徽标拖入压缩工作台。',
+        '输出格式选择“保留原格式”（或网站优化中选 PNG，避免转成有损 JPG）。',
+        '需像素逐位完全一致时取消“优化 PNG 调色板”；纯色图标勾选该项可再省大量 KB。',
+        '下载前用前后对比滑块核对小字锐度和 Alpha 透明边缘。',
       ],
-      deepGuidance: ['图形界面首选无损 PNG/SVG；实拍照片建议采用 80%+ 高保真有损压缩。'],
+      deepGuidance: [
+        '切勿轻信宣称把 8MB 相机原图“无损压成 50KB”的工具——不舍弃像素在数学上绝无可能实现该压缩率。真无损在未优化的 PNG 截图与 SVG 上通常节省 15%–55%。',
+        '对于公司徽标与线条图标，SVG 是最理想的无损方案：ImageCompressPlus 在本地剥离潜在脚本风险及 Figma/Illustrator 导出冗余、缩短坐标小数位，图形放大无限清晰。',
+        '高分屏导出的 24 位 RGBA 截图常达数 MB；启用 PNG 调色板量化或转为高保真 WebP 可在锐度近乎无损下缩小至几十 KB。',
+      ],
       faqs: [
         {
           q: '所有图片都能完全无损大幅缩小吗？',
-          a: 'PNG 和 SVG 支持真正无损优化（常见节省 15%–55%），而 JPG 天生是有损编码。',
+          a: 'PNG、SVG 与无损 WebP 支持像素/矢量 100% 精确的无损瘦身（常见节省 15%–55%）；但摄影照片无损通常仅省 10%–30%，远不如有损 WebP 或 JPG 的 70%–90%。',
+        },
+        {
+          q: '什么时候应该关闭“优化 PNG 调色板”？',
+          a: '调色板量化会把相近色合并至 256 色以内，界面截图瘦身极快，但对平滑摄影渐变可能带来轻微色带。需严格 24 位 RGB 保真时请取消勾选。',
+        },
+        {
+          q: '什么时候保留无损 PNG，什么时候切换为 WebP？',
+          a: '打印稿、归档母版或拒收 WebP 的老旧上传后台保留 PNG；现代网站页面与 Core Web Vitals 提速首选 WebP。',
         },
       ],
     },
     'lossy-image-compression': {
-      title: '可控有损图片压缩工具 — 大幅降低照片文件大小',
+      title: '可控有损图片压缩工具 — 大幅降低照片体积且保持清晰',
       metaDescription:
         '通过浏览器内受控的感知有损压缩（JPG、WebP、AVIF），将摄影照片安全减小 70%–92%。',
       h1: '可视化控质的有损图片压缩工具',
       directAnswer:
-        '有损压缩剥离人眼不敏感的高频色度变化，在保持自然观感的同时实现 60%–92% 的高压缩率。',
+        '可控有损压缩先分离亮度与人眼不敏感的细微色差、再舍弃高频传感器噪点，常规即可将手机与单反照片体积在 JPG、WebP 或 AVIF 下缩减 60%–92% 同时观感自然锐利。',
       recommendedSpecs: [
-        { label: '推荐有损格式', value: 'WebP、JPG / JPEG、AVIF' },
-        { label: '清晰无块区间', value: '75% – 86% 画质' },
-        { label: '常见压缩比', value: '5:1 至 14:1' },
+        { label: '推荐有损格式', value: 'WebP（网页首选）、JPG / JPEG（通用）、AVIF' },
+        { label: '清晰无块区间', value: '75% – 86% 摄影画质区间' },
+        { label: '常见压缩比', value: '高像素相机 JPEG 约 5:1 至 14:1' },
+        { label: '透明通道', value: 'WebP/AVIF 完整保留透明 · JPG 自动填充纯白底' },
       ],
       workflowSteps: [
-        '拖入照片并切至“画质控制”模式。',
-        '建议从 78%–84% 起步（或转为 WebP）。',
-        '用前后对比滑块放大确认细节后下载。',
+        '拖入照片并选择“画质控制”（若有明确 KB 上限可切换“指定大小”模式）。',
+        '画质建议从 78%–84% 起步，或将输出格式设为 WebP 以比同清晰度 JPG 再省 25%–35%。',
+        '针对 4000px 大图冲击极小 KB 目标时，保持勾选“允许逐步缩小像素尺寸”防马赛克。',
+        '借助前后对比滑块放大查看人物面部、天空过渡与文字细节后再下载或打包 ZIP。',
       ],
-      deepGuidance: ['可直观查看压缩比例（如 8.5:1），自由平衡清晰度与体积。'],
+      deepGuidance: [
+        '有损压缩立足于人类视觉特性：人眼对明暗边缘敏感而对微弱色彩波动迟钝，JPEG (DCT)、WebP (VP8) 和 AVIF 正是优先量化这些不可见的高频冗余。',
+        '最常见误区是把 4000×3000px 原图硬压到 15% 画质凑 50KB，造成明显方块与色带。先温和缩尺至 ~900×600px，就能以 72%–78% 高画质输出干净利落的 50KB 照片。',
+        '不同于盲目黑盒压图，ImageCompressPlus 明确披露实际压缩比（如 8.5:1）、所选画质、输出宽高及迭代结果，清晰度与体积边界全由您掌控。',
+      ],
       faqs: [
         {
           q: '如何避免有损压缩产生马赛克方块？',
-          a: '保持画质不低于 70%，并开启“智能尺寸缩放”避免强压超高分辨率大图。',
+          a: '日常照片建议保持画质 ≥72%，遇到超大图冲击严苛 KB 上限时开启智能尺寸缩放，条件允许时优先选择 WebP 或 AVIF。',
+        },
+        {
+          q: '电商详情图和摄影作品集适合用有损压缩吗？',
+          a: '非常适合——78%–88% 画质匹配页面真实宽度后，在手机与桌面屏幕上与 100% 导出几无肉眼差异，还能大幅加快 LCP。',
+        },
+        {
+          q: '有损压缩丢弃的细节之后能恢复吗？',
+          a: '不能。把已压到 50KB 的 JPG 再按 100% 导出只会白白增大字节，无法找回已丢弃细节，请务必保留未压缩原始备份。',
         },
       ],
     },
@@ -2291,50 +2455,78 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
     'lossless-image-compression': {
       title: 'लॉसलेस इमेज कम्प्रेशन टूल — PNG व SVG सुरक्षित छोटा करें',
       metaDescription:
-        'बिना धुंधले JPG ब्लॉक बनाए PNG और SVG कंप्रेस करें। ब्राउज़र में XML और PNG डेटा लोकल ऑप्टिमाइज़ करें।',
+        'बिना धुंधले JPG ब्लॉक बनाए PNG और SVG कंप्रेस करें। ब्राउज़र में XML और PNG डेटा लोकल ऑप्टिमाइज़ करें और पिक्सल शार्प रखें।',
       h1: 'लॉसलेस इमेज ऑप्टिमाइज़ेशन टूल',
       directAnswer:
-        'सही लॉसलेस कम्प्रेशन PNG में पिक्सल पैटर्न को कसता है और SVG में फालतू XML हटाता है—जिससे टेक्स्ट और लोगो के किनारे बिल्कुल धुंधले नहीं होते।',
+        'सही लॉसलेस कम्प्रेशन दोहराए गए पिक्सल पैटर्न को कसता है (PNG DEFLATE / लॉसलेस WebP) या अतिरिक्त XML कोड हटाता है (SVG)—जिससे टेक्स्ट, लोगो और पारदर्शी किनारों पर कोई धुंधला ब्लॉक नहीं बनता।',
       recommendedSpecs: [
-        { label: 'लॉसलेस फॉर्मेट', value: 'PNG और SVG' },
-        { label: 'उत्तम विषय', value: 'लोगो, स्क्रीनशॉट, चार्ट और आइकन' },
-        { label: 'विकल्प', value: 'पारदर्शिता सहित पैलेट ऑप्टिमाइज़ेशन' },
+        { label: 'लॉसलेस फॉर्मेट', value: 'PNG (रास्टर) और SVG (स्केलेबल वेक्टर)' },
+        { label: 'उत्तम विषय', value: 'ब्रांड लोगो, UI स्क्रीनशॉट, चार्ट और आइकन' },
+        { label: 'सामान्य बचत', value: '15% – 55% लॉसलेस · PNG पैलेट से 70% तक' },
+        { label: 'मेटाडेटा सफाई', value: 'एडिटर कमेंट्स और EXIF हिस्से लोकल हटते हैं' },
       ],
       workflowSteps: [
-        'PNG या SVG फाइल अपलोड करें।',
-        'आउटपुट फॉर्मेट में "मूल फॉर्मेट रखें" चुनें।',
-        'साफ मेटाडेटा-रहित फाइल डाउनलोड करें।',
+        'अपने PNG स्क्रीनशॉट, ट्रांसपेरेंट कटआउट या SVG वेक्टर लोगो वर्कबेंच में डालें।',
+        '"मूल फॉर्मेट रखें" चुनें (या PNG चुनकर Optimize for Web उपयोग करें ताकि JPG न बने)।',
+        'यदि 24-बिट पिक्सल सटीकता अनिवार्य है तो "PNG पैलेट ऑप्टिमाइज़ेशन" बंद रखें, वरना अधिक KB बचत के लिए चालू रखें।',
+        'डाउनलोड से पहले Before/After स्लाइडर में साफ टेक्स्ट और पारदर्शिता की जांच करें।',
       ],
-      deepGuidance: ['लोगो व टेक्स्ट के लिए लॉसलेस PNG/SVG और फोटो के लिए 80%+ लॉसी कम्प्रेशन सबसे बेहतर है।'],
+      deepGuidance: [
+        'उन टूल्स से सावधान रहें जो 8MB की कैमरा JPG को "बिना लॉस के 50KB" करने का दावा करते हैं—यह गणितीय रूप से असंभव है। वास्तविक लॉसलेस कम्प्रेशन हर पिक्सल को हूबहू सुरक्षित रखता है और स्क्रीनशॉट व SVG पर 15%–55% बचत देता है।',
+        'कंपनी लोगो और आइकन के लिए SVG ऑप्टिमाइज़ेशन सबसे स्वच्छ लॉसलेस विकल्प है: ImageCompressPlus असुरक्षित एट्रिब्यूट हटाता है, Figma/Illustrator के फालतू कमेंट साफ करता है और बिना पिक्सल बनाए साइज घटाता है।',
+        'रेटिना स्क्रीन से बने बड़े .png स्क्रीनशॉट के लिए पैलेट क्वांटाइज़ेशन चालू करना या हाई-क्वालिटी WebP में बदलना किनारों की शार्पनेस बचाते हुए मेगाबाइट को कुछ किलोबाइट में बदल देता है।',
+      ],
       faqs: [
         {
           q: 'क्या हर इमेज बिना एक भी पिक्सल खोए बहुत छोटी हो सकती है?',
-          a: 'PNG व SVG में सच्चा लॉसलेस (15%–55% बचत) संभव है, जबकि फोटो के लिए लॉसी कम्प्रेशन जरूरी है।',
+          a: 'PNG, SVG और लॉसलेस WebP में शत-प्रतिशत पिक्सल सटीकता के साथ 15%–55% बचत होती है, जबकि असली फोटो लॉसलेस रूप में केवल 10%–30% ही घटती हैं।',
+        },
+        {
+          q: 'कुछ फाइलों के लिए PNG कलर पैलेट ऑप्टिमाइज़ेशन बंद करना क्यों ज़रूरी है?',
+          a: 'पैलेट क्वांटाइज़ेशन मिलते-जुलते रंगों को 256-रंग तालिका में समेटता है—UI ग्राफिक्स के लिए यह शानदार है पर फोटो ग्रेडिएंट में हल्की धारियाँ दिखा सकता है। सटीक 24-बिट RGB के लिए इसे बंद रखें।',
+        },
+        {
+          q: 'लॉसलेस PNG और हाई-क्वालिटी WebP में से कब किसे चुनें?',
+          a: 'आर्काइव मास्टर, प्रिंट या WebP न लेने वाले पुराने पोर्टलों के लिए PNG रखें; आधुनिक वेबसाइट और तेज़ Core Web Vitals के लिए WebP चुनें।',
         },
       ],
     },
     'lossy-image-compression': {
       title: 'लॉसी इमेज कम्प्रेशन टूल — फोटो साइज 70%–92% तक घटाएं',
       metaDescription:
-        'ब्राउज़र के भीतर नियंत्रित लॉसी कम्प्रेशन से JPG, WebP या AVIF फोटो का साइज 70%–92% कम करें।',
+        'ब्राउज़र के भीतर नियंत्रित परसेप्चुअल लॉसी कम्प्रेशन से JPG, WebP या AVIF फोटो का साइज 70%–92% तक कम करें।',
       h1: 'नियंत्रित लॉसी इमेज कम्प्रेशन टूल',
       directAnswer:
-        'लॉसी कम्प्रेशन आँखों को न दिखने वाले सूक्ष्म रंग अंतर हटाकर असली फोटोग्राफ का आकार 60% से 92% तक कम कर देता है।',
+        'नियंत्रित लॉसी कम्प्रेशन चमक को बारीक रंग परिवर्तनों से अलग करके आँखों को न दिखने वाला सेंसर नॉइज़ हटाता है—जिससे DSLR और फोन की असली फोटो 60%–92% तक हल्की होकर भी प्राकृतिक व स्पष्ट दिखती हैं।',
       recommendedSpecs: [
-        { label: 'उत्तम फॉर्मेट', value: 'WebP, JPG / JPEG, AVIF' },
-        { label: 'साफ क्वालिटी रेंज', value: '75% – 86% क्वालिटी स्लाइडर' },
+        { label: 'उत्तम फॉर्मेट', value: 'WebP (वेब डिफ़ॉल्ट), JPG / JPEG (सार्वभौमिक), AVIF' },
+        { label: 'साफ क्वालिटी रेंज', value: 'फोटोग्राफी हेतु 75% – 86% क्वालिटी स्लाइडर' },
         { label: 'सामान्य अनुपात', value: 'कैमरा फोटो पर 5:1 से 14:1' },
+        { label: 'पारदर्शिता सपोर्ट', value: 'WebP और AVIF में पूर्ण अल्फा · JPG में सफेद बैकग्राउंड' },
       ],
       workflowSteps: [
-        'फोटो डालें और क्वालिटी मोड चुनें।',
-        '78%–84% (या WebP) सेट करें।',
-        'पहले/बाद स्लाइडर से शार्पनेस जांचकर डाउनलोड करें।',
+        'फोटो ड्रॉप करें और क्वालिटी कंट्रोल चुनें (या सख्त KB सीमा के लिए टारगेट साइज मोड)।',
+        '78%–84% क्वालिटी से शुरुआत करें या बराबर स्पष्टता पर 25%–35% अतिरिक्त बचत के लिए WebP आउटपुट चुनें।',
+        '4000px+ फोटो को छोटे KB लक्ष्य में फिट करते समय "क्रमिक डाइमेंशन स्केलिंग" चालू रखें ताकि ब्लॉक न बनें।',
+        'डाउनलोड या बैच ZIP से पहले Before/After स्लाइडर को ज़ूम करके चेहरे, आसमान और टेक्स्ट जांचें।',
       ],
-      deepGuidance: ['आप कम्प्रेशन रेशियो देखकर गुणवत्ता और साइज का सटीक संतुलन बना सकते हैं।'],
+      deepGuidance: [
+        'लॉसी कम्प्रेशन मानव दृष्टि पर काम करता है: हमारी आँखें रंग के सूक्ष्म बदलावों की तुलना में चमक (ब्राइटनेस) के तीखे अंतर को तुरंत पकड़ती हैं। JPEG (DCT), WebP (VP8) और AVIF इसी सिद्धांत पर फालतू डेटा हटाते हैं।',
+        'सबसे आम गलती 4000×3000px फोटो को 15% क्वालिटी पर दबाकर 50KB बनाने की कोशिश है जिससे चौकोर ब्लॉक बन जाते हैं। पहले ~900×600px तक स्केल करने पर एनकोडर 72%–78% क्वालिटी पर कहीं अधिक साफ 50KB इमेज देता है।',
+        'अस्पष्ट वन-क्लिक टूल्स के विपरीत, ImageCompressPlus सटीक कम्प्रेशन रेशियो (जैसे 8.5:1), क्वालिटी % और अंतिम पिक्सल चौड़ाई-ऊंचाई दिखाता है।',
+      ],
       faqs: [
         {
           q: 'लॉसी कम्प्रेशन में फोटो फटने या ब्लॉक बनने से कैसे बचाएं?',
-          a: 'क्वालिटी 70% या उससे ऊपर रखें और स्मार्ट डाइमेंशन स्केलिंग चालू रहने दें।',
+          a: 'रोज़मर्रा की फोटो के लिए क्वालिटी 72% या अधिक रखें, सख्त KB लक्ष्य पर स्मार्ट स्केलिंग चालू रहने दें और जहाँ संभव हो WebP या AVIF चुनें।',
+        },
+        {
+          q: 'क्या ई-कॉमर्स और फोटोग्राफी पोर्टफोलियो के लिए लॉसी कम्प्रेशन सुरक्षित है?',
+          a: 'हाँ—78% से 88% क्वालिटी और सही पिक्सल डाइमेंशन के साथ JPG और WebP स्क्रीन पर 100% जितने ही साफ दिखते हैं और LCP स्पीड सुधारते हैं।',
+        },
+        {
+          q: 'क्या लॉसी कम्प्रेशन में हटाया गया विवरण बाद में वापस आ सकता है?',
+          a: 'नहीं। पहले से कम्प्रेस्ड 50KB JPG को 100% क्वालिटी पर दोबारा सेव करने से केवल साइज बढ़ता है, स्पष्टता वापस नहीं आती। हमेशा मूल कॉपी सुरक्षित रखें।',
         },
       ],
     },
@@ -2468,25 +2660,39 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
     'lossless-image-compression': {
       title: 'أداة ضغط الصور بدون فقدان — تحسين PNG وSVG بأمان',
       metaDescription:
-        'اضغط PNG وSVG دون تشوهات JPG الضبابية عبر تنظيف XML وتحسين لوحة ألوان PNG محليًا.',
+        'اضغط PNG وSVG دون تشوهات JPG الضبابية عبر تنظيف XML وتحسين لوحة ألوان PNG وحفظ حدة البكسلات محليًا.',
       h1: 'أداة تحسين الصور بدون فقدان (Lossless)',
       directAnswer:
-        'الضغط بدون فقدان ينظم تكرار البكسلات (PNG) أو ينظف شيفرة XML (SVG) دون إضافة أي تشوش حول الشعارات أو النصوص.',
+        'الضغط بدون فقدان الحقيقي يقلل البايتات عبر تجميع أنماط البكسل المتكررة (PNG DEFLATE / WebP بدون فقدان) أو تنقية شيفرة XML المكررة (SVG) دون إضافة أي مربعات ضبابية حول النصوص أو الشعارات الشفافة.',
       recommendedSpecs: [
-        { label: 'صيغ بدون فقدان', value: 'PNG وSVG' },
-        { label: 'الأفضل لـ', value: 'الشعارات ولقطات الشاشة والرسوم البيانية' },
-        { label: 'ميزة إضافية', value: 'تحسين الألوان مع حفظ الشفافية الكاملة' },
+        { label: 'صيغ بدون فقدان', value: 'PNG (نقطية) وSVG (متجهة)' },
+        { label: 'الأفضل لـ', value: 'الشعارات، لقطات الواجهات، المخططات والأيقونات' },
+        { label: 'التوفير المعتاد', value: '15% – 55% بدون فقدان · حتى 70% مع لوحة PNG' },
+        { label: 'البيانات الوصفية', value: 'إزالة تعليقات المحررات وبيانات EXIF محليًا' },
       ],
       workflowSteps: [
-        'أضف ملفات PNG أو SVG.',
-        'أبقِ الصيغة الأصلية.',
-        'نزّل الملفات النظيفة دون بيانات وصفية.',
+        'أفلت لقطات شاشة PNG أو الصور مفرغة الخلفية أو شعارات SVG المتجهة في مساحة العمل.',
+        'اختر "إبقاء الصيغة الأصلية" (أو التحسين للويب مع PNG لتفادي التحويل إلى JPG).',
+        'أزل التحديد عن "تحسين لوحة ألوان PNG" لتطابق البتات 100%، أو اتركه مفعّلًا لتقليل أكبر في الرسوم المسطحة.',
+        'افحص حدة الحروف والشفافية في منزلق المقارنة قبل التنزيل.',
       ],
-      deepGuidance: ['اعتمد الضغط بدون فقدان لـ PNG وSVG، والجودة العالية 80%+ للصور الفوتوغرافية.'],
+      deepGuidance: [
+        'احذر الأدوات التي تعد بتحويل صورة كاميرا 8 ميجابايت إلى 50 كيلوبايت "بدون أي فقدان" — فذلك مستحيل رياضيًا دون التخلص من بيانات البكسل. الضغط بدون فقدان الحقيقي يحفظ كل بكسل كما هو ويوفر 15%–55% في لقطات الشاشة وSVG.',
+        'للشعارات والأيقونات، يظل SVG الخيار الأنقى بدون فقدان: ينقي ImageCompressPlus الوسوم غير الآمنة ويزيل بقايا Figma وIllustrator ويضغط الأرقام العشرية داخل متصفحك دون تحويلها لبكسلات.',
+        'في لقطات شاشة Retina بصيغة .png عالية الكثافة، يخفض تكميم لوحة الألوان أو التحويل إلى WebP عالي الجودة عدة ميجابايت إلى عشرات الكيلوبايت مع حواف شديدة الحدة.',
+      ],
       faqs: [
         {
-          q: 'هل يمكن ضغط أي صورة بدون فقدان أي بيانات؟',
-          a: 'نعم في PNG وSVG (توفير 15%–55% غالبًا)، بينما يستخدم JPG ضغطًا بفقدان طفيف.',
+          q: 'هل يمكن ضغط أي صورة بدون فقدان أي جودة نهائيًا؟',
+          a: 'نعم في PNG وSVG وWebP بدون فقدان مع مطابقة كاملة للبكسل (توفير 15%–55% غالبًا)، لكن الصور الفوتوغرافية لا توفر بدون فقدان سوى 10%–30% مقارنة بـ 70%–90% في WebP وJPG.',
+        },
+        {
+          q: 'متى يجب إيقاف تحسين لوحة ألوان PNG؟',
+          a: 'يختصر التكميم الألوان في جدول من 256 لونًا، وهو مثالي للواجهات لكنه قد يُظهر تدرجات طفيفة في الصور الفوتوغرافية. أوقفه عند الحاجة لدقة 24-bit RGB كاملة.',
+        },
+        {
+          q: 'متى أختار PNG بدون فقدان ومتى أختار WebP عالي الجودة؟',
+          a: 'أبقِ PNG للأرشيف والطباعة والبوابات القديمة، واختر WebP لمواقع الويب الحديثة لتسريع مؤشر LCP.',
         },
       ],
     },
@@ -2496,22 +2702,36 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
         'قلّص الصور الفوتوغرافية بنسبة 70%–92% بضغط إدراكي متوازن بصيغ JPG وWebP وAVIF داخل المتصفح.',
       h1: 'أداة الضغط المتحكم به للصور الفوتوغرافية',
       directAnswer:
-        'يزيل هذا الأسلوب الفروقات اللونية الدقيقة غير المرئية للعين، محققًا توفيرًا من 60% إلى 92% من مساحة الصور الحقيقية.',
+        'يفصل الضغط المتحكم به الإضاءة عن فروقات اللون الطفيفة ويحذف ضجيج الحساس غير المرئي للعين البشرية، ليقلّص صور الهواتف والكاميرات بنسبة 60%–92% بصيغ JPG أو WebP أو AVIF بوضوح طبيعي.',
       recommendedSpecs: [
-        { label: 'الصيغ المقترحة', value: 'WebP وJPG وAVIF' },
-        { label: 'نطاق خالٍ من التشوه', value: 'جودة 75% – 86%' },
-        { label: 'النسبة المعتادة', value: 'من 5:1 إلى 14:1' },
+        { label: 'الصيغ المقترحة', value: 'WebP (للويب)، JPG / JPEG (شامل)، AVIF' },
+        { label: 'نطاق خالٍ من التشوه', value: 'جودة 75% – 86% للتصوير الفوتوغرافي' },
+        { label: 'النسبة المعتادة', value: 'من 5:1 إلى 14:1 لصور الكاميرات' },
+        { label: 'دعم الشفافية', value: 'قناة ألفا كاملة في WebP/AVIF · أبيض في JPG' },
       ],
       workflowSteps: [
-        'أسقط صورك واختر وضع التحكم بالجودة.',
-        'ابدأ بين 78% و84% أو اختر WebP.',
-        'تأكد عبر منزلق المقارنة قبل التنزيل.',
+        'أسقط صورك واختر وضع التحكم بالجودة (أو الحجم المستهدف للحدود الصارمة بالكيلوبايت).',
+        'ابدأ بين 78% و84% أو حوّل إلى WebP لتوفير 25%–35% إضافية مقارنة بـ JPG بنفس الوضوح.',
+        'أبقِ خيار "التحجيم التدريجي للأبعاد" مفعّلًا عند ضغط صور 4000px نحو أحجام كيلوبايت صغيرة.',
+        'كبّر وتفقد منزلق المقارنة قبل/بعد على الوجوه والسماء والنصوص الدقيقة قبل التنزيل أو التصدير كـ ZIP.',
       ],
-      deepGuidance: ['راقب نسبة الضغط الدقيقة ومؤشر التوفير لتفادي الضغط المفرط.'],
+      deepGuidance: [
+        'يعتمد هذا الضغط على الإدراك البصري للإنسان؛ فالعين تلاحظ تغيرات السطوع أسرع بكثير من التغيرات اللونية الدقيقة، لذلك تبدأ مرمّزات JPEG (DCT) وWebP (VP8) وAVIF بتقليص التفاصيل اللونية عالية التردد أولًا.',
+        'أكبر خطأ شائع هو إجبار صورة 4000×3000 بكسل على جودة 15% للنزول إلى 50 كيلوبايت مما يخلق مربعات واضحة؛ تصغير الأبعاد أولًا إلى ~900×600 يسمح بترميز 72%–78% جودة وصورة أنقى بكثير.',
+        'بخلاف الأدوات الغامضة، يعرض ImageCompressPlus نسبة الضغط الفعلية (مثل 8.5:1) والجودة المحققة والأبعاد النهائية بوضوح تام.',
+      ],
       faqs: [
         {
           q: 'كيف أتجنب المربعات والتشوه عند الضغط؟',
-          a: 'حافظ على الجودة عند 70% فأكثر وفعّل التحجيم التدريجي الذكي.',
+          a: 'حافظ على الجودة عند 72% فأكثر للاستخدام العام، وأبقِ التحجيم الذكي مفعّلًا للحدود الضيقة، واستخدم WebP أو AVIF متى أمكن.',
+        },
+        {
+          q: 'هل يناسب الضغط بفقدان طفيف المتاجر الإلكترونية ومعارض التصوير؟',
+          a: 'نعم؛ عند ضبطه بين 78% و88% بأبعاد تناسب التصميم تبدو صور JPG وWebP مطابقة للأصل على الشاشات وتسرّع Core Web Vitals.',
+        },
+        {
+          q: 'هل يمكن استعادة التفاصيل المحذوفة لاحقًا؟',
+          a: 'لا. إعادة تصدير ملف JPG مضغوط مسبقًا بنسبة 100% تزيد حجمه فقط دون استعادة الدقة؛ احتفظ دائمًا بنسخة أصلية.',
         },
       ],
     },
@@ -2645,25 +2865,39 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
     'lossless-image-compression': {
       title: 'Alat Kompresi Gambar Lossless — Perkecil PNG & SVG Aman',
       metaDescription:
-        'Kompres PNG dan SVG tanpa artefak buram JPG. Bersihkan XML dan optimalkan entropi PNG secara lokal di browser.',
+        'Kompres PNG dan SVG tanpa artefak buram JPG. Bersihkan XML, optimalkan entropi PNG, dan jaga ketajaman piksel secara lokal di browser.',
       h1: 'Alat Optimasi Gambar Lossless',
       directAnswer:
-        'Kompresi lossless menata ulang pola piksel secara efisien (PNG) atau memangkas XML berlebih (SVG) tanpa pernah menimbulkan bercak buram di sekitar teks maupun logo.',
+        'Kompresi lossless sejati mengecilkan file dengan mengemas pola piksel berulang lebih efisien (PNG DEFLATE / lossless WebP) atau membersihkan markup XML berlebih (SVG) tanpa menimbulkan bercak buram di sekitar teks, logo, maupun grafis transparan.',
       recommendedSpecs: [
-        { label: 'Format Lossless', value: 'PNG dan SVG' },
-        { label: 'Subjek Terbaik', value: 'Logo, tangkapan layar UI, grafik, ikon' },
-        { label: 'Opsi Berguna', value: 'Optimasi palet dengan transparansi utuh' },
+        { label: 'Format Lossless', value: 'PNG (raster) & SVG (vektor skalabel)' },
+        { label: 'Subjek Terbaik', value: 'Logo merek, tangkapan layar UI, bagan, ikon' },
+        { label: 'Hemat Umum', value: '15% – 55% lossless · hingga 70% dengan palet PNG' },
+        { label: 'Metadata', value: 'Menghapus komentar editor & blok EXIF secara lokal' },
       ],
       workflowSteps: [
-        'Unggah PNG atau SVG Anda.',
-        'Pertahankan format asli.',
-        'Unduh aset bersih tanpa metadata.',
+        'Seret tangkapan layar PNG, foto produk transparan, atau logo vektor SVG ke area kerja.',
+        'Pilih "Pertahankan format asli" (atau Optimalkan untuk Web dengan PNG agar tidak berubah menjadi JPG).',
+        'Matikan "Optimalkan palet warna PNG" jika wajib paritas 24-bit penuh, atau biarkan aktif untuk grafis datar agar hemat lebih banyak KB.',
+        'Periksa ketajaman huruf serta tepi alpha transparan pada slider Sebelum/Sesudah sebelum mengunduh.',
       ],
-      deepGuidance: ['Gunakan lossless untuk PNG/SVG dan kompresi lossy berkualitas tinggi (80%+) untuk foto.'],
+      deepGuidance: [
+        'Waspadai alat yang mengklaim bisa mengecilkan foto kamera 8 MB menjadi 50 KB secara "lossless"—secara matematis hal itu mustahil tanpa membuang data piksel. Optimasi lossless sejati menjaga tiap piksel utuh dan biasanya menghemat 15%–55% pada tangkapan layar dan SVG.',
+        'Untuk logo perusahaan dan ikon garis, optimasi SVG adalah pilihan lossless terbersih: ImageCompressPlus menyaring atribut berisiko, membuang metadata dari Figma atau Illustrator, dan memadatkan presisi desimal secara lokal tanpa merasterisasi bentuk.',
+        'Untuk tangkapan layar Retina 24-bit berformat .png, mengaktifkan kuantisasi palet PNG atau mengonversi ke WebP berkualitas tinggi memangkas ukuran megabita menjadi puluhan kilobita dengan teks tetap tajam.',
+      ],
       faqs: [
         {
           q: 'Bisakah semua jenis gambar dikompres tanpa kehilangan kualitas sedikit pun?',
-          a: 'PNG dan SVG mendukung optimasi lossless sejati (hemat 15%–55%), sedangkan JPG selalu bersifat lossy.',
+          a: 'PNG, SVG, dan WebP lossless mendukung optimasi eksak (hemat 15%–55%), tetapi foto kamera nyata secara lossless hanya turun sekitar 10%–30% dibanding 70%–90% pada WebP atau JPG lossy.',
+        },
+        {
+          q: 'Kapan saya perlu mematikan optimasi palet warna PNG?',
+          a: 'Kuantisasi palet memetakan warna serupa ke tabel 256 warna—hebat untuk UI datar namun bisa menimbulkan sedikit garis gradasi pada foto. Matikan jika akurasi RGB 24-bit mutlak diperlukan.',
+        },
+        {
+          q: 'Kapan memilih PNG lossless vs WebP berkualitas tinggi?',
+          a: 'Simpan PNG untuk arsip induk, cetak, dan portal lama yang menolak WebP; gunakan WebP di website modern demi Core Web Vitals lebih cepat.',
         },
       ],
     },
@@ -2673,22 +2907,36 @@ export const EXTRA_USE_CASE_TRANSLATIONS: Record<
         'Perkecil ukuran foto 70%–92% dengan kompresi perseptual terkendali di JPG, WebP, atau AVIF langsung di browser.',
       h1: 'Alat Kompresi Lossy Terkendali untuk Foto',
       directAnswer:
-        'Kompresi lossy membuang detail warna halus yang tidak ditangkap mata manusia, memangkas ukuran foto 60% hingga 92% dengan tampilan tetap jernih.',
+        'Kompresi lossy terkendali memisahkan kecerahan dari variasi warna halus untuk membuang derau sensor yang tak terlihat mata—secara rutin memangkas foto kamera dan ponsel sebesar 60%–92% di JPG, WebP, atau AVIF dengan ketajaman alami.',
       recommendedSpecs: [
-        { label: 'Format Disarankan', value: 'WebP, JPG / JPEG, AVIF' },
-        { label: 'Rentang Bebas Kotak', value: 'Kualitas 75% – 86%' },
-        { label: 'Rasio Umum', value: '5:1 hingga 14:1 pada foto kamera' },
+        { label: 'Format Disarankan', value: 'WebP (web utama), JPG / JPEG (universal), AVIF' },
+        { label: 'Rentang Bebas Kotak', value: 'Slider Kualitas 75% – 86% untuk foto' },
+        { label: 'Rasio Umum', value: '5:1 hingga 14:1 pada foto kamera megapiksel' },
+        { label: 'Dukungan Transparansi', value: 'Alpha penuh di WebP/AVIF · isi putih di JPG' },
       ],
       workflowSteps: [
-        'Seret foto Anda lalu pilih Kontrol Kualitas.',
-        'Mulai di 78%–84% atau konversi ke WebP.',
-        'Periksa slider Sebelum/Sesudah sebelum mengunduh.',
+        'Seret foto Anda lalu pilih Kontrol Kualitas (atau Ukuran Target jika menghadapi batas ketat KB).',
+        'Mulai di kualitas 78%–84%, atau ganti Output Format ke WebP agar 25%–35% lebih ringan daripada JPG pada ketajaman setara.',
+        'Biarkan "Penskalaan dimensi bertahap" aktif saat mengejar target KB kecil pada foto 4000px+ agar terhindar dari kotak pecah.',
+        'Perbesar dan geser slider Sebelum/Sesudah pada wajah, gradasi langit, dan teks kecil sebelum mengunduh atau membuat ZIP.',
       ],
-      deepGuidance: ['Pantau rasio kompresi nyata alih-alih menebak secara acak.'],
+      deepGuidance: [
+        'Kompresi lossy bekerja mengikuti persepsi visual manusia: mata jauh lebih peka terhadap perubahan kecerahan daripada perbedaan warna berdekatan, sehingga JPEG (DCT), WebP (VP8), dan AVIF mengkuantisasi detail warna frekuensi tinggi lebih dahulu.',
+        'Kesalahan terbesar pengguna adalah memaksa foto 4000×3000px turun ke kualitas 15% demi memenuhi batas 50KB sehingga muncul kotak-kotak kasar. Mengecilkan resolusi terlebih dulu ke ~900×600px memungkinkan kualitas 72%–78% menghasilkan 50KB yang jauh lebih bersih.',
+        'Berbeda dari kompresor satu-klik yang tertutup, ImageCompressPlus menampilkan rasio kompresi eksak (mis. 8.5:1), kualitas aktual, dimensi output, dan status target agar kendali penuh ada di tangan Anda.',
+      ],
       faqs: [
         {
           q: 'Bagaimana mencegah kotak pecah pada kompresi lossy?',
-          a: 'Jaga kualitas minimal 70% dan aktifkan penskalaan dimensi pintar.',
+          a: 'Pertahankan kualitas minimal 72% untuk penggunaan umum, aktifkan penskalaan dimensi pintar pada target KB ketat, dan pilih WebP atau AVIF jika platform tujuan mendukungnya.',
+        },
+        {
+          q: 'Apakah kompresi lossy aman untuk toko online dan portofolio fotografi?',
+          a: 'Ya—saat disetel antara 78%–88% dengan dimensi piksel sesuai tata letak, JPG dan WebP tampak nyaris tak terbedakan dari ekspor 100% di layar sekaligus mempercepat LCP.',
+        },
+        {
+          q: 'Bisakah saya memulihkan detail yang hilang setelah kompresi lossy?',
+          a: 'Tidak bisa. Menyimpan ulang JPG 50KB pada kualitas 100% hanya memperbesar ukuran file tanpa mengembalikan ketajaman; selalu simpan salinan asli sebelum mengompres.',
         },
       ],
     },

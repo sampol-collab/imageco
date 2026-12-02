@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
         <p class="text-sm text-[#57534E] dark:text-[#A8A29E] max-w-sm leading-relaxed">
           {ui.description}
         </p>
-        <p class="text-xs text-[#78716C] dark:text-[#A8A29E]">
+        <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">
           {ui.tagline}
         </p>
       </div>
@@ -80,11 +80,11 @@ const year = new Date().getFullYear();
           <li><a href={localizePath('/guides', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.guides}</a></li>
           <li><a href={localizePath('/compress-image-without-losing-quality', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.keepQuality}</a></li>
           <li><a href={localizePath('/compress-image-without-uploading', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.privacyArch}</a></li>
-          <li><a href="/about" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.about}</a></li>
-          <li><a href="/contact" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.contact}</a></li>
-          <li><a href="/privacy-policy" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.privacy}</a></li>
-          <li><a href="/terms" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.terms}</a></li>
-          <li><a href="/disclaimer" class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.disclaimer}</a></li>
+          <li><a href={localizePath('/about', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.about}</a></li>
+          <li><a href={localizePath('/contact', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.contact}</a></li>
+          <li><a href={localizePath('/privacy-policy', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.privacy}</a></li>
+          <li><a href={localizePath('/terms', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.terms}</a></li>
+          <li><a href={localizePath('/disclaimer', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.disclaimer}</a></li>
         </ul>
       </div>
     </div>
@@ -112,12 +112,12 @@ const year = new Date().getFullYear();
       })}
     </div>
 
-    <div class="mt-6 pt-6 border-t border-[#D6D3D1] dark:border-[#3F3A36] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#78716C] dark:text-[#A8A29E]">
+    <div class="mt-6 pt-6 border-t border-[#D6D3D1] dark:border-[#3F3A36] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#57534E] dark:text-[#A8A29E]">
       <p>&copy; {year} ImageCompressPlus. {ui.copyrightSuffix}</p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href="/privacy-policy" class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.privacy}</a>
-        <a href="/terms" class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.terms}</a>
-        <a href="/disclaimer" class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.disclaimer}</a>
+        <a href={localizePath('/privacy-policy', locale)} class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.privacy}</a>
+        <a href={localizePath('/terms', locale)} class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.terms}</a>
+        <a href={localizePath('/disclaimer', locale)} class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.disclaimer}</a>
         <a href="/sitemap-index.xml" class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.sitemap}</a>
         {(SITE_CONFIG.analytics.enabled || SITE_CONFIG.adsense.enabled) && (
           <button

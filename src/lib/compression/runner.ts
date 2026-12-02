@@ -1,4 +1,6 @@
+import type { LocaleCode } from '../../i18n/locales';
 import { compressImageInBrowser } from './engine';
+import { getCompressionMessages } from './messages';
 import { parseSvgDimensions } from './svg';
 import type { CompressionOptions, CompressionResult, SupportedMime } from './types';
 import type { WorkerMessage, WorkerRequest } from './worker';
@@ -35,9 +37,10 @@ export async function runImageCompression(params: {
   signal?: AbortSignal;
 }): Promise<CompressionResult> {
   const { id, file, detectedMime, options, onProgress, signal } = params;
+  const msg = getCompressionMessages(options.locale ?? 'en');
 
   if (signal?.aborted) {
-    throw new DOMException('Compression cancelled.', 'AbortError');
+    throw new DOMException(msg.cancelled, 'AbortError');
   }
 
   // SVG XML optimization & SVG HTMLImageElement decoding run cleanly on the main thread
@@ -63,21 +66,21 @@ export async function runImageCompression(params: {
     const handleAbort = () => {
       cleanup();
       terminateCompressionWorker();
-      reject(new DOMException('Compression cancelled.', 'AbortError'));
+      reject(new DOMException(msg.cancelled, 'AbortError'));
     };
 
     const handleMessage = (event: MessageEvent<WorkerMessage>) => {
-      const msg = event.data;
-      if (msg.id !== id) return;
+      const workerMsg = event.data;
+      if (workerMsg.id !== id) return;
 
-      if (msg.type === 'progress' && typeof msg.progress === 'number') {
-        onProgress?.(msg.progress);
-      } else if (msg.type === 'done' && msg.result) {
+      if (workerMsg.type === 'progress' && typeof workerMsg.progress === 'number') {
+        onProgress?.(workerMsg.progress);
+      } else if (workerMsg.type === 'done' && workerMsg.result) {
         cleanup();
-        resolve(msg.result);
-      } else if (msg.type === 'error') {
+        resolve(workerMsg.result);
+      } else if (workerMsg.type === 'error') {
         cleanup();
-        reject(new Error(msg.error || 'Worker compression failed.'));
+        reject(new Error(workerMsg.error || msg.workerFailed));
       }
     };
 
@@ -86,7 +89,7 @@ export async function runImageCompression(params: {
       terminateCompressionWorker();
       compressImageInBrowser(file, detectedMime, options, onProgress).then(
         resolve,
-        () => reject(new Error(err.message || 'Worker execution failed.')),
+        () => reject(new Error(err.message || msg.workerExecFailed)),
       );
     };
 
@@ -102,7 +105,10 @@ export async function runImageCompression(params: {
 export async function readImageDimensions(
   file: Blob,
   detectedMime?: SupportedMime,
+  locale: LocaleCode = 'en',
 ): Promise<{ width: number; height: number }> {
+  const msg = getCompressionMessages(locale);
+
   if (detectedMime === 'image/svg+xml') {
     const svgText = await file.text();
     return parseSvgDimensions(svgText);
@@ -120,7 +126,7 @@ export async function readImageDimensions(
     return await new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
-      img.onerror = () => reject(new Error('Could not read image dimensions.'));
+      img.onerror = () => reject(new Error(msg.dimensionsReadFailed));
       img.src = url;
     });
   } finally {

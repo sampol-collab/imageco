@@ -108,6 +108,11 @@ export default function CompressorWorkbench({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const folderInputRef = useRef<HTMLInputElement | null>(null);
+  const tabRefs = useRef<Record<CompressionMode, HTMLButtonElement | null>>({
+    'target-size': null,
+    quality: null,
+    'optimize-web': null,
+  });
   const abortControllerRef = useRef<AbortController | null>(null);
   const queueRef = useRef<QueueItem[]>(queue);
   queueRef.current = queue;
@@ -160,7 +165,7 @@ export default function CompressorWorkbench({
       for (const { file, relativePath } of normalized) {
         if (isIgnorableSystemFile(file.name)) continue;
 
-        const validation = await validateImageFile(file);
+        const validation = await validateImageFile(file, locale);
         if (!validation.valid || !validation.detectedMime) {
           // Skip non-image documents silently during folder scans unless they look like unsupported images
           if (isFolderBatch && !/\.(heic|heif|tif|tiff|gif|raw|cr2|nef|psd|pdf)$/i.test(file.name)) {
@@ -169,13 +174,13 @@ export default function CompressorWorkbench({
           newErrors.push(
             validation.unsupportedReason
               ? `${validation.error} ${validation.unsupportedReason}`
-              : validation.error || `Unsupported file: ${file.name}`,
+              : validation.error || `${extUi.unsupportedFileLabel}: ${file.name}`,
           );
           continue;
         }
 
         try {
-          const dims = await readImageDimensions(file, validation.detectedMime);
+          const dims = await readImageDimensions(file, validation.detectedMime, locale);
           const previewUrl = URL.createObjectURL(file);
           const id =
             typeof crypto !== 'undefined' && crypto.randomUUID
@@ -195,7 +200,7 @@ export default function CompressorWorkbench({
             progress: 0,
           });
         } catch {
-          newErrors.push(`Could not decode "${file.name}". The image may be corrupted.`);
+          newErrors.push(`${extUi.decodeImageError} (${file.name})`);
         }
       }
 
@@ -213,17 +218,24 @@ export default function CompressorWorkbench({
         trackEvent('image_uploaded', { count: addedItems.length });
       }
     },
-    [ui.imagePlural, ui.imageSingular, ui.imagesReadySuffix],
+    [
+      extUi.decodeImageError,
+      extUi.unsupportedFileLabel,
+      locale,
+      ui.imagePlural,
+      ui.imageSingular,
+      ui.imagesReadySuffix,
+    ],
   );
 
   const handleLoadSample = async () => {
     setIsLoadingSample(true);
     setErrors([]);
     try {
-      const sampleFile = await createSampleImageFile();
+      const sampleFile = await createSampleImageFile(locale);
       await addFiles([sampleFile]);
     } catch (err) {
-      setErrors([err instanceof Error ? err.message : 'Unable to generate sample image.']);
+      setErrors([err instanceof Error ? err.message : extUi.sampleGenerateError]);
     } finally {
       setIsLoadingSample(false);
     }
@@ -332,6 +344,7 @@ export default function CompressorWorkbench({
           outputFormat,
           allowDimensionScaling,
           allowPngPaletteOptimization: allowPngPalette,
+          locale,
         };
 
         try {
@@ -390,7 +403,7 @@ export default function CompressorWorkbench({
             );
             return;
           }
-          const msg = err instanceof Error ? err.message : 'Compression failed.';
+          const msg = err instanceof Error ? err.message : extUi.compressionFailed;
           setQueue((prev) =>
             prev.map((it) =>
               it.id === current.id ? { ...it, status: 'error', progress: 0, error: msg } : it,
@@ -437,7 +450,7 @@ export default function CompressorWorkbench({
       const count = await downloadBatchAsZip(queue);
       trackEvent('batch_download_completed', { count });
     } catch (err) {
-      setErrors([err instanceof Error ? err.message : 'Failed to build ZIP archive.']);
+      setErrors([err instanceof Error ? err.message : extUi.zipBuildFailed]);
     } finally {
       setIsZipping(false);
     }
@@ -475,10 +488,28 @@ export default function CompressorWorkbench({
     setEditingTargetId(null);
   };
 
+  const zeroSizeLabel = locale === 'fr' ? '0 o' : '0 B';
+  const modeOrder: CompressionMode[] = ['target-size', 'quality', 'optimize-web'];
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentMode: CompressionMode) => {
+    const idx = modeOrder.indexOf(currentMode);
+    let nextIdx = -1;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % modeOrder.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + modeOrder.length) % modeOrder.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = modeOrder.length - 1;
+    if (nextIdx >= 0) {
+      e.preventDefault();
+      const nextMode = modeOrder[nextIdx];
+      setMode(nextMode);
+      tabRefs.current[nextMode]?.focus();
+    }
+  };
+
   return (
     <section
       id="compressor"
-      aria-label="Image Compression Workbench"
+      aria-label={extUi.workbenchAria}
       className="bg-[#F5F5F4] dark:bg-[#1C1917] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl overflow-hidden transition-colors duration-150"
     >
       {/* Dropzone & Queue First */}
@@ -680,27 +711,27 @@ export default function CompressorWorkbench({
             {summary.doneCount > 0 && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917] border border-[#D6D3D1] dark:border-[#3F3A36]">
                 <div>
-                  <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.totalOriginalSize}</span>
+                  <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.totalOriginalSize}</span>
                   <span className="text-base font-semibold font-mono tabular-nums text-[#1C1917] dark:text-[#F5F5F4]">
-                    {formatBytes(summary.totalOrig)}
+                    {formatBytes(summary.totalOrig, 1, locale)}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.totalCompressedSize}</span>
+                  <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.totalCompressedSize}</span>
                   <span className="text-base font-semibold font-mono tabular-nums text-[#C2410C] dark:text-[#FB923C]">
-                    {formatBytes(summary.totalComp)}
+                    {formatBytes(summary.totalComp, 1, locale)}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{ui.totalSpaceSaved}</span>
+                  <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{ui.totalSpaceSaved}</span>
                   <span className="text-base font-semibold font-mono tabular-nums text-[#16A34A] dark:text-[#4ADE80]">
                     {summary.savedBytes >= 0
-                      ? `${formatBytes(summary.savedBytes)} (${summary.savedPct.toFixed(1)}%)`
-                      : '0 B (0.0%)'}
+                      ? `${formatBytes(summary.savedBytes, 1, locale)} (${summary.savedPct.toFixed(1)}%)`
+                      : `${zeroSizeLabel} (0.0%)`}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-xs text-[#78716C] dark:text-[#A8A29E]">{extUi.compressionRatio}</span>
+                  <span className="block text-xs text-[#57534E] dark:text-[#A8A29E]">{extUi.compressionRatio}</span>
                   <span className="text-base font-semibold font-mono tabular-nums text-[#1C1917] dark:text-[#F5F5F4]">
                     {summary.compressionRatio.toFixed(2)}:1
                   </span>
@@ -729,7 +760,7 @@ export default function CompressorWorkbench({
                           </p>
                           <p className="text-xs text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums">
                             {item.formatLabel} · {item.originalWidth}×{item.originalHeight}px ·{' '}
-                            {formatBytes(item.file.size)}
+                            {formatBytes(item.file.size, 1, locale)}
                           </p>
 
                           {mode === 'target-size' && (
@@ -741,7 +772,7 @@ export default function CompressorWorkbench({
                                     min={2}
                                     value={customRowKb}
                                     onChange={(e) => setCustomRowKb(e.target.value)}
-                                    aria-label={`Custom target KB for ${item.file.name}`}
+                                    aria-label={`${extUi.customTargetKbAriaPrefix} ${item.file.name}`}
                                     className="w-20 px-2 py-0.5 border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#292524] text-[#1C1917] dark:text-[#F5F5F4] rounded text-xs font-mono tabular-nums"
                                   />
                                   <span className="text-[#57534E] dark:text-[#A8A29E]">{commonUi.kb}</span>
@@ -762,8 +793,8 @@ export default function CompressorWorkbench({
                                 </div>
                               ) : (
                                 <>
-                                  <span className="text-[#78716C] dark:text-[#A8A29E] font-mono tabular-nums">
-                                    {ui.targetLabel} {formatBytes(activeTargetBytes, 0)}
+                                  <span className="text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums">
+                                    {ui.targetLabel} {formatBytes(activeTargetBytes, 0, locale)}
                                     {item.customTargetBytes ? ` ${ui.customTag}` : ''}
                                   </span>
                                   <button
@@ -788,7 +819,7 @@ export default function CompressorWorkbench({
                                           ),
                                         )
                                       }
-                                      className="text-[#78716C] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] underline"
+                                      className="text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] underline"
                                     >
                                       {ui.reset}
                                     </button>
@@ -813,8 +844,8 @@ export default function CompressorWorkbench({
                           <>
                             <div className="text-start md:text-end font-mono tabular-nums">
                               <div className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">
-                                {formatBytes(res.compressedBytes)}{' '}
-                                <span className="text-xs font-normal text-[#78716C] dark:text-[#A8A29E]">
+                                {formatBytes(res.compressedBytes, 1, locale)}{' '}
+                                <span className="text-xs font-normal text-[#57534E] dark:text-[#A8A29E]">
                                   ({res.outputExtension.toUpperCase()})
                                 </span>
                               </div>
@@ -857,7 +888,7 @@ export default function CompressorWorkbench({
                           type="button"
                           onClick={() => removeItem(item.id)}
                           aria-label={`${ui.removeFileLabel} ${item.file.name}`}
-                          className="p-2 text-[#78716C] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] transition-colors"
+                          className="p-2 text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] transition-colors"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -903,7 +934,7 @@ export default function CompressorWorkbench({
                         </div>
 
                         {res.qualityUsed !== null && (
-                          <span className="text-[#78716C] dark:text-[#A8A29E] font-mono tabular-nums">
+                          <span className="text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums">
                             {ui.qualityLabel} {res.qualityUsed}% · {res.iterations}{' '}
                             {res.iterations === 1 ? ui.passSingular : ui.passPlural}
                           </span>
@@ -936,32 +967,46 @@ export default function CompressorWorkbench({
 
       {/* Workbench Mode Tabs Toolbar */}
       <div className="px-4 sm:px-6 border-b border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#141210] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Compression Mode">
+        <div
+          className="flex flex-wrap items-center gap-1"
+          role="tablist"
+          aria-label={extUi.compressionModeAria}
+        >
           {(
             [
               { id: 'target-size', label: ui.tabTargetSize },
               { id: 'quality', label: ui.tabQuality },
               { id: 'optimize-web', label: ui.tabOptimizeWeb },
             ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={mode === tab.id}
-              onClick={() => setMode(tab.id)}
-              className={`px-3.5 py-3 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 ${
-                mode === tab.id
-                  ? 'border-[#C2410C] text-[#C2410C] dark:text-[#FB923C]'
-                  : 'border-transparent text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] hover:bg-[#E7E5E4]/50 dark:hover:bg-[#292524]/50'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          ).map((tab) => {
+            const isSelected = mode === tab.id;
+            return (
+              <button
+                key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[tab.id] = el;
+                }}
+                id={`wb-tab-${tab.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls="wb-tabpanel"
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setMode(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
+                className={`px-3.5 py-3 text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 ${
+                  isSelected
+                    ? 'border-[#C2410C] text-[#C2410C] dark:text-[#FB923C]'
+                    : 'border-transparent text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4] hover:bg-[#E7E5E4]/50 dark:hover:bg-[#292524]/50'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pb-2.5 lg:pb-0 text-xs text-[#78716C] dark:text-[#A8A29E]">
+        <div className="flex flex-wrap items-center gap-3 pb-2.5 lg:pb-0 text-xs text-[#57534E] dark:text-[#A8A29E]">
           <span>{extUi.supportedFormatsBadge}</span>
           <span aria-hidden="true">·</span>
           <span>{ui.browserSideBadge}</span>
@@ -987,7 +1032,13 @@ export default function CompressorWorkbench({
       </div>
 
       {/* Controls Panel */}
-      <div className="px-4 sm:px-6 py-5 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-5">
+      <div
+        id="wb-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`wb-tab-${mode}`}
+        tabIndex={0}
+        className="px-4 sm:px-6 py-5 bg-[#F5F5F4] dark:bg-[#1C1917] space-y-5 focus:outline-none"
+      >
         {mode === 'target-size' && (
           <div className="space-y-4">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -1030,7 +1081,7 @@ export default function CompressorWorkbench({
                               : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
                           }`}
                         >
-                          {unit}
+                          {unit === 'KB' ? commonUi.kb : commonUi.mb}
                         </button>
                       ))}
                     </div>
@@ -1110,7 +1161,7 @@ export default function CompressorWorkbench({
                   <option value="">{ui.allPresetsPlaceholder}</option>
                   {TARGET_SIZE_PRESETS_KB.map((kb) => (
                     <option key={kb} value={kb}>
-                      {formatPresetLabel(kb)}
+                      {formatPresetLabel(kb, locale)}
                     </option>
                   ))}
                 </select>
@@ -1129,7 +1180,7 @@ export default function CompressorWorkbench({
                           : 'bg-[#E7E5E4]/70 dark:bg-[#292524] border-[#D6D3D1] dark:border-[#44403C] text-[#57534E] dark:text-[#A8A29E] hover:bg-[#E7E5E4] dark:hover:bg-[#3F3A36] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]'
                       }`}
                     >
-                      {formatPresetLabel(kb)}
+                      {formatPresetLabel(kb, locale)}
                     </button>
                   );
                 })}
@@ -1185,7 +1236,7 @@ export default function CompressorWorkbench({
                 onChange={(e) => setQuality(Number(e.target.value))}
                 className="w-full accent-[#C2410C]"
               />
-              <div className="flex justify-between text-xs text-[#78716C] dark:text-[#A8A29E]">
+              <div className="flex justify-between text-xs text-[#57534E] dark:text-[#A8A29E]">
                 <span>{ui.smallestFile}</span>
                 <span>{ui.recommendedQuality}</span>
                 <span>{ui.maxQuality}</span>
