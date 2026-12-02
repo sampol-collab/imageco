@@ -55,6 +55,7 @@ export interface UiDictionary {
     terms: string;
     disclaimer: string;
     sitemap: string;
+    cookieSettings: string;
     copyrightSuffix: string;
   };
   common: {
@@ -244,6 +245,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: 'Terms of Use',
       disclaimer: 'Disclaimer',
       sitemap: 'Sitemap',
+      cookieSettings: 'Cookie Settings',
       copyrightSuffix: 'ImageCompressPlus. All rights reserved. Processing runs locally in your browser.',
     },
     common: {
@@ -434,6 +436,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: 'Términos de Uso',
       disclaimer: 'Aviso Legal',
       sitemap: 'Mapa del Sitio',
+      cookieSettings: 'Configuración de cookies',
       copyrightSuffix: 'ImageCompressPlus. Procesamiento 100% local en tu navegador.',
     },
     common: {
@@ -624,6 +627,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: 'Termos de Uso',
       disclaimer: 'Aviso Legal',
       sitemap: 'Mapa do Site',
+      cookieSettings: 'Configurações de cookies',
       copyrightSuffix: 'ImageCompressPlus. Processamento 100% local no navegador.',
     },
     common: {
@@ -814,6 +818,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: 'Conditions d’utilisation',
       disclaimer: 'Avertissement',
       sitemap: 'Plan du site',
+      cookieSettings: 'Paramètres des cookies',
       copyrightSuffix: 'ImageCompressPlus. Traitement 100% local dans votre navigateur.',
     },
     common: {
@@ -1004,6 +1009,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: 'Nutzungsbedingungen',
       disclaimer: 'Haftungsausschluss',
       sitemap: 'Sitemap',
+      cookieSettings: 'Cookie-Einstellungen',
       copyrightSuffix: 'ImageCompressPlus. Verarbeitung erfolgt lokal im Browser.',
     },
     common: {
@@ -1194,6 +1200,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: '利用規約',
       disclaimer: '免責事項',
       sitemap: 'サイトマップ',
+      cookieSettings: 'Cookie設定',
       copyrightSuffix: 'ImageCompressPlus. すべての処理はお使いのブラウザ内で完結します。',
     },
     common: {
@@ -1384,6 +1391,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: '使用条款',
       disclaimer: '免责声明',
       sitemap: '站点地图',
+      cookieSettings: 'Cookie 设置',
       copyrightSuffix: 'ImageCompressPlus. 所有处理均在您的浏览器本地完成。',
     },
     common: {
@@ -1572,6 +1580,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: 'उपयोग की शर्तें',
       disclaimer: 'अस्वीकरण',
       sitemap: 'साइटमैप',
+      cookieSettings: 'कुकी सेटिंग्स',
       copyrightSuffix: 'ImageCompressPlus. सभी प्रोसेसिंग आपके ब्राउज़र में लोकल होती है।',
     },
     common: {
@@ -1762,6 +1771,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: 'شروط الاستخدام',
       disclaimer: 'إخلاء المسؤولية',
       sitemap: 'خريطة الموقع',
+      cookieSettings: 'إعدادات ملفات الارتباط',
       copyrightSuffix: 'ImageCompressPlus. تتم المعالجة بالكامل محليًا داخل متصفحك.',
     },
     common: {
@@ -1952,6 +1962,7 @@ export const UI_TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       terms: 'Syarat Penggunaan',
       disclaimer: 'Penafian',
       sitemap: 'Peta Situs',
+      cookieSettings: 'Pengaturan Cookie',
       copyrightSuffix: 'ImageCompressPlus. Pemrosesan berjalan 100% lokal di browser Anda.',
     },
     common: {

@@ -75,9 +75,6 @@ const schemas = [
         <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-[1.12]">
           {copy.h1}
         </h1>
-        <p class="text-base sm:text-lg text-[#57534E] dark:text-[#A8A29E] leading-relaxed max-w-3xl mx-auto">
-          {copy.subtitle}
-        </p>
       </div>
 
       {/* Main Interactive Workbench */}
@@ -111,7 +108,10 @@ const schemas = [
   <AdSlot slotName="home-below-workbench" format="leaderboard" />
 
   {/* Key Benefits */}
-  <section class="max-w-[1200px] mx-auto px-6 py-10">
+  <section class="max-w-[1200px] mx-auto px-6 py-10 space-y-6">
+    <p class="text-base sm:text-lg text-[#57534E] dark:text-[#A8A29E] leading-relaxed max-w-3xl mx-auto text-center">
+      {copy.subtitle}
+    </p>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {copy.benefits.map((b) => (
         <div class="rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] p-5 space-y-1.5">

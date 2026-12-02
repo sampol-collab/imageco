@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CompressorWorkbench from '../components/CompressorWorkbench';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE_CONFIG } from '../config/site';
-import { buildBreadcrumbSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
+import { buildBreadcrumbSchema, buildFAQPageSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
 
 const title = 'Image Optimizer for Web — Reduce File Size & Keep Clarity';
 const description =
@@ -15,6 +15,25 @@ const breadcrumbs = [
   { name: 'Image Optimizer', url: '/image-optimizer' },
 ];
 
+const faqs = [
+  {
+    q: 'What does "Optimize for Web" mode change automatically?',
+    a: 'Optimize for Web encodes images at 82% perceptual quality, caps oversized camera photos above 1920px on the longest edge, strips EXIF camera/GPS metadata, and defaults to WebP output for faster Core Web Vitals.',
+  },
+  {
+    q: 'How does image optimization improve Core Web Vitals (LCP)?',
+    a: 'Hero banners and featured product photos are often the Largest Contentful Paint (LCP) element on a page. Cutting a 2.5 MB hero image down to a 140 KB WebP shrinks transfer time dramatically on mobile connections without altering visible sharpness.',
+  },
+  {
+    q: 'Should I optimize blog and store photos as WebP or JPG?',
+    a: 'Use WebP for modern websites, WordPress, Shopify, and SaaS landing pages because it saves 25%–35% more bytes than JPG while supporting transparency. Keep JPG only when an older third-party portal explicitly rejects WebP.',
+  },
+  {
+    q: 'Does removing EXIF metadata affect how the image looks?',
+    a: 'No. EXIF metadata stores hidden camera model, lens, timestamp, and GPS location tags outside the pixel grid. Stripping it saves 20 KB–120 KB per camera photo and protects privacy with zero effect on visual pixels.',
+  },
+];
+
 const schemas = [
   buildBreadcrumbSchema(breadcrumbs),
   buildSoftwareAppSchema({
@@ -22,6 +41,7 @@ const schemas = [
     description,
     url: `${SITE_CONFIG.domain}/image-optimizer`,
   }),
+  buildFAQPageSchema(faqs, 'en'),
 ];
 ---
 
@@ -58,6 +78,39 @@ const schemas = [
         imperceptible to human vision, shrinking web photographs by 60%–85% for dramatic Core Web
         Vitals gains.
       </p>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        Before deploying assets to production, verify hero images stay under 180 KB, product
+        thumbnails stay under 60 KB, and transparent icons use minified SVG or palette-optimized
+        PNG. You can also batch-optimize entire folders or compare savings in our Compression Ratio
+        Calculator.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="/bulk-image-compressor" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Batch Optimize Product Galleries</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Process folders of images locally and export a ZIP archive.</p>
+        </a>
+        <a href="/guides/image-compression-faq-and-ratio-guide" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Web Compression Benchmarks</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Read recommended KB targets and quality tiers by page slot.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-4xl space-y-4 pt-2">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Web Image Optimization Questions
+      </h2>
+      <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+        {faqs.map((faq) => (
+          <details class="group p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-[#1C1917] dark:text-[#F5F5F4]">
+              <span>{faq.q}</span>
+              <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+          </details>
+        ))}
+      </div>
     </section>
   </div>
 </BaseLayout>

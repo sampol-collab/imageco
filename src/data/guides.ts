@@ -129,7 +129,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     metaDescription:
       'Practical guide to choosing JPEG and WebP quality percentages, avoiding repeated re-saves, and hitting target KB sizes cleanly.',
     category: 'Optimization',
-    readTime: '5 min read',
+    readTime: '6 min read',
     publishedDate: '2026-11-20',
     directAnswer:
       'Start between 78% and 85% quality for JPG or WebP, resize oversized 4000px+ photos down to the width your layout actually displays, and verify fine textures with a side-by-side comparison before downloading.',
@@ -138,12 +138,25 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         heading: 'The Diminishing Returns of 95%–100% Quality',
         paragraphs: [
           'Exporting a JPEG at 95%–100% quality often doubles or triples the file size compared to 82% quality while adding details invisible to human eyes at normal screen zoom. Dropping from 100% to 82% is the easiest zero-compromise win in image optimization.',
+          'At 82%, high-frequency chroma noise is quantized efficiently while edges, skin tones, and architectural lines remain crisp. Reserve 90%–93% strictly for print masters or fine-art portfolios where viewers zoom to 100% pixel inspection.',
         ],
       },
       {
         heading: 'Why Dimension Scaling Beats Extreme Quality Reduction',
         paragraphs: [
           'If you need a 4000×3000px photo under 50KB, forcing quality down to 10% turns faces and skies into blocky squares. Scaling dimensions to ~800×600px first allows the encoder to run at 75% quality—producing a clean, sharp 50KB image.',
+          'Enabling "Allow gradual dimension scaling" lets ImageCompressPlus lower pixel resolution smoothly only after hitting a safe perceptual quality floor, protecting visual clarity on tight portal limits.',
+        ],
+      },
+      {
+        heading: 'Avoid Repeated Lossy Re-Saves',
+        paragraphs: [
+          'Every time a JPG is opened, edited, and re-saved as JPG, DCT quantization artifacts accumulate slightly. Always compress directly from your original high-resolution master rather than re-compressing an already shrunk 60KB thumbnail.',
+        ],
+        bullets: [
+          'Inspect text overlays, hair strands, and smooth sky gradients in the Before/After split slider.',
+          'Prefer WebP when transparency or extra 25%–35% byte savings are allowed by your platform.',
+          'Keep an uncompressed or high-quality original backup before deleting camera masters.',
         ],
       },
       {
@@ -151,6 +164,31 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         paragraphs: [
           'In standard HTML5 Canvas testing on a 1600×1066px detailed landscape gradient JPEG (~520 KB at 94% quality), iterative browser encoding at 80% quality typically reduces file size by ~55%–65% with no dimension change, while targeting 50KB preserves clean structure by gently scaling to ~900×600px around 68% quality. Actual results depend on image noise, texture complexity, and encoder implementation.',
         ],
+      },
+    ],
+    table: {
+      caption: 'Recommended Quality Tiers by Use Case',
+      headers: ['Quality Tier', 'Typical Visual Result', 'Expected Savings vs. 95% Master', 'Best Use Case'],
+      rows: [
+        ['88% – 92%', 'Virtually indistinguishable from original', '30% – 45%', 'Photography portfolios, print previews, archival exports'],
+        ['78% – 85%', 'Crisp everyday clarity (sweet spot)', '55% – 75%', 'Hero banners, Shopify/WordPress products, client deliverables'],
+        ['68% – 76%', 'Clean web display with minor softness on zoom', '75% – 85%', 'Thumbnails, email attachments, 100 KB web portals'],
+        ['Below 55%', 'Visible blocking around edges & skies', '85% – 92%', 'Only when strict 10–30 KB portal caps leave no alternative'],
+      ],
+    },
+    faqsHeading: 'Quality Setting Frequently Asked Questions',
+    faqs: [
+      {
+        q: 'What is the best JPG quality percentage without losing visible quality?',
+        a: 'For most photographs, 78% to 84% is visually indistinguishable from 95%+ at normal screen viewing while cutting file size by more than half.',
+      },
+      {
+        q: 'Does converting a blurry compressed JPG back to 100% quality restore detail?',
+        a: 'No. Lossy artifacts cannot be reversed by re-exporting at 100%—doing so only inflates file size. Always re-compress from the original source photo.',
+      },
+      {
+        q: 'When should I turn off automatic dimension scaling?',
+        a: 'Uncheck gradual dimension scaling if an upload portal strictly requires exact pixel dimensions (for example, 1200×630px) regardless of byte target.',
       },
     ],
     relatedLinks: [
@@ -174,20 +212,54 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       {
         heading: 'On Windows 10 & 11',
         paragraphs: [
-          'Windows Photos lets you right-click an image and choose Resize Image to lower pixel dimensions or JPEG quality, though it estimates output size only roughly. For strict portal limits (e.g., under 50KB), opening ImageCompressPlus in Edge or Chrome lets you enter 50 KB directly or drag entire folders straight from Explorer.',
+          'Windows Photos lets you right-click an image and choose Resize Image to lower pixel dimensions or JPEG quality, though it estimates output size only roughly and has no WebP or folder-ZIP export.',
+          'For strict portal limits (such as under 50KB or 100KB), opening ImageCompressPlus in Edge, Chrome, or Firefox lets you enter the exact KB cap directly or drag entire folders straight from File Explorer.',
         ],
       },
       {
         heading: 'On Mac (macOS)',
         paragraphs: [
-          'Apple Preview offers File → Export with a JPEG quality slider and live file-size estimate, plus Tools → Adjust Size for batch resizing. For WebP conversion or multi-file folder ZIP output with per-image KB targets, browser-side batch processing saves multiple manual export steps.',
+          'Apple Preview offers File → Export with a JPEG quality slider and live file-size estimate, plus Tools → Adjust Size for basic batch resizing. However, Preview requires manual trial-and-error to hit exact KB limits and cannot export WebP natively in older workflows.',
+          'Browser-side batch processing lets macOS users select folders from Finder, assign different KB targets to different documents, and download a single ZIP locally with zero iCloud or server sync.',
         ],
       },
       {
         heading: 'On iPhone (iOS) and Android',
         paragraphs: [
-          'Modern iPhones capture 12MP–48MP photos (often in HEIC or multi-megabyte JPEG). When selecting a photo from your iPhone Photos library in Safari, iOS automatically provides a clean JPEG/PNG stream ready for exact KB compression. Android Chrome and Samsung Internet load native JPEGs directly into our mobile-friendly compressor with zero app install.',
+          'Modern iPhones and Android flagships capture 12MP–48MP photos averaging 3 MB to 10 MB each. Selecting a photo from your iPhone Photos library inside Safari automatically converts HEIC captures into a browser-compatible stream ready for exact KB compression.',
+          'On Android Chrome or Samsung Internet, you can pick single camera shots or multiple gallery files directly into ImageCompressPlus without installing ad-heavy mobile apps or granting broad storage permissions.',
         ],
+        bullets: [
+          'No desktop or mobile app installation required—runs offline-capable Canvas workers in your browser tab.',
+          'Identical interface across Windows, macOS, Linux, iOS Safari, and Android Chrome.',
+          'Sensitive IDs, passports, and signatures stay inside device RAM and never cross a network upload.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Built-In OS Tools vs. Browser Target-Size Compressor',
+      headers: ['Feature', 'Windows Photos / macOS Preview', 'ImageCompressPlus (Browser)'],
+      rows: [
+        ['Exact Target KB (e.g., 50 KB / 100 KB)', 'Manual slider guesswork', 'Automatic iterative search'],
+        ['Batch Folder + ZIP Export', 'Limited / multiple manual saves', 'One-click ZIP preserving paths'],
+        ['Per-File Custom Targets', 'No', 'Yes (inside batch queue)'],
+        ['WebP & AVIF Output', 'Limited across OS versions', 'Built-in browser encoding'],
+        ['Privacy / Server Uploads', 'Local only', '100% local in browser RAM'],
+      ],
+    },
+    faqsHeading: 'Cross-Device Compression Questions',
+    faqs: [
+      {
+        q: 'Can I compress iPhone HEIC photos directly on mobile Safari?',
+        a: 'Yes. When you tap Browse Files in iOS Safari and choose photos from the Photos picker, iOS supplies decoded image data that compresses directly to JPG, PNG, or WebP in KB.',
+      },
+      {
+        q: 'Does ImageCompressPlus work on Chromebooks and Linux desktops?',
+        a: 'Yes. Any modern Chromium, Firefox, or WebKit browser supporting HTML5 Canvas and Web Workers runs the full compressor locally on ChromeOS and Linux.',
+      },
+      {
+        q: 'Why does the compressed file download directly to my Downloads folder?',
+        a: 'Because compression runs locally in your browser without a remote server, saving outputs uses standard browser Blob downloads straight to your device storage.',
       },
     ],
     relatedLinks: [
@@ -202,7 +274,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     metaDescription:
       'Learn how to batch-compress dozens of JPG, PNG, WebP, and SVG images—or entire folders—locally in your browser with per-file KB targets and one-click ZIP export.',
     category: 'Workflows',
-    readTime: '4 min read',
+    readTime: '5 min read',
     publishedDate: '2026-11-24',
     directAnswer:
       'Drop multiple images or an entire folder into ImageCompressPlus, choose either a shared target size (like 100KB) or set custom targets per file, run off-thread Web Worker compression, and download everything in a single locally generated ZIP preserving subfolder paths.',
@@ -210,19 +282,57 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       {
         heading: 'Common Target vs. Individual Per-Image Targets',
         paragraphs: [
-          'When preparing a website gallery, a single shared target (such as 120KB) keeps every card lightweight. When submitting mixed portal documents—say a 20KB signature alongside a 50KB portrait and a 200KB document scan—our queue lets you override the target size on each individual file before running the batch.',
+          'When preparing a website gallery or Shopify catalog, a single shared target (such as 120KB or 82% WebP quality) keeps every product card uniform and lightweight.',
+          'When submitting mixed portal documents—for example, a 20KB signature alongside a 50KB passport portrait and a 200KB ID scan—click "Set individual target" on any row inside the queue to override that file before pressing Compress All.',
         ],
       },
       {
         heading: 'Folder Drop & Web Worker Concurrency',
         paragraphs: [
-          'Click Select Folder or drop any directory from Windows Explorer or macOS Finder to import nested photos cleanly. ImageCompressPlus runs compression inside background Web Workers two images at a time, automatically releasing decoded image bitmaps and temporary object URLs so your browser stays responsive.',
+          'Click Select Folder or drag any directory straight from Windows Explorer or macOS Finder to import nested photos cleanly. ImageCompressPlus runs compression inside background Web Workers two images at a time, automatically releasing decoded image bitmaps and temporary object URLs so browser memory stays low even across large batches.',
         ],
+        bullets: [
+          'Real-time progress bar per file plus overall batch percentage and mid-batch cancellation.',
+          'Summary totals displaying combined original size, compressed size, and cumulative bytes saved.',
+          'Client-side ZIP builder preserving relative folder names so organized assets stay sorted.',
+        ],
+      },
+      {
+        heading: 'Tips for Large 20–50+ Image Batches',
+        paragraphs: [
+          'If your batch mixes transparent PNG logos with camera JPEGs, either keep Original Format so logos keep transparency, or convert everything to WebP when deploying onto a modern website. Always inspect one or two Before/After previews if compressing under tight 30KB–50KB caps.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Batch Compression Workflow Options',
+      headers: ['Workflow Scenario', 'Recommended Mode', 'Target Strategy', 'Export Format'],
+      rows: [
+        ['E-commerce product catalog', 'Optimize for Web / Target Size', 'Shared 100 KB – 150 KB limit', 'WebP or JPG'],
+        ['Visa, exam & job application docs', 'Target Size (Below limit ≤)', 'Per-file custom KB overrides', 'JPG / JPEG'],
+        ['Camera photo backup cleanup', 'Quality Control (82%–85%)', 'No strict KB cap (keep dimensions)', 'Keep Original'],
+        ['Mixed icon & screenshot folder', 'Quality Control + PNG Palette', 'Shared or lossless optimization', 'PNG / SVG / WebP'],
+      ],
+    },
+    faqsHeading: 'Batch Compression Frequently Asked Questions',
+    faqs: [
+      {
+        q: 'How many images can I compress at once in my browser?',
+        a: 'There is no artificial server upload limit or daily cap. Controlled two-at-a-time Web Worker concurrency lets modern browsers process dozens of photos smoothly up to 50 MB per image.',
+      },
+      {
+        q: 'Can I set a different KB target for each photo in the same batch?',
+        a: 'Yes. After adding files to the queue, click "Set individual target" on any image row to assign its own KB limit while other files follow the global setting.',
+      },
+      {
+        q: 'Does downloading a ZIP upload my images to build the archive?',
+        a: 'No. The ZIP file is assembled directly inside your browser memory using client-side JavaScript and saved straight to your device.',
       },
     ],
     relatedLinks: [
       { href: '/bulk-image-compressor', label: 'Open Bulk Image Compressor' },
       { href: '/compress-product-images', label: 'Optimize Product Galleries' },
+      { href: '/compress-images-for-online-application', label: 'Portal Document Guide' },
     ],
   },
   {
@@ -231,7 +341,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     metaDescription:
       'Why PNG files stay large and practical methods to shrink PNG with transparent backgrounds and WebP assets for websites, apps, and UI libraries.',
     category: 'Technical',
-    readTime: '5 min read',
+    readTime: '6 min read',
     publishedDate: '2026-11-26',
     directAnswer:
       'To reduce PNG file size while keeping `.png` format and a transparent background, apply controlled palette quantization and resize excess pixel dimensions. For photographic images with transparency, converting PNG to WebP usually cuts file size by 60%–85%.',
@@ -239,19 +349,57 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       {
         heading: 'Optimizing Transparent PNGs Safely',
         paragraphs: [
-          'Standard lossless PNGs store full 24-bit RGB + 8-bit alpha data even for simple icons or UI screenshots. Reducing unnecessary color depth with subtle ordered dithering lowers DEFLATE entropy dramatically while keeping crisp transparent edges intact.',
+          'Standard 24-bit RGB + 8-bit alpha PNGs store millions of unique color combinations even when an interface screenshot or flat illustration only needs a smaller palette. Reducing unnecessary color depth with subtle ordered dithering lowers DEFLATE entropy dramatically while keeping crisp transparent edges intact.',
+          'ImageCompressPlus lets you toggle "Optimize PNG color palette when keeping PNG format" so logos and UI icons shrink cleanly without losing alpha transparency or changing the `.png` extension.',
+        ],
+      },
+      {
+        heading: 'Shrinking WebP for Core Web Vitals',
+        paragraphs: [
+          'WebP supports both lossy DCT/VP8 compression and lossless VP8L compression alongside an alpha transparency channel. Encoding photographs as lossy WebP at 78%–84% quality typically saves 25%–35% compared to JPG and 60%–85% compared to lossless PNG—making it the gold standard for Largest Contentful Paint (LCP) optimization.',
         ],
       },
       {
         heading: 'When to Keep PNG vs. Switch to WebP',
         paragraphs: [
-          'Keep PNG when submitting to legacy software or portals that reject WebP, or when preserving exact pixel-accurate diagrams. Switch to WebP whenever deploying images onto modern websites, blogs, or e-commerce storefronts.',
+          'Keep PNG when submitting to legacy software, print proofs, or strict upload portals that reject WebP, or when preserving exact pixel-accurate software diagrams. Switch to WebP whenever deploying images onto modern websites, blogs, WordPress, Shopify, or WooCommerce storefronts.',
         ],
+        bullets: [
+          'Never leave a 3000px photographic screenshot saved as raw PNG on a web page—downscale or convert to WebP.',
+          'For simple geometric company logos and icons, prefer vector SVG minification over raster PNG.',
+          'Inspect semi-transparent drop shadows in the Before/After viewer after palette quantization.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'PNG & WebP Optimization Techniques Compared',
+      headers: ['Method', 'Output Format', 'Typical Savings', 'Transparency Preserved'],
+      rows: [
+        ['PNG Palette Optimization', '.png', '35% – 65%', 'Yes (with clean quantized alpha)'],
+        ['PNG Dimension Resizing', '.png', '40% – 85%', 'Yes (full 8-bit alpha)'],
+        ['PNG → Lossy WebP (80%–84%)', '.webp', '60% – 85%', 'Yes (full alpha transparency)'],
+        ['WebP → Lower Quality / Scaled', '.webp', '25% – 65%', 'Yes'],
+      ],
+    },
+    faqsHeading: 'PNG & WebP Compression Questions',
+    faqs: [
+      {
+        q: 'Why does compressing a PNG sometimes barely change the file size?',
+        a: 'Because standard PNG is lossless, noisy photographic pixels cannot be discarded. Enable PNG color palette optimization, resize oversized pixel dimensions, or switch output format to WebP or JPG for major reductions.',
+      },
+      {
+        q: 'Will converting PNG to WebP remove my transparent background?',
+        a: 'No. WebP natively supports full alpha-channel transparency just like PNG, while keeping file weights 60%–85% smaller on complex graphics.',
+      },
+      {
+        q: 'Is WebP supported by all modern browsers in 2026?',
+        a: 'Yes. Chrome, Safari, Firefox, Edge, iOS, and Android all natively render WebP images, and major CMS platforms support WebP uploads out of the box.',
       },
     ],
     relatedLinks: [
       { href: '/compress-png', label: 'Open PNG Compressor' },
       { href: '/compress-webp', label: 'Open WebP Compressor' },
+      { href: '/compress-svg', label: 'SVG Optimizer' },
     ],
   },
   {

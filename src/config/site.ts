@@ -6,9 +6,9 @@ export const SITE_CONFIG = {
   brand: 'ImageCompressPlus',
   domain: 'https://imagecompressplus.com',
   tagline: 'Compress Images. Keep Quality. Save Space.',
-  defaultTitle: 'ImageCompressPlus – Compress Images to Exact KB or MB Online',
+  defaultTitle: 'Free Online Image Compressor – Reduce Image to KB | ImageCompressPlus',
   defaultDescription:
-    'Free browser-based image compressor to reduce JPG, PNG, WebP, SVG, and AVIF file size to an exact target KB or MB without uploading images to any server.',
+    'Compress JPG, JPEG, PNG, and WebP images to your desired KB size directly in your browser. Get instant before-and-after previews, clear image quality feedback, batch compression, and convenient ZIP downloads.',
   ogImagePath: '/web-app-manifest-512x512.png',
   supportEmail: 'support@imagecompressplus.com',
   googleSiteVerification,

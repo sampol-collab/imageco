@@ -114,9 +114,9 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: 'Cómo elegir la calidad de imagen sin dañar la nitidez visual',
       metaDescription:
-        'Guía práctica para elegir porcentajes de calidad en JPG y WebP, evitar artefactos y cumplir límites en KB con buen aspecto.',
+        'Guía práctica para elegir porcentajes de calidad en JPG y WebP, evitar recomprimir archivos y cumplir límites en KB con buen aspecto.',
       category: 'Optimización',
-      readTime: '5 min de lectura',
+      readTime: '6 min de lectura',
       directAnswer:
         'Empieza entre 78 % y 85 % de calidad en JPG o WebP, reduce fotos de más de 4000 px al ancho real de diseño y verifica texturas finas con el comparador Antes/Después.',
       sections: [
@@ -124,16 +124,54 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'Rendimientos decrecientes del 95 %–100 %',
           paragraphs: [
             'Exportar un JPG al 95 %–100 % suele duplicar o triplicar el peso respecto al 82 % sin aportar mejoras visibles a distancia normal de lectura.',
+            'Al 82 %, los bordes, tonos de piel y líneas arquitectónicas se mantienen nítidos con menos de la mitad de bytes.',
           ],
         },
         {
           heading: 'Por qué escalar dimensiones supera la sobrecompresión',
           paragraphs: [
             'Para bajar una foto 4000×3000 px a 50 KB, forzar calidad al 10 % genera bloques visibles. Reducir primero a ~800×600 px permite usar ~75 % de calidad y mantener una imagen limpia.',
+            'Activar el escalado gradual permite a ImageCompressPlus reducir píxeles solo cuando el suelo de calidad ya no basta.',
+          ],
+        },
+        {
+          heading: 'Evita recomprimir imágenes con pérdida repetidas veces',
+          paragraphs: [
+            'Cada guardado sucesivo en JPG acumula artefactos de cuantización. Comprime siempre desde el archivo original sin recortes previos.',
+          ],
+          bullets: [
+            'Revisa textos pequeños, cielos y cabellos en el deslizador Antes/Después.',
+            'Elige WebP cuando tu plataforma permita un ahorro adicional del 25 %–35 %.',
+            'Conserva una copia maestra original antes de reemplazar archivos de cámara.',
           ],
         },
       ],
-      relatedLabels: ['Comprimir a 50 KB', 'Comprimir a 100 KB', 'Redimensionador de imágenes'],
+      table: {
+        caption: 'Niveles de calidad recomendados según el uso',
+        headers: ['Nivel de calidad', 'Resultado visual', 'Ahorro estimado', 'Uso ideal'],
+        rows: [
+          ['88 % – 92 %', 'Prácticamente idéntico al original', '30 % – 45 %', 'Portafolios de fotografía y vistas previas'],
+          ['78 % – 85 %', 'Equilibrio óptimo en pantalla', '55 % – 75 %', 'Banners web, tiendas online y entregas'],
+          ['68 % – 76 %', 'Ligero ahorro extra para límites estrictos', '75 % – 85 %', 'Miniaturas, correo y portales de 100 KB'],
+          ['Menos de 55 %', 'Posibles bloques en degradados', '85 % – 92 %', 'Solo en topes extremos de 10–30 KB'],
+        ],
+      },
+      faqsHeading: 'Preguntas frecuentes sobre calidad de compresión',
+      faqs: [
+        {
+          q: '¿Cuál es el mejor porcentaje JPG sin pérdida visible?',
+          a: 'Entre 78 % y 84 % la mayoría de las fotografías lucen igual que al 95 % en pantalla normal reduciendo el peso a menos de la mitad.',
+        },
+        {
+          q: '¿Subir un JPG ya comprimido al 100 % recupera el detalle perdido?',
+          a: 'No. Los artefactos con pérdida no se revierten; volver a guardarlo al 100 % solo aumenta los KB. Parte siempre del original.',
+        },
+        {
+          q: '¿Cuándo conviene desactivar el escalado automático de dimensiones?',
+          a: 'Desactívalo si un formulario exige medidas exactas en píxeles (como 1200×630 px) por encima del peso máximo.',
+        },
+      ],
+      relatedLabels: ['Comprimir a 50 KB', 'Comprimir a 100 KB', 'Redimensionador de imágenes', 'Calculadora de ratio'],
     },
     'how-to-compress-images-on-devices': {
       title: 'Cómo comprimir imágenes en Windows, Mac, iPhone y Android',
@@ -145,67 +183,164 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         'Las apps nativas permiten exportar o redimensionar, pero casi nunca apuntan a un límite exacto como 50 KB o 100 KB. Un compresor en navegador funciona igual en cualquier sistema sin instalar nada.',
       sections: [
         {
-          heading: 'En Windows 10/11 y macOS',
+          heading: 'En Windows 10 y 11',
           paragraphs: [
-            'Fotos en Windows y Vista Previa en Mac estiman el peso de forma aproximada. En Edge, Chrome o Safari puedes indicar 50 KB exactos directamente en ImageCompressPlus.',
+            'La app Fotos de Windows permite redimensionar de forma aproximada, pero no garantiza un límite exacto de KB ni exporta en lote a ZIP.',
+            'En Edge, Chrome o Firefox puedes escribir 50 KB o 100 KB directamente en ImageCompressPlus o arrastrar carpetas completas desde el Explorador.',
+          ],
+        },
+        {
+          heading: 'En Mac (macOS)',
+          paragraphs: [
+            'Vista Previa ofrece Archivo → Exportar con estimación manual, pero exige prueba y error para portales estrictos.',
+            'Con el procesamiento por lotes en navegador puedes elegir carpetas de Finder y asignar metas por documento sin sincronizar con la nube.',
           ],
         },
         {
           heading: 'En iPhone (iOS) y Android',
           paragraphs: [
-            'Al seleccionar fotos desde Safari en iPhone o Chrome en Android, el navegador entrega el flujo compatible y ejecuta toda la compresión localmente en el teléfono.',
+            'Al elegir fotos desde Safari en iPhone o Chrome en Android, el navegador entrega una secuencia compatible (incluido HEIC convertido al vuelo) lista para comprimir localmente.',
+          ],
+          bullets: [
+            'Sin instalar apps adicionales ni conceder permisos amplios de almacenamiento.',
+            'Misma interfaz en Windows, macOS, Linux, iOS y Android.',
+            'Documentos y pasaportes permanecen en la memoria del dispositivo.',
           ],
         },
       ],
-      relatedLabels: ['Compresor masivo', 'Privacidad local en navegador'],
+      table: {
+        caption: 'Apps nativas del sistema vs. Compresor en navegador',
+        headers: ['Función', 'Fotos (Windows) / Vista Previa (Mac)', 'ImageCompressPlus (Navegador)'],
+        rows: [
+          ['Meta exacta en KB (50 KB / 100 KB)', 'Ajuste manual aproximado', 'Búsqueda iterativa automática'],
+          ['Carpetas y descarga ZIP', 'Guardado manual por archivo', 'ZIP local en un clic'],
+          ['Metas distintas por archivo', 'No', 'Sí, dentro de la cola'],
+          ['Salida WebP y AVIF', 'Limitada según versión', 'Integrada en navegador'],
+        ],
+      },
+      faqsHeading: 'Preguntas sobre compresión en dispositivos',
+      faqs: [
+        {
+          q: '¿Puedo comprimir fotos HEIC de iPhone directamente en Safari?',
+          a: 'Sí. Al elegir fotos desde tu galería en iOS Safari, el sistema entrega datos listos para exportar en JPG, PNG o WebP al tamaño deseado.',
+        },
+        {
+          q: '¿Funciona en Chromebook y Linux?',
+          a: 'Sí. Cualquier navegador moderno con soporte Canvas y Web Workers ejecuta toda la compresión de manera local.',
+        },
+        {
+          q: '¿Por qué el archivo se guarda directo en Descargas?',
+          a: 'Porque el proceso ocurre al 100 % en tu dispositivo sin servidor remoto, usando descargas locales Blob del navegador.',
+        },
+      ],
+      relatedLabels: ['Guía móvil iPhone y Android', 'Guía escritorio Windows y Mac', 'Privacidad local en navegador'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: 'Cómo comprimir varias imágenes a la vez (flujo por lotes)',
       metaDescription:
         'Aprende a comprimir decenas de imágenes JPG, PNG y WebP localmente con metas individuales por archivo y descarga en ZIP.',
       category: 'Flujos de trabajo',
-      readTime: '4 min de lectura',
+      readTime: '5 min de lectura',
       directAnswer:
-        'Suelta múltiples archivos en ImageCompressPlus, define una meta compartida o individual por imagen, procesa en paralelo con Web Workers y descarga un único archivo ZIP local.',
+        'Suelta múltiples archivos o una carpeta completa en ImageCompressPlus, define una meta compartida o individual por imagen, procesa en paralelo con Web Workers y descarga un único archivo ZIP local.',
       sections: [
         {
-          heading: 'Meta común vs. límites por archivo',
+          heading: 'Meta común vs. límites individuales por archivo',
           paragraphs: [
-            'Puedes unificar una galería completa a 120 KB o asignar 20 KB a una firma y 200 KB a un documento escaneado dentro de la misma cola.',
+            'Para catálogos web o tiendas Shopify, una meta única (como 120 KB) mantiene todas las tarjetas ligeras.',
+            'Para trámites con requisitos mixtos —por ejemplo 20 KB en firma, 50 KB en foto y 200 KB en documento—, ajusta la meta individual de cada fila antes de iniciar.',
           ],
         },
         {
-          heading: 'Concurrencia en Web Workers',
+          heading: 'Carpetas y concurrencia en Web Workers',
           paragraphs: [
-            'El motor procesa dos imágenes a la vez en segundo plano y libera la memoria temporal al terminar cada archivo para que el navegador siga fluido.',
+            'El motor procesa dos imágenes a la vez en segundo plano y libera la memoria temporal al terminar cada archivo para que el navegador siga fluido incluso con lotes grandes.',
+          ],
+          bullets: [
+            'Barra de progreso por archivo y cancelación inmediata en medio del lote.',
+            'Resumen total con peso original, peso final y bytes ahorrados.',
+            'Archivo ZIP generado localmente respetando subcarpetas relativas.',
           ],
         },
       ],
-      relatedLabels: ['Abrir compresor masivo', 'Optimizar fotos de producto'],
+      table: {
+        caption: 'Opciones de flujo por lotes',
+        headers: ['Escenario', 'Modo recomendado', 'Estrategia de tamaño', 'Formato'],
+        rows: [
+          ['Catálogo e-commerce', 'Optimizar para web / Tamaño', 'Límite común 100–150 KB', 'WebP o JPG'],
+          ['Portales de empleo o visa', 'Tamaño objetivo (≤)', 'Metas personalizadas por fila', 'JPG / JPEG'],
+          ['Limpieza de fotos de cámara', 'Control de calidad (82 %–85 %)', 'Sin tope rígido en KB', 'Original'],
+        ],
+      },
+      faqsHeading: 'Preguntas frecuentes sobre compresión por lotes',
+      faqs: [
+        {
+          q: '¿Cuántas imágenes puedo comprimir a la vez?',
+          a: 'No hay cuotas diarias ni límites de subida al servidor; el procesamiento de dos en dos permite trabajar decenas de fotos de hasta 50 MB sin bloquear la pestaña.',
+        },
+        {
+          q: '¿Puedo asignar un tamaño distinto a cada imagen?',
+          a: 'Sí. Haz clic en Ajustar objetivo individual en cualquier fila de la cola antes de pulsar Comprimir todo.',
+        },
+        {
+          q: '¿Generar el archivo ZIP sube mis fotos a internet?',
+          a: 'No. El paquete ZIP se construye íntegramente en la memoria de tu navegador.',
+        },
+      ],
+      relatedLabels: ['Abrir compresor masivo', 'Optimizar fotos de producto', 'Guía para portales'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: 'Cómo reducir eficazmente el tamaño de archivos PNG y WebP',
       metaDescription:
-        'Por qué pesan tanto algunos archivos PNG y métodos prácticos para aligerar recursos PNG y WebP para la web.',
+        'Por qué pesan tanto algunos archivos PNG y métodos prácticos para aligerar recursos PNG con transparencia y WebP para la web.',
       category: 'Técnica',
-      readTime: '5 min de lectura',
+      readTime: '6 min de lectura',
       directAnswer:
         'Para reducir un PNG manteniendo transparencia, aplica cuantización de paleta y ajusta dimensiones sobrantes. Para fotografías con transparencia, convertir PNG a WebP suele ahorrar entre 60 % y 85 %.',
       sections: [
         {
-          heading: 'Optimización de PNG sin pérdida',
+          heading: 'Optimización segura de PNG transparentes',
           paragraphs: [
-            'Reducir la profundidad de color redundante con tramado controlado disminuye la entropía DEFLATE manteniendo bordes limpios.',
+            'Los PNG de 24 bits + canal alfa guardan millones de tonos innecesarios en iconos o capturas. Reducir la profundidad de color con tramado controlado baja mucho la entropía DEFLATE sin dañar los bordes.',
           ],
         },
         {
-          heading: 'Cuándo conservar PNG y cuándo usar WebP',
+          heading: 'Cuándo conservar PNG y cuándo cambiar a WebP',
           paragraphs: [
-            'Conserva PNG para portales antiguos que rechazan WebP o diagramas exactos por píxel. Usa WebP en sitios web modernos y tiendas online.',
+            'Conserva PNG para portales antiguos que rechazan WebP o diagramas exactos por píxel. Usa WebP con calidad del 78 %–84 % en sitios web modernos, WordPress y Shopify para mejorar Core Web Vitals (LCP).',
+          ],
+          bullets: [
+            'Evita subir capturas fotográficas de 3000 px en PNG sin redimensionar.',
+            'Para logotipos geométricos simples, prefiere SVG optimizado.',
+            'Verifica sombras semitransparentes en el comparador Antes/Después.',
           ],
         },
       ],
-      relatedLabels: ['Abrir compresor PNG', 'Abrir compresor WebP'],
+      table: {
+        caption: 'Técnicas de optimización PNG y WebP',
+        headers: ['Método', 'Formato final', 'Ahorro típico', 'Transparencia'],
+        rows: [
+          ['Optimizar paleta PNG', '.png', '35 % – 65 %', 'Sí (cuantizada)'],
+          ['Redimensionar PNG', '.png', '40 % – 85 %', 'Sí (completa)'],
+          ['PNG → WebP (80 %–84 %)', '.webp', '60 % – 85 %', 'Sí (canal alfa completo)'],
+        ],
+      },
+      faqsHeading: 'Preguntas sobre compresión PNG y WebP',
+      faqs: [
+        {
+          q: '¿Por qué un PNG apenas baja de peso sin optimizar paleta?',
+          a: 'Porque el PNG estándar es sin pérdida y conserva cada variación de píxel. Activa la optimización de paleta, reduce dimensiones o convierte a WebP.',
+        },
+        {
+          q: '¿Convertir PNG a WebP elimina el fondo transparente?',
+          a: 'No. WebP conserva el canal alfa de transparencia con archivos entre 60 % y 85 % más ligeros.',
+        },
+        {
+          q: '¿Todos los navegadores modernos soportan WebP?',
+          a: 'Sí: Chrome, Safari, Firefox, Edge, iOS y Android soportan WebP de forma nativa.',
+        },
+      ],
+      relatedLabels: ['Abrir compresor PNG', 'Abrir compresor WebP', 'Optimizador SVG'],
     },
   },
   pt: {
@@ -288,9 +423,9 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: 'Como escolher a qualidade da imagem sem perder nitidez',
       metaDescription:
-        'Guia prático para definir qualidade JPG e WebP, evitar degradação visual e atingir tamanhos em KB com nitidez.',
+        'Guia prático para definir qualidade JPG e WebP, evitar recomprimir arquivos e atingir tamanhos em KB com nitidez.',
       category: 'Otimização',
-      readTime: '5 min de leitura',
+      readTime: '6 min de leitura',
       directAnswer:
         'Comece entre 78% e 85% de qualidade para JPG ou WebP, redimensione fotos acima de 4000 px para a largura real de exibição e confira texturas no comparador Antes/Depois.',
       sections: [
@@ -298,6 +433,7 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'Retorno decrescente entre 95% e 100%',
           paragraphs: [
             'Exportar em 95%–100% costuma dobrar ou triplicar o tamanho em comparação a 82% sem ganho visual perceptível na tela.',
+            'Em 82%, tons de pele, bordas e texturas continuam nítidos economizando mais da metade dos bytes.',
           ],
         },
         {
@@ -305,9 +441,38 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           paragraphs: [
             'Para colocar uma foto 4000×3000 px abaixo de 50 KB, ajustar para ~800×600 px permite manter ~75% de qualidade sem blocos visíveis.',
           ],
+          bullets: [
+            'Evite recomprimir várias vezes um JPG já reduzido; parta sempre do original.',
+            'Confira detalhes finos no controle deslizante Antes/Depois.',
+            'Use WebP quando o destino permitir economia adicional de 25%–35%.',
+          ],
         },
       ],
-      relatedLabels: ['Comprimir para 50 KB', 'Comprimir para 100 KB', 'Redimensionador de imagens'],
+      table: {
+        caption: 'Faixas de qualidade recomendadas',
+        headers: ['Qualidade', 'Resultado visual', 'Economia típica', 'Uso ideal'],
+        rows: [
+          ['88% – 92%', 'Praticamente idêntico ao original', '30% – 45%', 'Portfólios de fotografia'],
+          ['78% – 85%', 'Alta nitidez no dia a dia', '55% – 75%', 'Sites, e-commerce e entregas'],
+          ['68% – 76%', 'Ideal para limites rígidos de KB', '75% – 85%', 'Portais de 50–100 KB e e-mail'],
+        ],
+      },
+      faqsHeading: 'Perguntas sobre qualidade de compressão',
+      faqs: [
+        {
+          q: 'Qual é a melhor porcentagem JPG sem perda visível?',
+          a: 'Entre 78% e 84% as fotos parecem idênticas ao arquivo de 95% na visualização normal em tela.',
+        },
+        {
+          q: 'Salvar um JPG ruim em 100% restaura os detalhes?',
+          a: 'Não. Artefatos com perda são irreversíveis; sempre comprima a partir do arquivo mestre original.',
+        },
+        {
+          q: 'Quando desativar a redução automática de dimensões?',
+          a: 'Desative se um portal exigir exatamente a largura e altura originais em pixels.',
+        },
+      ],
+      relatedLabels: ['Comprimir para 50 KB', 'Comprimir para 100 KB', 'Redimensionador de imagens', 'Calculadora de taxa'],
     },
     'how-to-compress-images-on-devices': {
       title: 'Como comprimir imagens no Windows, Mac, iPhone e Android',
@@ -319,28 +484,57 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         'Apps nativos redimensionam ou ajustam qualidade de modo aproximado, mas não miram um limite exato como 50 KB ou 100 KB. O ImageCompressPlus roda igual no navegador de qualquer aparelho.',
       sections: [
         {
-          heading: 'No Windows e macOS',
+          heading: 'No Windows 10/11 e macOS',
           paragraphs: [
-            'Em vez de estimar manualmente no Fotos ou Preview, digite o limite exato em KB no navegador e obtenha o arquivo pronto na hora.',
+            'Em vez de estimar manualmente no Fotos ou Preview, digite o limite exato em KB no navegador e obtenha o arquivo pronto ou baixe pastas inteiras em ZIP.',
           ],
         },
         {
-          heading: 'No iPhone e Android',
+          heading: 'No iPhone (iOS) e Android',
           paragraphs: [
-            'Selecione fotos direto do Safari ou Chrome sem instalar aplicativos; todo o processamento acontece na memória local do dispositivo.',
+            'Selecione fotos direto do Safari ou Chrome sem instalar aplicativos; inclusive capturas HEIC do iPhone são convertidas no seletor do sistema e processadas localmente.',
+          ],
+          bullets: [
+            'Funciona sem instalação no Windows, Mac, Linux, iOS e Android.',
+            'Documentos e fotos pessoais nunca saem da memória do dispositivo.',
+            'Suporte a metas individuais por arquivo dentro da fila.',
           ],
         },
       ],
-      relatedLabels: ['Compressor em massa', 'Privacidade no navegador'],
+      table: {
+        caption: 'Ferramentas nativas vs. Compressor no navegador',
+        headers: ['Recurso', 'Fotos / Preview', 'ImageCompressPlus'],
+        rows: [
+          ['Meta exata em KB (50 KB / 100 KB)', 'Tentativa e erro manual', 'Busca automática precisa'],
+          ['Pastas e ZIP em lote', 'Limitado', 'ZIP local em um clique'],
+          ['Saída WebP / AVIF', 'Limitada', 'Nativa no navegador'],
+        ],
+      },
+      faqsHeading: 'Dúvidas sobre dispositivos',
+      faqs: [
+        {
+          q: 'Posso comprimir fotos HEIC do iPhone pelo Safari?',
+          a: 'Sim. Ao escolher fotos da galeria no Safari do iOS, o navegador fornece os dados prontos para comprimir em JPG, PNG ou WebP.',
+        },
+        {
+          q: 'Funciona em Chromebook e Linux?',
+          a: 'Sim, qualquer navegador moderno com Canvas e Web Workers executa toda a ferramenta.',
+        },
+        {
+          q: 'Onde os arquivos comprimidos são salvos?',
+          a: 'Diretamente na pasta de Downloads do seu aparelho, sem passar por servidores.',
+        },
+      ],
+      relatedLabels: ['Guia iPhone e Android', 'Guia Windows e Mac', 'Privacidade no navegador'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: 'Como comprimir várias imagens de uma vez (fluxo em lote)',
       metaDescription:
         'Aprenda a comprimir dezenas de arquivos JPG, PNG e WebP no navegador com metas individuais por imagem e exportação ZIP.',
       category: 'Fluxos',
-      readTime: '4 min de leitura',
+      readTime: '5 min de leitura',
       directAnswer:
-        'Arraste várias imagens para o ImageCompressPlus, escolha um limite global ou por arquivo, execute via Web Workers e baixe tudo em um único ZIP local.',
+        'Arraste várias imagens ou uma pasta inteira para o ImageCompressPlus, escolha um limite global ou por arquivo, execute via Web Workers e baixe tudo em um único ZIP local.',
       sections: [
         {
           heading: 'Meta única vs. metas individuais',
@@ -348,26 +542,96 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
             'Combine documentos diferentes na mesma fila — por exemplo, 20 KB para assinatura e 200 KB para comprovante — antes de iniciar o lote.',
           ],
         },
+        {
+          heading: 'Web Workers em segundo plano',
+          paragraphs: [
+            'O sistema processa duas imagens por vez e libera a memória temporária após cada arquivo, mantendo o navegador rápido mesmo em lotes de 20 a 50 fotos.',
+          ],
+          bullets: [
+            'Progresso individual e botão para cancelar a qualquer momento.',
+            'Resumo total de bytes economizados.',
+            'ZIP gerado localmente preservando subpastas.',
+          ],
+        },
       ],
-      relatedLabels: ['Abrir compressor em massa', 'Otimizar fotos de produtos'],
+      table: {
+        caption: 'Estratégias para processamento em lote',
+        headers: ['Cenário', 'Modo indicado', 'Alvo', 'Formato'],
+        rows: [
+          ['Catálogo de loja virtual', 'Otimizar para web', '100–150 KB padrão', 'WebP ou JPG'],
+          ['Editais e portais de visto', 'Tamanho alvo (≤)', 'Alvo individual por arquivo', 'JPG / JPEG'],
+          ['Backup de câmera', 'Controle de qualidade (82%)', 'Sem limite rígido', 'Original'],
+        ],
+      },
+      faqsHeading: 'Perguntas sobre compressão em lote',
+      faqs: [
+        {
+          q: 'Quantas imagens posso comprimir de uma vez?',
+          a: 'Não há limite diário de servidor; os Web Workers processam dezenas de arquivos de até 50 MB de forma estável.',
+        },
+        {
+          q: 'Posso definir tamanhos diferentes na mesma fila?',
+          a: 'Sim, basta clicar em Definir alvo individual em qualquer item da fila.',
+        },
+        {
+          q: 'O pacote ZIP é criado sem upload?',
+          a: 'Sim, 100% montado na memória do navegador.',
+        },
+      ],
+      relatedLabels: ['Abrir compressor em massa', 'Otimizar fotos de produtos', 'Guia para portais'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: 'Como reduzir o tamanho de arquivos PNG e WebP com eficiência',
       metaDescription:
-        'Entenda por que arquivos PNG ficam pesados e como reduzir assets PNG e WebP para sites e aplicativos.',
+        'Entenda por que arquivos PNG ficam pesados e como reduzir assets PNG transparentes e WebP para sites e aplicativos.',
       category: 'Técnico',
-      readTime: '5 min de leitura',
+      readTime: '6 min de leitura',
       directAnswer:
         'Para diminuir PNG mantendo transparência, aplique quantização de paleta e ajuste dimensões excedentes. Para fotos com transparência, converter PNG em WebP reduz 60%–85% do peso.',
       sections: [
         {
-          heading: 'Otimização de PNG sem perda',
+          heading: 'Otimização segura de PNG transparente',
           paragraphs: [
             'Reduzir cores redundantes com dithering sutil diminui o tamanho DEFLATE preservando bordas nítidas em ícones e interfaces.',
           ],
         },
+        {
+          heading: 'Quando manter PNG ou mudar para WebP',
+          paragraphs: [
+            'Mantenha PNG para sistemas legados que exigem `.png`. Adote WebP em sites modernos, WordPress e Shopify para acelerar o LCP.',
+          ],
+          bullets: [
+            'Redimensione capturas acima de 2000 px antes de publicar.',
+            'Para ícones vetoriais, prefira SVG minificado.',
+            'Confira sombras suaves no comparador Antes/Depois.',
+          ],
+        },
       ],
-      relatedLabels: ['Abrir compressor PNG', 'Abrir compressor WebP'],
+      table: {
+        caption: 'Métodos de redução PNG e WebP',
+        headers: ['Técnica', 'Formato', 'Economia típica', 'Transparência'],
+        rows: [
+          ['Otimização de paleta PNG', '.png', '35% – 65%', 'Sim'],
+          ['Redimensionamento PNG', '.png', '40% – 85%', 'Sim'],
+          ['PNG → WebP (80%–84%)', '.webp', '60% – 85%', 'Sim'],
+        ],
+      },
+      faqsHeading: 'Dúvidas sobre PNG e WebP',
+      faqs: [
+        {
+          q: 'Por que o PNG quase não diminui sem otimizar paleta?',
+          a: 'Porque PNG padrão é sem perdas. Ative a otimização de paleta, diminua dimensões ou converta para WebP.',
+        },
+        {
+          q: 'Converter PNG para WebP mantém o fundo transparente?',
+          a: 'Sim, o formato WebP preserva totalmente o canal alfa.',
+        },
+        {
+          q: 'Todos os navegadores modernos abrem WebP?',
+          a: 'Sim: Chrome, Safari, Firefox, Edge, iOS e Android exibem WebP nativamente.',
+        },
+      ],
+      relatedLabels: ['Abrir compressor PNG', 'Abrir compressor WebP', 'Otimizador SVG'],
     },
   },
   fr: {
@@ -444,9 +708,9 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: 'Comment régler la qualité sans dégrader le rendu visuel',
       metaDescription:
-        'Méthode pratique pour choisir le bon pourcentage JPG/WebP et atteindre une taille cible en Ko proprement.',
+        'Méthode pratique pour choisir le bon pourcentage JPG/WebP, éviter les ré-enregistrements et atteindre une taille cible en Ko.',
       category: 'Optimisation',
-      readTime: '5 min de lecture',
+      readTime: '6 min de lecture',
       directAnswer:
         'Démarrez entre 78 % et 85 % en JPG ou WebP, redimensionnez les photos de plus de 4000 px à la largeur affichée et contrôlez les détails au curseur Avant/Après.',
       sections: [
@@ -461,14 +725,43 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           paragraphs: [
             'Passer une photo 4000×3000 px vers ~800×600 px avant encodage à 75 % permet d’atteindre 50 Ko avec une excellente netteté.',
           ],
+          bullets: [
+            'Compressez toujours depuis l’original haute résolution, jamais depuis une miniature déjà compressée.',
+            'Vérifiez les textes et ciels dégradés dans l’aperçu Avant/Après.',
+            'Préférez WebP pour économiser 25 %–35 % supplémentaires sur le web.',
+          ],
         },
       ],
-      relatedLabels: ['Compresser à 50 Ko', 'Compresser à 100 Ko', 'Redimensionneur d’image'],
+      table: {
+        caption: 'Niveaux de qualité recommandés',
+        headers: ['Qualité', 'Rendu visuel', 'Gain estimé', 'Usage recommandé'],
+        rows: [
+          ['88 % – 92 %', 'Quasi identique à l’original', '30 % – 45 %', 'Portfolios photo et impression'],
+          ['78 % – 85 %', 'Netteté optimale (idéal web)', '55 % – 75 %', 'Bannières, boutiques en ligne'],
+          ['68 % – 76 %', 'Léger gain pour limites strictes', '75 % – 85 %', 'Formulaires 50–100 Ko et e-mail'],
+        ],
+      },
+      faqsHeading: 'Questions fréquentes sur la qualité',
+      faqs: [
+        {
+          q: 'Quel pourcentage JPG choisir sans perte visible ?',
+          a: 'Entre 78 % et 84 %, le rendu reste indiscernable du 95 % à taille d’affichage normale tout en divisant le poids par plus de deux.',
+        },
+        {
+          q: 'Ré-exporter un JPG flou à 100 % restaure-t-il les détails ?',
+          a: 'Non. La compression avec perte est irréversible ; partez toujours de la photo source d’origine.',
+        },
+        {
+          q: 'Quand désactiver la mise à l’échelle automatique ?',
+          a: 'Décochez l’option si un site impose exactement une résolution en pixels précise.',
+        },
+      ],
+      relatedLabels: ['Compresser à 50 Ko', 'Compresser à 100 Ko', 'Redimensionneur d’image', 'Calculateur de ratio'],
     },
     'how-to-compress-images-on-devices': {
       title: 'Comment compresser des images sur Windows, Mac, iPhone et Android',
       metaDescription:
-        'Méthodes simples sur ordinateur et smartphone pour réduire la taille des images sans installer de logiciel.',
+        'Méthodes simples sur ordinateur et smartphone pour réduire la taille des images à un poids exact en Ko sans installer de logiciel.',
       category: 'Appareils',
       readTime: '6 min de lecture',
       directAnswer:
@@ -477,47 +770,136 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'Sur Windows, Mac, iOS et Android',
           paragraphs: [
-            'Ouvrez ImageCompressPlus dans Chrome, Edge ou Safari, saisissez votre limite en Ko et téléchargez le résultat traité localement.',
+            'Ouvrez ImageCompressPlus dans Chrome, Edge ou Safari, saisissez votre limite en Ko (ou glissez un dossier complet) et téléchargez le résultat traité localement.',
+            'Sur iPhone Safari, la sélection depuis Photos convertit automatiquement le flux HEIC pour une compression rapide vers JPG, PNG ou WebP.',
+          ],
+          bullets: [
+            'Aucune installation ni création de compte requise.',
+            'Interface identique sur ordinateur et mobile.',
+            'Confidentialité totale en mémoire locale.',
           ],
         },
       ],
-      relatedLabels: ['Compresseur en masse', 'Confidentialité locale'],
+      table: {
+        caption: 'Outils système vs. Compresseur navigateur',
+        headers: ['Critère', 'Photos / Aperçu', 'ImageCompressPlus'],
+        rows: [
+          ['Cible exacte en Ko', 'Réglage manuel approximatif', 'Recherche itérative automatique'],
+          ['Lot et export ZIP', 'Limité', 'ZIP local en un clic'],
+          ['Export WebP / AVIF', 'Variable selon OS', 'Intégré au navigateur'],
+        ],
+      },
+      faqsHeading: 'Questions multi-appareils',
+      faqs: [
+        {
+          q: 'Puis-je compresser des photos HEIC d’iPhone dans Safari ?',
+          a: 'Oui, iOS Safari fournit automatiquement les données image prêtes à être compressées en JPG ou WebP.',
+        },
+        {
+          q: 'L’outil fonctionne-t-il sur Chromebook et Linux ?',
+          a: 'Oui, tout navigateur moderne supportant Canvas et Web Workers exécute le compresseur.',
+        },
+        {
+          q: 'Où sont enregistrées les images compressées ?',
+          a: 'Directement dans votre dossier Téléchargements local via Blob.',
+        },
+      ],
+      relatedLabels: ['Guide iPhone & Android', 'Guide Windows & Mac', 'Confidentialité locale'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: 'Comment compresser plusieurs images en une fois (lot ZIP)',
       metaDescription:
         'Traitez des dizaines de photos JPG, PNG et WebP localement avec cibles en Ko individuelles et export ZIP.',
       category: 'Productivité',
-      readTime: '4 min de lecture',
+      readTime: '5 min de lecture',
       directAnswer:
-        'Déposez plusieurs images dans la file, choisissez une cible globale ou par fichier, lancez les Web Workers puis téléchargez une archive ZIP générée localement.',
+        'Déposez plusieurs images ou un dossier complet dans la file, choisissez une cible globale ou par fichier, lancez les Web Workers puis téléchargez une archive ZIP générée localement.',
       sections: [
         {
           heading: 'Cible commune ou limites par document',
           paragraphs: [
             'Attribuez 20 Ko à une signature et 200 Ko à une pièce justificative au sein du même lot avant compression.',
+            'Le moteur traite deux fichiers en parallèle dans des Web Workers et libère la mémoire immédiatement pour garder le navigateur fluide.',
+          ],
+          bullets: [
+            'Suivi individuel et bouton d’annulation en cours de lot.',
+            'Bilan cumulé des Mo économisés.',
+            'ZIP local préservant l’arborescence des dossiers.',
           ],
         },
       ],
-      relatedLabels: ['Compresseur en masse', 'Optimiser fiches produits'],
+      table: {
+        caption: 'Scénarios de traitement par lot',
+        headers: ['Besoin', 'Mode conseillé', 'Cible', 'Format'],
+        rows: [
+          ['Catalogue e-commerce', 'Optimiser pour le web', '100–150 Ko partagé', 'WebP ou JPG'],
+          ['Dossier administratif', 'Taille cible (≤)', 'Cible par fichier', 'JPG / JPEG'],
+          ['Archivage photo', 'Contrôle qualité (82 %)', 'Sans plafond Ko strict', 'Original'],
+        ],
+      },
+      faqsHeading: 'Questions sur le mode par lot',
+      faqs: [
+        {
+          q: 'Combien d’images puis-je traiter ensemble ?',
+          a: 'Aucune limite serveur : le traitement deux par deux gère facilement des dizaines d’images jusqu’à 50 Mo chacune.',
+        },
+        {
+          q: 'Puis-je fixer une taille différente par photo ?',
+          a: 'Oui, cliquez sur Cible individuelle sur chaque ligne de la file.',
+        },
+        {
+          q: 'Le ZIP est-il créé localement ?',
+          a: 'Oui, l’archive ZIP est générée directement dans la RAM de votre navigateur.',
+        },
+      ],
+      relatedLabels: ['Compresseur en masse', 'Optimiser fiches produits', 'Guide portails'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: 'Comment réduire efficacement le poids des fichiers PNG et WebP',
       metaDescription:
-        'Pourquoi certains PNG restent volumineux et comment alléger vos ressources PNG et WebP pour le web.',
+        'Pourquoi certains PNG restent volumineux et comment alléger vos ressources PNG transparentes et WebP pour le web.',
       category: 'Technique',
-      readTime: '5 min de lecture',
+      readTime: '6 min de lecture',
       directAnswer:
         'Pour alléger un PNG transparent, appliquez une quantification de palette et réduisez les pixels superflus. Pour une photo avec transparence, WebP économise 60 % à 85 %.',
       sections: [
         {
           heading: 'Optimisation PNG sans perte et bascule WebP',
           paragraphs: [
-            'Conservez le PNG pour les portails anciens ou captures très fines ; privilégiez WebP sur tout site web moderne.',
+            'La quantification de palette réduit les couleurs superflues tout en gardant des bords nets. Conservez le PNG pour les portails anciens ou captures très fines ; privilégiez WebP à 78 %–84 % sur tout site web moderne.',
+          ],
+          bullets: [
+            'Ne publiez pas de grandes captures photo en PNG non redimensionné.',
+            'Utilisez SVG pour les logos vectoriels simples.',
+            'Vérifiez les ombres semi-transparentes dans la vue Avant/Après.',
           ],
         },
       ],
-      relatedLabels: ['Compresseur PNG', 'Compresseur WebP'],
+      table: {
+        caption: 'Comparatif des gains PNG et WebP',
+        headers: ['Méthode', 'Format', 'Gain typique', 'Transparence'],
+        rows: [
+          ['Optimisation palette PNG', '.png', '35 % – 65 %', 'Oui'],
+          ['Redimensionnement PNG', '.png', '40 % – 85 %', 'Oui'],
+          ['PNG → WebP (80 %–84 %)', '.webp', '60 % – 85 %', 'Oui'],
+        ],
+      },
+      faqsHeading: 'Questions PNG et WebP',
+      faqs: [
+        {
+          q: 'Pourquoi un PNG reste-t-il lourd sans palette optimisée ?',
+          a: 'Le PNG standard étant sans perte, il garde chaque variation de pixel. Activez la palette PNG, réduisez les dimensions ou convertissez en WebP.',
+        },
+        {
+          q: 'La conversion PNG vers WebP garde-t-elle la transparence ?',
+          a: 'Oui, WebP prend en charge le canal alpha complet.',
+        },
+        {
+          q: 'WebP fonctionne-t-il sur tous les navigateurs récents ?',
+          a: 'Oui : Chrome, Safari, Firefox, Edge, iOS et Android le gèrent nativement.',
+        },
+      ],
+      relatedLabels: ['Compresseur PNG', 'Compresseur WebP', 'Optimiseur SVG'],
     },
   },
   de: {
@@ -587,9 +969,9 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: 'Bildqualität richtig wählen ohne Schärfeverlust',
       metaDescription:
-        'Praxisleitfaden für JPG- und WebP-Qualitätsstufen sowie sauberes Erreichen exakter KB-Grenzen.',
+        'Praxisleitfaden für JPG- und WebP-Qualitätsstufen, Vermeidung von Mehrfachspeicherungen und exakte KB-Grenzen.',
       category: 'Optimierung',
-      readTime: '5 Min. Lesezeit',
+      readTime: '6 Min. Lesezeit',
       directAnswer:
         'Starten Sie bei 78 %–85 % Qualität für JPG oder WebP, skalieren Sie riesige 4000-px-Fotos vorab herunter und prüfen Sie Details im Vorher/Nachher-Vergleich.',
       sections: [
@@ -597,15 +979,51 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'Warum Dimensionen wichtiger sind als Extremkomprimierung',
           paragraphs: [
             'Ein 4000×3000-px-Foto auf 50 KB zu zwingen erzeugt Artefakte. Bei ~800×600 px bleibt die Datei bei ~75 % Qualität gestochen scharf.',
+            'Die Option zur schrittweisen Skalierung greift erst dann, wenn das Qualitätsminimum allein das KB-Limit nicht erreicht.',
+          ],
+        },
+        {
+          heading: 'Mehrfache verlustbehaftete Speicherung vermeiden',
+          paragraphs: [
+            'Komprimieren Sie immer direkt aus dem hochauflösenden Original, da jedes erneute JPG-Speichern leichte Blockartefakte addiert.',
+          ],
+          bullets: [
+            'Prüfen Sie feine Texte und Hauttöne im Vorher/Nachher-Schieberegler.',
+            'Nutzen Sie WebP für 25 %–35 % kleinere Dateien bei Web-Projekten.',
+            'Behalten Sie ein Original-Backup vor dem Überschreiben.',
           ],
         },
       ],
-      relatedLabels: ['Auf 50 KB komprimieren', 'Auf 100 KB komprimieren', 'Bildgröße ändern'],
+      table: {
+        caption: 'Empfohlene Qualitätsstufen nach Einsatzzweck',
+        headers: ['Qualität', 'Visueller Eindruck', 'Ersparnis', 'Einsatzbereich'],
+        rows: [
+          ['88 % – 92 %', 'Nahezu identisch zum Original', '30 % – 45 %', 'Fotoportfolios und Druckvorschau'],
+          ['78 % – 85 %', 'Optimaler Schärfe-Kompromiss', '55 % – 75 %', 'Websites, Shops und E-Mail'],
+          ['68 % – 76 %', 'Schlank für strenge Portale', '75 % – 85 %', '50–100 KB Upload-Formulare'],
+        ],
+      },
+      faqsHeading: 'Häufige Fragen zur Bildqualität',
+      faqs: [
+        {
+          q: 'Welche JPG-Qualität bietet die beste Balance?',
+          a: 'Zwischen 78 % und 84 % wirken Fotos bei normalem Bildschirmabstand praktisch identisch zu 95 %, sparen aber über die Hälfte an Bytes.',
+        },
+        {
+          q: 'Bringt das Hochsetzen auf 100 % verlorene Details zurück?',
+          a: 'Nein, verworfene Daten kehren nicht zurück. Starten Sie stets vom Originalbild.',
+        },
+        {
+          q: 'Wann sollte ich automatische Skalierung deaktivieren?',
+          a: 'Wenn ein Portal exakte Pixelmaße (z. B. 1200×630 px) zwingend vorschreibt.',
+        },
+      ],
+      relatedLabels: ['Auf 50 KB komprimieren', 'Auf 100 KB komprimieren', 'Bildgröße ändern', 'Verhältnis-Rechner'],
     },
     'how-to-compress-images-on-devices': {
       title: 'Bilder auf Windows, Mac, iPhone und Android komprimieren',
       metaDescription:
-        'So verkleinern Sie Bilder auf Desktop und Smartphone – und wann ein Browser-Tool mit KB-Ziel schneller ist.',
+        'So verkleinern Sie Bilder auf Desktop und Smartphone – und wann ein Browser-Tool mit exaktem KB-Ziel schneller ist.',
       category: 'Geräte',
       readTime: '6 Min. Lesezeit',
       directAnswer:
@@ -614,47 +1032,135 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'Desktop und Smartphone ohne Upload',
           paragraphs: [
-            'Wählen Sie Fotos direkt in Chrome, Edge oder Safari aus; die gesamte Berechnung bleibt lokal auf Ihrem Gerät.',
+            'Wählen Sie Fotos direkt in Chrome, Edge oder Safari aus oder ziehen Sie ganze Ordner ins Fenster; die gesamte Berechnung bleibt lokal auf Ihrem Gerät.',
+            'Auf dem iPhone wandelt Safari HEIC-Auswahlen aus der Mediathek automatisch in browserfertige Bilddaten um.',
+          ],
+          bullets: [
+            'Keine App-Installation auf Windows, macOS, Linux, iOS oder Android nötig.',
+            'Sensible Ausweise und Signaturen verlassen nie das eigene Gerät.',
+            'Individuelle KB-Limits pro Datei möglich.',
           ],
         },
       ],
-      relatedLabels: ['Stapel-Kompressor', 'Lokaler Datenschutz'],
+      table: {
+        caption: 'System-Tools vs. Browser-Kompressor',
+        headers: ['Funktion', 'Fotos / Vorschau', 'ImageCompressPlus'],
+        rows: [
+          ['Exaktes KB-Limit', 'Manuelles Schätzen', 'Automatische Zielsuche'],
+          ['Ordner & ZIP-Export', 'Manuell je Datei', 'Lokales ZIP mit einem Klick'],
+          ['WebP & AVIF', 'Eingeschränkt', 'Direkt im Browser'],
+        ],
+      },
+      faqsHeading: 'Fragen zur Nutzung auf Geräten',
+      faqs: [
+        {
+          q: 'Kann ich iPhone-HEIC-Fotos direkt in Safari komprimieren?',
+          a: 'Ja, bei Auswahl über die Fotos-Mediathek liefert Safari die Bilddaten direkt zur KB-Komprimierung.',
+        },
+        {
+          q: 'Funktioniert das Tool auf Chromebook und Linux?',
+          a: 'Ja, jeder aktuelle Browser mit Canvas- und Web-Worker-Unterstützung läuft lokal.',
+        },
+        {
+          q: 'Wo landen die fertigen Dateien?',
+          a: 'Direkt als lokaler Blob-Download in Ihrem Downloads-Ordner.',
+        },
+      ],
+      relatedLabels: ['iPhone & Android Anleitung', 'Windows & Mac Anleitung', 'Lokaler Datenschutz'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: 'Mehrere Bilder gleichzeitig komprimieren (Stapelverarbeitung)',
       metaDescription:
         'Dutzende JPG-, PNG- und WebP-Dateien lokal mit individuellen KB-Zielen komprimieren und als ZIP laden.',
       category: 'Workflows',
-      readTime: '4 Min. Lesezeit',
+      readTime: '5 Min. Lesezeit',
       directAnswer:
-        'Ziehen Sie mehrere Dateien in die Warteschlange, legen Sie ein globales oder individuelles KB-Limit fest und laden Sie alles gesammelt als lokales ZIP herunter.',
+        'Ziehen Sie mehrere Dateien oder einen ganzen Ordner in die Warteschlange, legen Sie ein globales oder individuelles KB-Limit fest und laden Sie alles gesammelt als lokales ZIP herunter.',
       sections: [
         {
           heading: 'Web Worker für flüssige Stapelverarbeitung',
           paragraphs: [
-            'Zwei Dateien laufen parallel im Hintergrund-Worker; temporärer Speicher wird nach jedem Bild sofort freigegeben.',
+            'Zwei Dateien laufen parallel im Hintergrund-Worker; temporärer Speicher wird nach jedem Bild sofort freigegeben, sodass auch große Produktserien stabil bleiben.',
+          ],
+          bullets: [
+            'Einzelnes KB-Ziel pro Zeile für gemischte Bewerbungsunterlagen.',
+            'Gesamtübersicht aller gesparten Megabyte und Prozentwerte.',
+            'ZIP-Archiv lokal ohne Serverübertragung erzeugt.',
           ],
         },
       ],
-      relatedLabels: ['Stapel-Kompressor öffnen', 'Produktbilder optimieren'],
+      table: {
+        caption: 'Stapel-Workflows im Überblick',
+        headers: ['Szenario', 'Modus', 'Ziel', 'Format'],
+        rows: [
+          ['Online-Shop-Produktbilder', 'Für Web optimieren', '100–150 KB einheitlich', 'WebP oder JPG'],
+          ['Bewerbung & Behörden', 'Zielgröße (≤)', 'Individuell je Datei', 'JPG / JPEG'],
+          ['Fotoarchiv verkleinern', 'Qualitätssteuerung (82 %)', 'Ohne festes KB-Limit', 'Original'],
+        ],
+      },
+      faqsHeading: 'Fragen zur Stapelkomprimierung',
+      faqs: [
+        {
+          q: 'Wie viele Bilder kann ich gleichzeitig verarbeiten?',
+          a: 'Ohne Server-Limit laufen Dutzende Dateien bis je 50 MB flüssig über Hintergrund-Worker.',
+        },
+        {
+          q: 'Sind unterschiedliche KB-Grenzen in einer Warteschlange möglich?',
+          a: 'Ja, über Einzelziel setzen an jeder Dateizeile.',
+        },
+        {
+          q: 'Werden Bilder für das ZIP hochgeladen?',
+          a: 'Nein, das ZIP wird komplett im Browser-Arbeitsspeicher erstellt.',
+        },
+      ],
+      relatedLabels: ['Stapel-Kompressor öffnen', 'Produktbilder optimieren', 'Portal-Dokumente'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: 'PNG- und WebP-Dateigrößen effektiv reduzieren',
       metaDescription:
-        'Warum PNG-Dateien oft groß sind und wie Sie PNG- und WebP-Assets für Websites schlank halten.',
+        'Warum PNG-Dateien oft groß sind und wie Sie transparente PNG- und WebP-Assets für Websites schlank halten.',
       category: 'Technik',
-      readTime: '5 Min. Lesezeit',
+      readTime: '6 Min. Lesezeit',
       directAnswer:
         'Reduzieren Sie PNGs über Palettenoptimierung und maßvolle Abmessungen; bei Fotos mit Transparenz spart ein Wechsel zu WebP meist 60 %–85 %.',
       sections: [
         {
           heading: 'Wann PNG behalten, wann WebP wählen?',
           paragraphs: [
-            'Behalten Sie PNG für ältere Upload-Portale; setzen Sie für moderne Websites konsequent auf WebP.',
+            'Palettenquantisierung senkt die DEFLATE-Datenmenge bei Icons und Screenshots ohne Schärfeverlust. Behalten Sie PNG für ältere Upload-Portale; setzen Sie für moderne Websites konsequent auf WebP.',
+          ],
+          bullets: [
+            'Skalieren Sie riesige PNG-Screenshots vor der Veröffentlichung herunter.',
+            'Verwenden Sie SVG für Vektor-Logos.',
+            'Kontrollieren Sie weiche Schatten im Vorher/Nachher-Vergleich.',
           ],
         },
       ],
-      relatedLabels: ['PNG-Kompressor öffnen', 'WebP-Kompressor öffnen'],
+      table: {
+        caption: 'PNG- und WebP-Optimierung im Vergleich',
+        headers: ['Methode', 'Format', 'Typische Ersparnis', 'Transparenz'],
+        rows: [
+          ['PNG-Farbpalette optimieren', '.png', '35 % – 65 %', 'Ja'],
+          ['PNG-Abmessungen skalieren', '.png', '40 % – 85 %', 'Ja'],
+          ['PNG → WebP (80 %–84 %)', '.webp', '60 % – 85 %', 'Ja'],
+        ],
+      },
+      faqsHeading: 'Fragen zu PNG und WebP',
+      faqs: [
+        {
+          q: 'Warum ändert sich die PNG-Größe ohne Palettenoption kaum?',
+          a: 'Standard-PNG arbeitet verlustfrei. Aktivieren Sie die Palettenoptimierung, skalieren Sie Pixel oder wählen Sie WebP.',
+        },
+        {
+          q: 'Bleibt die Transparenz beim Wechsel zu WebP erhalten?',
+          a: 'Ja, WebP unterstützt den vollständigen Alphakanal.',
+        },
+        {
+          q: 'Unterstützen alle modernen Browser WebP?',
+          a: 'Ja, Chrome, Safari, Firefox, Edge, iOS und Android unterstützen WebP nativ.',
+        },
+      ],
+      relatedLabels: ['PNG-Kompressor öffnen', 'WebP-Kompressor öffnen', 'SVG-Optimierer'],
     },
   },
   ja: {
@@ -724,20 +1230,56 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: '画質を損なわない圧縮品質（%）の決め方',
       metaDescription:
-        'JPG・WebPの品質スライダー目安と、ブロックノイズを避けて目標KBへ収める実践テクニックを解説します。',
+        'JPG・WebPの品質スライダー目安と、ブロックノイズや再保存による劣化を避けて目標KBへ収める実践テクニックを解説します。',
       category: '最適化',
-      readTime: '約5分',
+      readTime: '約6分',
       directAnswer:
         'JPGやWebPはまず品質78%〜85%を目安にし、4000px超の写真は表示サイズへ縮小したうえで比較スライダーで細部を確認するのが効果的です。',
       sections: [
         {
+          heading: '95%〜100%の過剰品質を避ける理由',
+          paragraphs: [
+            '品質95%〜100%で書き出すと82%に比べて容量が2〜3倍になりますが、通常の画面表示では視覚差がほとんどありません。',
+          ],
+        },
+        {
           heading: '極端な品質低下より解像度調整が有効な理由',
           paragraphs: [
             '4000×3000pxのまま品質10%で50KBにすると粗が目立ちますが、~800×600pxへ縮小すれば品質75%前後できれいに収まります。',
+            '段階的な解像度縮小をオンにすれば、画質下限に達した場合のみ自然なバランスで縦横ピクセルが調整されます。',
+          ],
+          bullets: [
+            '圧縮済みの低画質JPGを何度も再圧縮せず、必ず元の高解像度データから処理してください。',
+            '文字や肌の質感は圧縮前後比較スライダーで確認できます。',
+            'Web公開用にはJPGより25%〜35%軽いWebP形式がおすすめです。',
           ],
         },
       ],
-      relatedLabels: ['50KBに圧縮', '100KBに圧縮', '画像リサイズツール'],
+      table: {
+        caption: '用途別の推奨品質設定',
+        headers: ['品質設定', '見た目の印象', '容量削減の目安', '適した用途'],
+        rows: [
+          ['88% – 92%', '元画像とほぼ見分けがつかない', '30% – 45%', '写真ポートフォリオ・印刷確認用'],
+          ['78% – 85%', '鮮明さと軽量化の最適バランス', '55% – 75%', 'Webバナー・EC商品・ブログ記事'],
+          ['68% – 76%', '厳しいKB制限向けの軽量設定', '75% – 85%', '50〜100KB制限の各種申請・メール'],
+        ],
+      },
+      faqsHeading: '圧縮品質に関するよくある質問',
+      faqs: [
+        {
+          q: '画質劣化が目立たない最適なJPG品質は何%ですか？',
+          a: '一般的な写真では78%〜84%が通常表示で95%とほぼ変わらない見た目になり、容量を半分以下に抑えられます。',
+        },
+        {
+          q: '荒くなったJPGを品質100%で再保存すれば元に戻りますか？',
+          a: 'いいえ。失われた情報は復元されずファイルサイズだけが増えます。必ず元のマスター画像からやり直してください。',
+        },
+        {
+          q: '自動リサイズをオフにするべき場面は？',
+          a: '提出先が1200×630pxなどピクセル寸法を厳密に指定している場合はオフにしてください。',
+        },
+      ],
+      relatedLabels: ['50KBに圧縮', '100KBに圧縮', '画像リサイズツール', '圧縮率計算ツール'],
     },
     'how-to-compress-images-on-devices': {
       title: 'Windows・Mac・iPhone・Androidで画像を圧縮する方法',
@@ -751,47 +1293,136 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'インストール不要で端末内処理',
           paragraphs: [
-            'Windows、Mac、iPhone（Safari）、Android（Chrome）からそのまま開いてKB値を指定できます。',
+            'Windows、Mac、iPhone（Safari）、Android（Chrome）からそのまま開いてKB値を指定できます。フォルダ丸ごとのドロップにも対応しています。',
+            'iPhoneのSafariで写真ライブラリから選択した場合も、自動的に互換形式として読み込まれ端末内のみで軽量化されます。',
+          ],
+          bullets: [
+            'アプリのインストールやアカウント登録は一切不要です。',
+            '本人確認書類や署名画像も外部サーバーへ送信されません。',
+            'Windows / Mac / Linux / iOS / Androidで同じ使い勝手。',
           ],
         },
       ],
-      relatedLabels: ['一括画像圧縮', 'アップロード不要のプライバシー'],
+      table: {
+        caption: 'OS標準アプリとブラウザ圧縮ツールの比較',
+        headers: ['機能', 'Windowsフォト / Macプレビュー', 'ImageCompressPlus'],
+        rows: [
+          ['正確なKB目標 (50KB / 100KB)', '手動調整で目安確認のみ', '自動反復検索で高精度に一致'],
+          ['フォルダ一括＆ZIP保存', '個別保存が必要', 'ワンクリックでローカルZIP出力'],
+          ['WebP・AVIF書き出し', '環境により制限あり', 'ブラウザ標準で対応'],
+        ],
+      },
+      faqsHeading: 'デバイス利用のよくある質問',
+      faqs: [
+        {
+          q: 'iPhoneのHEIC写真をSafariからそのまま圧縮できますか？',
+          a: 'はい。iOS版Safariの写真選択画面から選ぶと自動的に読み込み可能な画像データとして渡され、JPGやWebPへKB指定圧縮できます。',
+        },
+        {
+          q: 'ChromebookやLinuxでも使えますか？',
+          a: 'はい。CanvasとWeb Workersに対応したモダンブラウザであればすべての機能がローカルで動作します。',
+        },
+        {
+          q: '圧縮後の画像はどこに保存されますか？',
+          a: 'サーバーを経由せず、お使いの端末のダウンロードフォルダへ直接保存されます。',
+        },
+      ],
+      relatedLabels: ['iPhone・Androidガイド', 'Windows・Macガイド', 'アップロード不要のプライバシー'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: '複数画像を一括圧縮してZIP保存する効率的ワークフロー',
       metaDescription:
         'JPG・PNG・WebPをまとめてブラウザ上で軽量化し、画像ごとのKB上限指定やZIP一括保存を行う手順。',
       category: 'ワークフロー',
-      readTime: '約4分',
+      readTime: '約5分',
       directAnswer:
-        '複数ファイルをドロップし、共通目標または個別KBを設定してWeb Workerで並列圧縮し、1つのZIPでローカル保存できます。',
+        '複数ファイルまたはフォルダをドロップし、共通目標または個別KBを設定してWeb Workerで並列圧縮し、1つのZIPでローカル保存できます。',
       sections: [
         {
-          heading: 'メモリ管理と並列処理',
+          heading: '共通目標と個別ファイル設定の使い分け',
           paragraphs: [
+            'ECサイトの商品画像には共通120KBを設定し、申請書類で署名20KB・顔写真50KB・書類200KBと条件が異なる場合は、各行の個別サイズ設定が便利です。',
             'バックグラウンドWeb Workerで2枚ずつ安全に処理し、完了ごとに一時メモリを解放するため大量ファイルでも軽快です。',
+          ],
+          bullets: [
+            'ファイルごとの進捗表示と処理中のキャンセルに対応。',
+            '元の合計サイズ・圧縮後サイズ・削減率を一覧表示。',
+            'フォルダ階層を保ったままローカルでZIP生成。',
           ],
         },
       ],
-      relatedLabels: ['一括圧縮ツールを開く', '商品画像の最適化'],
+      table: {
+        caption: '一括処理のおすすめ設定パターン',
+        headers: ['用途', '推奨モード', 'サイズ目標', '出力形式'],
+        rows: [
+          ['EC・ブログ画像まとめ', 'Web最適化 / 目標サイズ', '共通100〜150KB', 'WebP または JPG'],
+          ['就職・ビザ申請書類', '目標サイズ (以下 ≤)', 'ファイルごとに個別設定', 'JPG / JPEG'],
+          ['カメラ写真の容量整理', '画質指定 (82%)', 'KB上限なし', '元の形式を維持'],
+        ],
+      },
+      faqsHeading: '一括圧縮のよくある質問',
+      faqs: [
+        {
+          q: '一度に何枚まで圧縮できますか？',
+          a: 'サーバー送信制限がないため回数無制限です。1枚最大50MBまで数十枚を安定して処理できます。',
+        },
+        {
+          q: '同じバッチ内で画像ごとに違うKB上限を指定できますか？',
+          a: 'はい。キュー内の各行にある「個別サイズ設定」からファイル単位で変更可能です。',
+        },
+        {
+          q: 'ZIP作成時に画像はアップロードされますか？',
+          a: 'いいえ。ZIPアーカイブもお使いのブラウザのメモリ内で生成されます。',
+        },
+      ],
+      relatedLabels: ['一括圧縮ツールを開く', '商品画像の最適化', 'オンライン申請向けガイド'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: 'PNG・WebPのファイルサイズを効果的に減らすコツ',
       metaDescription:
         'PNGが重くなる原因と、パレット最適化やWebP変換による大幅削減の判断基準を解説します。',
       category: '技術解説',
-      readTime: '約5分',
+      readTime: '約6分',
       directAnswer:
         '透過PNGのまま削減するにはパレット減色とサイズ調整が有効です。透過付き写真の場合はWebP変換で60%〜85%軽量化できます。',
       sections: [
         {
           heading: 'PNG維持とWebP変換の使い分け',
           paragraphs: [
-            'PNG必須の提出先ではPNGを維持し、自社WebサイトやブログではWebPを積極採用してください。',
+            'パレット減色を有効にすると、透明背景を保ったままDEFLATE圧縮効率を高められます。PNG必須の提出先ではPNGを維持し、自社Webサイトやブログでは品質78%〜84%のWebPを積極採用してください。',
+          ],
+          bullets: [
+            '横幅3000px超のスクリーンショットは表示サイズへ縮小する。',
+            'シンプルなロゴアイコンにはSVG最適化が最も軽量。',
+            '減色後は比較スライダーで半透明の影を確認する。',
           ],
         },
       ],
-      relatedLabels: ['PNG圧縮を開く', 'WebP圧縮を開く'],
+      table: {
+        caption: 'PNG・WebP軽量化手法の比較',
+        headers: ['手法', '出力形式', '削減目安', '透過維持'],
+        rows: [
+          ['PNGカラーパレット最適化', '.png', '35% – 65%', 'あり'],
+          ['PNGリサイズ縮小', '.png', '40% – 85%', 'あり'],
+          ['PNG → WebP変換 (80%–84%)', '.webp', '60% – 85%', 'あり'],
+        ],
+      },
+      faqsHeading: 'PNG・WebP圧縮のよくある質問',
+      faqs: [
+        {
+          q: 'PNGを圧縮しても容量があまり減らないのはなぜですか？',
+          a: '通常のPNGは完全可逆形式のため画素を間引けないためです。パレット最適化、リサイズ、またはWebP変換をお試しください。',
+        },
+        {
+          q: 'PNGからWebPに変換すると透過背景は消えますか？',
+          a: 'いいえ。WebPも透過アルファチャンネルに標準対応しています。',
+        },
+        {
+          q: 'WebPは主要なブラウザすべてで表示できますか？',
+          a: 'はい。Chrome、Safari、Firefox、Edge、iOS、Androidすべてでネイティブ対応しています。',
+        },
+      ],
+      relatedLabels: ['PNG圧縮を開く', 'WebP圧縮を開く', 'SVG最適化ツール'],
     },
   },
   'zh-cn': {
@@ -861,74 +1492,192 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: '如何在不破坏清晰度的前提下设置压缩画质',
       metaDescription:
-        '掌握 JPG 与 WebP 最佳画质区间，并结合适度尺寸缩放达成 50KB/100KB 目标。',
+        '掌握 JPG 与 WebP 最佳画质区间，避免重复压缩失真，并结合适度尺寸缩放达成 50KB/100KB 目标。',
       category: '画质优化',
-      readTime: '约 5 分钟',
+      readTime: '约 6 分钟',
       directAnswer:
         '建议 JPG/WebP 优先从 78%–85% 起步，将超过 4000px 的大图按展示宽度缩放，并使用前后对比滑块检查细节。',
       sections: [
         {
           heading: '适度缩尺比极端降画质更清晰',
           paragraphs: [
-            '把 4000×3000px 照片直接降到 10% 画质换取 50KB 会严重马赛克；先缩至 ~800×600px 可保留 ~75% 画质。',
+            '把 4000×3000px 照片直接降到 10% 画质换取 50KB 会严重马赛克；先缩至 ~800×600px 可保留 ~75% 画质，文字和人物轮廓依然清晰。',
+            '开启“逐步缩小像素尺寸”后，引擎仅在画质底线仍无法达标时才温和缩尺。',
+          ],
+          bullets: [
+            '避免将已压缩的低画质 JPG 反复覆盖保存，始终从原图开始压缩。',
+            '用前后对比滑块检查文字边缘、发丝与天空渐变。',
+            '网站用途优先输出 WebP，比 JPG 再小约 25%–35%。',
           ],
         },
       ],
-      relatedLabels: ['压缩到 50KB', '压缩到 100KB', '图片尺寸调整器'],
+      table: {
+        caption: '不同场景推荐画质区间',
+        headers: ['画质范围', '视觉效果', '预计节省', '适用场景'],
+        rows: [
+          ['88% – 92%', '肉眼几乎无法与原图区分', '30% – 45%', '摄影作品集与高精预览'],
+          ['78% – 85%', '清晰度与体积黄金平衡点', '55% – 75%', '网站首图、商品详情与日常分享'],
+          ['68% – 76%', '严苛大小限制下的清晰方案', '75% – 85%', '50–100KB 报名表与邮件附件'],
+        ],
+      },
+      faqsHeading: '压缩画质常见问题',
+      faqs: [
+        {
+          q: 'JPG 设置多少画质最不易察觉失真？',
+          a: '多数照片在 78%–84% 区间下正常浏览几乎等同于 95%，同时体积减少一半以上。',
+        },
+        {
+          q: '把已经模糊的 JPG 再按 100% 导出能恢复清晰度吗？',
+          a: '不能。有损丢弃的信息无法逆转，只会白白增大体积，务必使用原始未压缩照片重新处理。',
+        },
+        {
+          q: '什么时候应该关闭自动缩放尺寸？',
+          a: '若报名门户严格规定像素宽高（如 1200×630px），可取消勾选尺寸缩放。',
+        },
+      ],
+      relatedLabels: ['压缩到 50KB', '压缩到 100KB', '图片尺寸调整器', '压缩率计算器'],
     },
     'how-to-compress-images-on-devices': {
       title: '如何在 Windows、Mac、iPhone 与 Android 上压缩图片',
       metaDescription:
-        '对比各系统自带方法与浏览器目标 KB 压缩器，无需安装软件即可快速达标。',
+        '对比各系统自带方法与浏览器目标 KB 压缩器，无需安装软件即可跨平台本地达标。',
       category: '设备指南',
       readTime: '约 6 分钟',
       directAnswer:
         '系统自带工具通常无法精确控制 50KB 或 100KB 上限；通过浏览器打开 ImageCompressPlus 即可在全平台实现精确本地压缩。',
       sections: [
         {
-          heading: '跨平台本地处理',
+          heading: '跨平台本地处理与文件夹支持',
           paragraphs: [
-            '无论是桌面端 Chrome/Edge 还是手机 Safari/Android 浏览器，所有运算均在本机完成。',
+            '无论是桌面端 Chrome/Edge/Safari 还是手机浏览器，直接输入目标 KB 或拖放整个文件夹即可在本机完成计算，身份证件与个人照片绝不上传云端。',
+            '在 iPhone Safari 中从系统相册挑选 HEIC 照片时，系统会自动提供兼容图像流供即时压缩。',
+          ],
+          bullets: [
+            '无需下载安装桌面软件或手机 App。',
+            'Windows、macOS、Linux、iOS、Android 界面一致。',
+            '隐私数据仅保留在本地浏览器内存中。',
           ],
         },
       ],
-      relatedLabels: ['批量图片压缩器', '纯本地零上传隐私'],
+      table: {
+        caption: '系统自带工具与浏览器精准压缩对比',
+        headers: ['功能', 'Windows 照片 / Mac 预览', 'ImageCompressPlus'],
+        rows: [
+          ['精确目标 KB (50KB / 100KB)', '只能手动估算', '自动迭代精准逼近'],
+          ['文件夹批量与 ZIP 导出', '需逐张保存', '本地一键生成 ZIP'],
+          ['WebP / AVIF 输出', '受系统版本限制', '浏览器原生支持'],
+        ],
+      },
+      faqsHeading: '多设备使用常见问题',
+      faqs: [
+        {
+          q: 'iPhone 拍摄的 HEIC 照片能直接在 Safari 里压缩吗？',
+          a: '可以。在 iOS Safari 选择照片时系统会自动解码传入，随后直接压缩为 JPG、PNG 或 WebP。',
+        },
+        {
+          q: '支持 Chromebook 或 Linux 桌面吗？',
+          a: '支持。所有具备现代 Canvas 与 Web Workers 的桌面或移动浏览器均可运行。',
+        },
+        {
+          q: '压缩后的图片保存在哪里？',
+          a: '通过浏览器本地下载直接保存到您设备的下载目录。',
+        },
+      ],
+      relatedLabels: ['手机端压缩指南', '桌面与文件夹指南', '纯本地零上传隐私'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: '如何一次性批量压缩多张图片并打包 ZIP',
       metaDescription:
         '介绍在浏览器内使用 Web Worker 批量压缩 JPG、PNG 与 WebP 并单独设定目标 KB 的流程。',
       category: '批量工作流',
-      readTime: '约 4 分钟',
+      readTime: '约 5 分钟',
       directAnswer:
-        '将多张图片拖入工作台，设定统一目标或每张单独目标 KB，后台 Web Worker 并发处理后一键下载本地 ZIP。',
+        '将多张图片或整个文件夹拖入工作台，设定统一目标或每张单独目标 KB，后台 Web Worker 并发处理后一键下载保留目录结构的本地 ZIP。',
       sections: [
         {
-          heading: '后台并发与内存释放',
+          heading: '后台并发、单图目标与内存释放',
           paragraphs: [
-            '每次并发处理 2 张并及时释放临时位图内存，确保几十张高像素照片也能流畅完成。',
+            '同一队列内既可统一设为 120KB，也能为签名设 20KB、证件照设 50KB、扫描件设 200KB。每次并发处理 2 张并及时释放临时位图内存，确保几十张高像素照片也能流畅完成。',
+          ],
+          bullets: [
+            '每张图片独立显示进度条，支持中途随时取消。',
+            '汇总展示原始总大小、压缩后总大小与节省百分比。',
+            '纯浏览器端生成 ZIP，不经过任何远程服务器。',
           ],
         },
       ],
-      relatedLabels: ['打开批量压缩器', '优化商品图片'],
+      table: {
+        caption: '常见批量场景建议设置',
+        headers: ['使用场景', '推荐模式', '目标策略', '输出格式'],
+        rows: [
+          ['电商商品主图优化', '网站优化 / 目标大小', '统一 100–150KB', 'WebP 或 JPG'],
+          ['考试签证报名资料', '目标大小 (≤ 上限)', '逐张自定义 KB', 'JPG / JPEG'],
+          ['相机相册瘦身备份', '画质调节 (82%)', '不强制限死 KB', '保持原格式'],
+        ],
+      },
+      faqsHeading: '批量压缩常见问题',
+      faqs: [
+        {
+          q: '一次最多能压缩多少张图片？',
+          a: '没有服务器次数限制，双线程 Web Worker 可稳定处理数十张单图不超过 50MB 的照片。',
+        },
+        {
+          q: '同一批次里每张图可以设置不同 KB 目标吗？',
+          a: '可以，点击队列中任意图片行的“单独设置大小”即可覆盖全局设置。',
+        },
+        {
+          q: '打包 ZIP 会上传图片吗？',
+          a: '不会，ZIP 文件完全在您本地浏览器内存中生成。',
+        },
+      ],
+      relatedLabels: ['打开批量压缩器', '优化商品图片', '在线报名证件指南'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: '如何高效减小 PNG 与 WebP 图片体积',
       metaDescription:
         '解析 PNG 文件体积偏大的原因，以及调色板量化和 WebP 转换的最佳实践。',
       category: '技术进阶',
-      readTime: '约 5 分钟',
+      readTime: '约 6 分钟',
       directAnswer:
         '需保留 PNG 透明背景时可启用受控调色板量化并缩小多余分辨率；若无格式限制，转成 WebP 可额外缩减 60%–85%。',
       sections: [
         {
           heading: '保留 PNG 还是切换 WebP？',
           paragraphs: [
-            '仅在老旧上传门户拒收 WebP 时保留 PNG；网站发布统一推荐使用 WebP。',
+            '启用 PNG 调色板优化可在保留透明通道的同时大幅降低 DEFLATE 体积。仅在老旧上传门户拒收 WebP 时保留 PNG；网站发布统一推荐使用 78%–84% 画质的 WebP 以提升 Core Web Vitals。',
+          ],
+          bullets: [
+            '网页展示前先将 3000px 以上截图缩小到实际尺寸。',
+            '简单矢量徽标优先采用 SVG 压缩。',
+            '压缩后使用对比滑块检查半透明阴影是否平滑。',
           ],
         },
       ],
-      relatedLabels: ['打开 PNG 压缩器', '打开 WebP 压缩器'],
+      table: {
+        caption: 'PNG 与 WebP 减重方案对比',
+        headers: ['优化方案', '输出格式', '典型缩减', '保留透明背景'],
+        rows: [
+          ['PNG 调色板量化', '.png', '35% – 65%', '是'],
+          ['PNG 缩减分辨率', '.png', '40% – 85%', '是'],
+          ['PNG 转 WebP (80%–84%)', '.webp', '60% – 85%', '是'],
+        ],
+      },
+      faqsHeading: 'PNG 与 WebP 常见问题',
+      faqs: [
+        {
+          q: '为什么标准 PNG 压缩后体积几乎不变？',
+          a: '因为标准 PNG 属于无损存储，不会丢弃相机噪点或渐变细节。建议勾选调色板优化、缩小尺寸或转为 WebP。',
+        },
+        {
+          q: 'PNG 转为 WebP 会丢失透明背景吗？',
+          a: '不会，WebP 同样原生支持完整的 Alpha 透明通道。',
+        },
+        {
+          q: '所有主流浏览器都支持 WebP 吗？',
+          a: '是的，Chrome、Safari、Firefox、Edge 及手机系统均原生支持 WebP。',
+        },
+      ],
+      relatedLabels: ['打开 PNG 压缩器', '打开 WebP 压缩器', 'SVG 压缩优化器'],
     },
   },
   hi: {
@@ -998,9 +1747,9 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: 'बिना क्वालिटी खराब किए सही इमेज क्वालिटी कैसे चुनें',
       metaDescription:
-        'JPG और WebP क्वालिटी प्रतिशत चुनने और 50KB/100KB लक्ष्य साफ-सुथरे ढंग से पाने की गाइड।',
+        'JPG और WebP क्वालिटी प्रतिशत चुनने, बार-बार सेव से बचने और 50KB/100KB लक्ष्य साफ-सुथरे ढंग से पाने की गाइड।',
       category: 'ऑप्टिमाइज़ेशन',
-      readTime: '5 मिनट पठन',
+      readTime: '6 मिनट पठन',
       directAnswer:
         'JPG या WebP के लिए 78%–85% से शुरुआत करें, बड़ी 4000px फ़ोटो को ज़रूरत के अनुसार रीसाइज़ करें और Before/After स्लाइडर से जांचें।',
       sections: [
@@ -1008,10 +1757,40 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'बहुत कम क्वालिटी की बजाय डाइमेंशन स्केलिंग क्यों बेहतर है',
           paragraphs: [
             '4000×3000px को 10% पर 50KB करने से ब्लॉक दिखते हैं; ~800×600px पर 75% क्वालिटी साफ़ दिखती है।',
+            'जब 95%–100% से घटकर 82% क्वालिटी चुनते हैं तो सामान्य स्क्रीन पर अंतर दिखे बिना फ़ाइल साइज आधा हो जाता है।',
+          ],
+          bullets: [
+            'पहले से कम साइज वाले JPG को बार-बार री-कम्प्रेस न करें; हमेशा मूल फ़ोटो से शुरू करें।',
+            'Before/After स्लाइडर में टेक्स्ट और चेहरे की स्पष्टता जांचें।',
+            'वेबसाइट्स के लिए WebP फ़ॉर्मेट 25%–35% अतिरिक्त बचत देता है।',
           ],
         },
       ],
-      relatedLabels: ['50 KB में बदलें', '100 KB में बदलें', 'इमेज रीसाइज़र'],
+      table: {
+        caption: 'उपयोग के अनुसार सही क्वालिटी स्तर',
+        headers: ['क्वालिटी स्तर', 'दृश्य परिणाम', 'अनुमानित बचत', 'सर्वोत्तम उपयोग'],
+        rows: [
+          ['88% – 92%', 'मूल फ़ोटो जैसा साफ़', '30% – 45%', 'फ़ोटोग्राफी पोर्टफोलियो'],
+          ['78% – 85%', 'संतुलित और स्पष्ट (सर्वोत्तम)', '55% – 75%', 'वेब बैनर, ब्लॉग और ई-कॉमर्स'],
+          ['68% – 76%', 'सख्त KB सीमा के लिए हल्का', '75% – 85%', '50–100KB पोर्टल और ईमेल'],
+        ],
+      },
+      faqsHeading: 'क्वालिटी सेटिंग्स से जुड़े प्रश्न',
+      faqs: [
+        {
+          q: 'बिना क्वालिटी खोए सबसे सही JPG क्वालिटी प्रतिशत क्या है?',
+          a: 'अधिकांश फ़ोटो के लिए 78% से 84% क्वालिटी स्क्रीन पर 95% जैसी ही दिखती है और आकार 50% से अधिक घटा देती है।',
+        },
+        {
+          q: 'क्या धुंधले JPG को 100% पर फिर से सेव करने से स्पष्टता वापस आती है?',
+          a: 'नहीं, लॉसी कम्प्रेशन में हटा डेटा वापस नहीं आता। हमेशा मूल फ़ोटो से दोबारा कम्प्रेस करें।',
+        },
+        {
+          q: 'ऑटोमैटिक डाइमेंशन स्केलिंग कब बंद करनी चाहिए?',
+          a: 'जब किसी फॉर्म को निश्चित पिक्सल चौड़ाई व ऊंचाई (जैसे 1200×630px) चाहिए हो।',
+        },
+      ],
+      relatedLabels: ['50 KB में बदलें', '100 KB में बदलें', 'इमेज रीसाइज़र', 'रेशियो कैलकुलेटर'],
     },
     'how-to-compress-images-on-devices': {
       title: 'Windows, Mac, iPhone और Android पर इमेज कैसे कम्प्रेस करें',
@@ -1025,47 +1804,135 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'सभी डिवाइस पर बिना अपलोड के',
           paragraphs: [
-            'Chrome, Edge या Safari में फाइल चुनें—सारी प्रोसेसिंग आपके डिवाइस के अंदर ही होती है।',
+            'Windows, Mac, iPhone (Safari) या Android Chrome में फाइल या पूरा फ़ोल्डर चुनें—सारी प्रोसेसिंग आपके डिवाइस के अंदर ही होती है।',
+            'iPhone Safari में फोटो लाइब्रेरी से चुनने पर HEIC इमेज भी अपने-आप JPG/WebP कम्प्रेशन के लिए तैयार हो जाती हैं।',
+          ],
+          bullets: [
+            'किसी अलग ऐप या सॉफ्टवेयर इंस्टॉलेशन की आवश्यकता नहीं।',
+            'आईडी, पासपोर्ट और हस्ताक्षर डिवाइस से बाहर नहीं जाते।',
+            'हर ऑपरेटिंग सिस्टम पर एक जैसा आसान इंटरफ़ेस।',
           ],
         },
       ],
-      relatedLabels: ['बल्क इमेज कम्प्रेसर', 'ब्राउज़र प्राइवेसी आर्किटेक्चर'],
+      table: {
+        caption: 'सिस्टम ऐप्स बनाम ब्राउज़र कम्प्रेसर',
+        headers: ['सुविधा', 'Windows Photos / Mac Preview', 'ImageCompressPlus'],
+        rows: [
+          ['सटीक KB लक्ष्य (50KB / 100KB)', 'मैनुअल अनुमान', 'ऑटोमैटिक सटीक खोज'],
+          ['फ़ोल्डर और ZIP डाउनलोड', 'सीमित', 'एक क्लिक में लोकल ZIP'],
+          ['WebP / AVIF सपोर्ट', 'सीमित', 'ब्राउज़र में इनबिल्ट'],
+        ],
+      },
+      faqsHeading: 'डिवाइस से जुड़े सामान्य प्रश्न',
+      faqs: [
+        {
+          q: 'क्या मैं iPhone की HEIC फ़ोटो Safari में सीधे कम्प्रेस कर सकता हूँ?',
+          a: 'हाँ, iOS Safari में गैलरी से चुनने पर इमेज डेटा सीधे JPG या WebP में कम्प्रेस होने के लिए उपलब्ध हो जाता है।',
+        },
+        {
+          q: 'क्या यह Chromebook और Linux पर चलता है?',
+          a: 'हाँ, आधुनिक Canvas और Web Workers सपोर्ट वाले हर ब्राउज़र पर यह लोकल चलता है।',
+        },
+        {
+          q: 'कम्प्रेस्ड फ़ाइलें कहाँ सेव होती हैं?',
+          a: 'सीधे आपके डिवाइस के Downloads फ़ोल्डर में।',
+        },
+      ],
+      relatedLabels: ['मोबाइल कम्प्रेशन गाइड', 'डेस्कटॉप व फ़ोल्डर गाइड', 'ब्राउज़र प्राइवेसी आर्किटेक्चर'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: 'एक साथ कई इमेज कैसे कम्प्रेस करें (बैच वर्कफ़्लो)',
       metaDescription:
         'एक ही समय में कई JPG, PNG और WebP फ़ाइलें स्थानीय रूप से कम्प्रेस कर एक ZIP में डाउनलोड करें।',
       category: 'वर्कफ़्लो',
-      readTime: '4 मिनट पठन',
+      readTime: '5 मिनट पठन',
       directAnswer:
-        'एक साथ कई फ़ाइलें ड्रॉप करें, एक साझा या अलग-अलग KB लक्ष्य चुनें और बैकग्राउंड Web Workers से प्रोसेस कर लोकल ZIP डाउनलोड करें।',
+        'एक साथ कई फ़ाइलें या पूरा फ़ोल्डर ड्रॉप करें, एक साझा या अलग-अलग KB लक्ष्य चुनें और बैकग्राउंड Web Workers से प्रोसेस कर लोकल ZIP डाउनलोड करें।',
       sections: [
         {
-          heading: 'मिश्रित दस्तावेज़ों के लिए अलग KB लक्ष्य',
+          heading: 'मिश्रित दस्तावेज़ों के लिए अलग KB लक्ष्य और Web Workers',
           paragraphs: [
-            'एक ही बैच में हस्ताक्षर के लिए 20KB और फ़ोटो के लिए 50KB तय करके समय बचाएँ।',
+            'एक ही बैच में हस्ताक्षर के लिए 20KB, पासपोर्ट फ़ोटो के लिए 50KB और दस्तावेज़ के लिए 200KB तय करके समय बचाएँ। बैकग्राउंड Web Workers एक बार में दो इमेज प्रोसेस कर तुरंत मेमोरी मुक्त करते हैं।',
+          ],
+          bullets: [
+            'प्रत्येक फ़ाइल की लाइव प्रगति और बीच में रद्द करने की सुविधा।',
+            'कुल मूल साइज और बचत का स्पष्ट सारांश।',
+            'फ़ोल्डर संरचना सुरक्षित रखते हुए लोकल ZIP निर्माण।',
           ],
         },
       ],
-      relatedLabels: ['बल्क कम्प्रेसर खोलें', 'प्रोडक्ट फ़ोटो ऑप्टिमाइज़ करें'],
+      table: {
+        caption: 'बैच कम्प्रेशन के प्रमुख विकल्प',
+        headers: ['उपयोग स्थिति', 'सुझाया गया मोड', 'टारगेट नीति', 'फ़ॉर्मेट'],
+        rows: [
+          ['ऑनलाइन स्टोर उत्पाद फ़ोटो', 'वेब ऑप्टिमाइज़ेशन', 'साझा 100–150 KB', 'WebP या JPG'],
+          ['नौकरी या वीज़ा आवेदन', 'टारगेट साइज (≤)', 'प्रत्येक फ़ाइल हेतु अलग KB', 'JPG / JPEG'],
+          ['कैमरा फ़ोटो बैकअप', 'क्वालिटी कंट्रोल (82%)', 'बिना कठोर KB सीमा', 'मूल फ़ॉर्मेट'],
+        ],
+      },
+      faqsHeading: 'बैच कम्प्रेशन के प्रश्न',
+      faqs: [
+        {
+          q: 'मैं एक साथ कितनी इमेज कम्प्रेस कर सकता हूँ?',
+          a: 'कोई सर्वर अपलोड सीमा नहीं है; 50 MB तक की दर्जनों फ़ाइलें आसानी से प्रोसेस होती हैं।',
+        },
+        {
+          q: 'क्या हर इमेज का अलग KB टारगेट रखा जा सकता है?',
+          a: 'हाँ, कतार में किसी भी फ़ाइल के आगे अलग टारगेट सेट करें चुनें।',
+        },
+        {
+          q: 'क्या ZIP बनाने के लिए फ़ोटो अपलोड होती हैं?',
+          a: 'नहीं, ZIP फ़ाइल पूरी तरह आपके ब्राउज़र की मेमोरी में तैयार होती है।',
+        },
+      ],
+      relatedLabels: ['बल्क कम्प्रेसर खोलें', 'प्रोडक्ट फ़ोटो ऑप्टिमाइज़ करें', 'ऑनलाइन आवेदन गाइड'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: 'PNG और WebP फ़ाइल साइज को प्रभावी ढंग से कैसे कम करें',
       metaDescription:
-        'PNG फ़ाइलें बड़ी क्यों रहती हैं और वेब के लिए PNG व WebP को हल्का करने के व्यावहारिक तरीके।',
+        'PNG फ़ाइलें बड़ी क्यों रहती हैं और वेब के लिए पारदर्शी PNG व WebP को हल्का करने के व्यावहारिक तरीके।',
       category: 'तकनीकी',
-      readTime: '5 मिनट पठन',
+      readTime: '6 मिनट पठन',
       directAnswer:
         'पारदर्शी PNG को हल्का करने के लिए पैलेट ऑप्टिमाइज़ेशन और डाइमेंशन नियंत्रण उपयोग करें; फ़ोटो ग्राफिक्स के लिए WebP 60%–85% जगह बचाता है।',
       sections: [
         {
           heading: 'PNG रखें या WebP अपनाएं?',
           paragraphs: [
-            'यदि कोई पोर्टल केवल PNG स्वीकार करता है तो PNG रखें; आधुनिक वेबसाइट्स के लिए WebP चुनें।',
+            'पैलेट ऑप्टिमाइज़ेशन पारदर्शी किनारों को सुरक्षित रखते हुए DEFLATE आकार घटाता है। यदि कोई पोर्टल केवल PNG स्वीकार करता है तो PNG रखें; आधुनिक वेबसाइट्स व Core Web Vitals के लिए 78%–84% WebP चुनें।',
+          ],
+          bullets: [
+            'वेब पेज के लिए 3000px के बड़े स्क्रीनशॉट पहले रीसाइज़ करें।',
+            'साधारण वेक्टर लोगो के लिए SVG सबसे हल्का रहता है।',
+            'Before/After व्यूअर में पारदर्शी परछाइयों की जांच करें।',
           ],
         },
       ],
-      relatedLabels: ['PNG कम्प्रेसर खोलें', 'WebP कम्प्रेसर खोलें'],
+      table: {
+        caption: 'PNG व WebP ऑप्टिमाइज़ेशन तुलना',
+        headers: ['तरीका', 'आउटपुट', 'औसत बचत', 'पारदर्शिता'],
+        rows: [
+          ['PNG कलर पैलेट ऑप्टिमाइज़', '.png', '35% – 65%', 'हाँ'],
+          ['PNG डाइमेंशन रीसाइज़', '.png', '40% – 85%', 'हाँ'],
+          ['PNG → WebP (80%–84%)', '.webp', '60% – 85%', 'हाँ'],
+        ],
+      },
+      faqsHeading: 'PNG और WebP से जुड़े प्रश्न',
+      faqs: [
+        {
+          q: 'बिना पैलेट विकल्प के PNG का साइज कम क्यों नहीं होता?',
+          a: 'स्टैंडर्ड PNG लॉसलैस होने से हर पिक्सल बचाता है। पैलेट ऑप्टिमाइज़ेशन ऑन करें, आकार घटाएं या WebP चुनें।',
+        },
+        {
+          q: 'क्या PNG से WebP बदलने पर ट्रांसपेरेंसी हट जाती है?',
+          a: 'नहीं, WebP पूर्ण अल्फा पारदर्शिता को सपोर्ट करता है।',
+        },
+        {
+          q: 'क्या सभी आधुनिक ब्राउज़र WebP चलाते हैं?',
+          a: 'हाँ, Chrome, Safari, Firefox, Edge, iOS और Android में WebP पूरी तरह समर्थित है।',
+        },
+      ],
+      relatedLabels: ['PNG कम्प्रेसर खोलें', 'WebP कम्प्रेसर खोलें', 'SVG ऑप्टिमाइज़र'],
     },
   },
   ar: {
@@ -1135,9 +2002,9 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: 'كيف تختار نسبة الجودة دون تشويه تفاصيل الصورة',
       metaDescription:
-        'دليل عملي لاختيار نسب جودة JPG وWebP والوصول إلى أحجام محددة بالكيلوبايت بوضوح ممتاز.',
+        'دليل عملي لاختيار نسب جودة JPG وWebP وتجنب إعادة الحفظ المتكرر والوصول إلى أحجام محددة بالكيلوبايت بوضوح ممتاز.',
       category: 'التحسين',
-      readTime: '5 دقائق للقراءة',
+      readTime: '6 دقائق للقراءة',
       directAnswer:
         'ابدأ بجودة 78% إلى 85% لملفات JPG أو WebP، وقلّص الصور الكبيرة فوق 4000 بكسل إلى عرض التصميم الفعلي ثم تحقق عبر شريط المقارنة.',
       sections: [
@@ -1145,10 +2012,40 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'لماذا يتفوق تقليص الأبعاد على خفض الجودة المفرط',
           paragraphs: [
             'ضغط صورة 4000×3000 بكسل إلى 50 كيلوبايت عند جودة 10% يسبب مربعات واضحة؛ بينما تصغيرها إلى ~800×600 يحافظ على جودة 75% بنقاء ممتاز.',
+            'تفعيل تقليص الأبعاد التدريجي يحمي الوضوح عند التقديم للبوابات ذات الحدود الضيقة.',
+          ],
+          bullets: [
+            'ابدأ دائمًا من النسخة الأصلية عالية الدقة وتجنب إعادة ضغط صورة مضغوطة مسبقًا.',
+            'تحقق من النصوص والخطوط الدقيقة عبر شريط المقارنة قبل وبعد.',
+            'اختر صيغة WebP لمواقع الويب لتوفير 25%–35% إضافية مقارنة بـ JPG.',
           ],
         },
       ],
-      relatedLabels: ['ضغط إلى 50 كيلوبايت', 'ضغط إلى 100 كيلوبايت', 'أداة تغيير الأبعاد'],
+      table: {
+        caption: 'مستويات الجودة الموصى بها حسب الاستخدام',
+        headers: ['نسبة الجودة', 'النتيجة البصرية', 'التوفير المتوقع', 'أفضل استخدام'],
+        rows: [
+          ['88% – 92%', 'مطابقة تقريبًا للأصل', '30% – 45%', 'معارض التصوير والمعاينة الدقيقة'],
+          ['78% – 85%', 'توازن مثالي للوضوح والحجم', '55% – 75%', 'المواقع والمتاجر والمدونات'],
+          ['68% – 76%', 'مثالي للحدود الصارمة بالكيلوبايت', '75% – 85%', 'بوابات 50–100 كيلوبايت والبريد'],
+        ],
+      },
+      faqsHeading: 'أسئلة شائعة حول جودة الضغط',
+      faqs: [
+        {
+          q: 'ما هي أفضل نسبة جودة JPG دون فقدان ملحوظ؟',
+          a: 'النسبة بين 78% و84% تبدو مطابقة تقريبًا لجودة 95% عند العرض الطبيعي مع تقليص الحجم لأكثر من النصف.',
+        },
+        {
+          q: 'هل إعادة حفظ صورة مشوشة بجودة 100% يستعيد التفاصيل؟',
+          a: 'لا، البيانات المفقودة في الضغط بفقدان لا تعود؛ ابدأ دائمًا من الصورة الأصلية.',
+        },
+        {
+          q: 'متى أوقف تقليص الأبعاد التلقائي؟',
+          a: 'أوقفه إذا اشترطت البوابة أبعادًا محددة بالبكسل مثل 1200×630.',
+        },
+      ],
+      relatedLabels: ['ضغط إلى 50 كيلوبايت', 'ضغط إلى 100 كيلوبايت', 'أداة تغيير الأبعاد', 'حاسبة نسبة الضغط'],
     },
     'how-to-compress-images-on-devices': {
       title: 'كيفية ضغط الصور على Windows وMac وiPhone وAndroid',
@@ -1162,47 +2059,135 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'عمل موحد دون رفع ملفات',
           paragraphs: [
-            'افتح الأداة في Chrome أو Edge أو Safari وأدخل الحجم المطلوب بالكيلوبايت مباشرة.',
+            'افتح الأداة في Chrome أو Edge أو Safari وأدخل الحجم المطلوب بالكيلوبايت مباشرة أو أسقط مجلدًا كاملاً.',
+            'على iPhone عبر Safari، تمرر الصور المختارة (بما فيها HEIC) تلقائيًا للضغط المحلي فورًا.',
+          ],
+          bullets: [
+            'دون تثبيت تطبيقات أو تسجيل حساب.',
+            'تبقى المستندات الرسمية والهويات داخل ذاكرة جهازك فقط.',
+            'واجهة موحدة عبر Windows وMac وLinux وiOS وAndroid.',
           ],
         },
       ],
-      relatedLabels: ['الضغط الجماعي', 'خصوصية المعالجة المحلية'],
+      table: {
+        caption: 'تطبيقات النظام مقابل ضاغط المتصفح',
+        headers: ['الميزة', 'أدوات النظام المدمجة', 'ImageCompressPlus'],
+        rows: [
+          ['استهداف كيلوبايت دقيق', 'تقدير يدوي تقريبي', 'بحث تلقائي دقيق'],
+          ['ضغط المجلدات وتصدير ZIP', 'محدود', 'ملف ZIP محلي بنقرة واحدة'],
+          ['دعم WebP وAVIF', 'متفاوت', 'مدمج بالمتصفح'],
+        ],
+      },
+      faqsHeading: 'أسئلة الأجهزة والأنظمة',
+      faqs: [
+        {
+          q: 'هل يمكنني ضغط صور HEIC على iPhone من Safari؟',
+          a: 'نعم، عند اختيار الصور من مكتبة الصور في Safari يوفر النظام البيانات جاهزة للضغط إلى JPG أو WebP.',
+        },
+        {
+          q: 'هل تعمل الأداة على Chromebook وLinux؟',
+          a: 'نعم، تعمل على أي متصفح حديث يدعم Canvas وWeb Workers.',
+        },
+        {
+          q: 'أين تُحفظ الملفات المضغوطة؟',
+          a: 'مباشرة في مجلد التنزيلات على جهازك دون مرور بأي خادم.',
+        },
+      ],
+      relatedLabels: ['دليل الجوال iPhone وAndroid', 'دليل سطح المكتب', 'خصوصية المعالجة المحلية'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: 'كيفية ضغط عدة صور دفعة واحدة وتنزيلها في ملف ZIP',
       metaDescription:
         'تعلّم ضغط عشرات صور JPG وPNG وWebP محلياً في المتصفح مع أهداف مستقلة لكل ملف.',
       category: 'سير العمل',
-      readTime: '4 دقائق للقراءة',
+      readTime: '5 دقائق للقراءة',
       directAnswer:
-        'أسقط عدة صور في قائمة الانتظار، وحدد هدفاً موحداً أو مخصصاً لكل ملف، ثم نزّل جميع النتائج في أرشيف ZIP محلي.',
+        'أسقط عدة صور أو مجلدًا كاملاً في قائمة الانتظار، وحدد هدفاً موحداً أو مخصصاً لكل ملف، ثم نزّل جميع النتائج في أرشيف ZIP محلي.',
       sections: [
         {
-          heading: 'استقرار الذاكرة مع Web Workers',
+          heading: 'استقرار الذاكرة والأهداف الفردية مع Web Workers',
           paragraphs: [
-            'تعالج الأداة صورتين بالتوازي في الخلفية وتُفرغ الذاكرة المؤقتة فور انتهاء كل ملف.',
+            'يمكنك تعيين 20 كيلوبايت للتوقيع و50 كيلوبايت للصورة الشخصية ضمن نفس الدفعة. تعالج الأداة صورتين بالتوازي في الخلفية وتُفرغ الذاكرة المؤقتة فور انتهاء كل ملف.',
+          ],
+          bullets: [
+            'شريط تقدم لكل صورة مع إمكانية الإلغاء في أي لحظة.',
+            'ملخص شامل للحجم الأصلي والنهائي ونسبة التوفير.',
+            'بناء أرشيف ZIP محلي يحافظ على أسماء المجلدات الفرعية.',
           ],
         },
       ],
-      relatedLabels: ['فتح الضغط الجماعي', 'تحسين صور المنتجات'],
+      table: {
+        caption: 'خيارات سير العمل الجماعي',
+        headers: ['السيناريو', 'الوضع الأنسب', 'سياسة الحجم', 'الصيغة'],
+        rows: [
+          ['متجر إلكتروني', 'تحسين للويب', '100–150 كيلوبايت موحد', 'WebP أو JPG'],
+          ['بوابات التوظيف والتأشيرات', 'الحجم المستهدف (≤)', 'هدف مخصص لكل ملف', 'JPG / JPEG'],
+          ['تنظيم أرشيف الكاميرا', 'التحكم بالجودة (82%)', 'دون حد كيلوبايت صارم', 'الأصلية'],
+        ],
+      },
+      faqsHeading: 'أسئلة الضغط الجماعي',
+      faqs: [
+        {
+          q: 'كم صورة يمكنني ضغطها معًا؟',
+          a: 'لا توجد قيود رفع يومية؛ يعالج المتصفح عشرات الصور حتى 50 ميجابايت لكل صورة بسلاسة.',
+        },
+        {
+          q: 'هل يمكن تحديد حجم مختلف لكل صورة؟',
+          a: 'نعم، اضغط على تحديد هدف فردي بجانب أي صورة في القائمة.',
+        },
+        {
+          q: 'هل يتطلب إنشاء ZIP رفع الصور؟',
+          a: 'لا، يتم تجميع ملف ZIP بالكامل داخل ذاكرة متصفحك.',
+        },
+      ],
+      relatedLabels: ['فتح الضغط الجماعي', 'تحسين صور المنتجات', 'دليل بوابات التقديم'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: 'كيفية تقليل حجم ملفات PNG وWebP بفعالية',
       metaDescription:
-        'لماذا تبقى ملفات PNG كبيرة وكيف تقلص ملفات PNG وWebP للمواقع والتطبيقات.',
+        'لماذا تبقى ملفات PNG كبيرة وكيف تقلص ملفات PNG الشفافة وWebP للمواقع والتطبيقات.',
       category: 'تقني',
-      readTime: '5 دقائق للقراءة',
+      readTime: '6 دقائق للقراءة',
       directAnswer:
         'لتقليص PNG مع إبقاء الشفافية، فعّل تحسين لوحة الألوان وقلص الأبعاد الزائدة. أما للصور الفوتوغرافية الشفافة، فيوفر التحويل إلى WebP نحو 60%–85%.',
       sections: [
         {
           heading: 'متى تبقي PNG ومتى تختار WebP',
           paragraphs: [
-            'أبقِ PNG للبوابات القديمة التي ترفض WebP، واستخدم WebP في جميع المواقع الحديثة.',
+            'يقلل تحسين لوحة الألوان عدد الألوان المكررة دون الإضرار بوضوح الحواف الشفافة. أبقِ PNG للبوابات القديمة التي ترفض WebP، واستخدم WebP بجودة 78%–84% في جميع المواقع الحديثة لتسريع التحميل.',
+          ],
+          bullets: [
+            'قلّص لقطات الشاشة الكبيرة فوق 2000 بكسل قبل النشر.',
+            'استخدم SVG للشعارات المتجهة البسيطة.',
+            'راجع الظلال الشفافة في نافذة المقارنة.',
           ],
         },
       ],
-      relatedLabels: ['فتح ضاغط PNG', 'فتح ضاغط WebP'],
+      table: {
+        caption: 'طرق تقليل حجم PNG وWebP',
+        headers: ['الطريقة', 'الصيغة', 'التوفير المعتاد', 'الشفافية'],
+        rows: [
+          ['تحسين لوحة ألوان PNG', '.png', '35% – 65%', 'نعم'],
+          ['تقليص أبعاد PNG', '.png', '40% – 85%', 'نعم'],
+          ['تحويل PNG إلى WebP', '.webp', '60% – 85%', 'نعم'],
+        ],
+      },
+      faqsHeading: 'أسئلة حول PNG وWebP',
+      faqs: [
+        {
+          q: 'لماذا لا ينخفض حجم PNG كثيرًا دون تحسين اللوحة؟',
+          a: 'لأن PNG القياسي يحفظ كل بكسل دون فقدان. فعّل تحسين لوحة الألوان أو قلّص الأبعاد أو حوّل إلى WebP.',
+        },
+        {
+          q: 'هل يحافظ التحويل من PNG إلى WebP على الخلفية الشفافة؟',
+          a: 'نعم، يدعم WebP قناة الشفافية الكاملة مثل PNG تمامًا.',
+        },
+        {
+          q: 'هل تدعم المتصفحات الحديثة صيغة WebP؟',
+          a: 'نعم، تدعمه Chrome وSafari وFirefox وEdge وiOS وAndroid بشكل أصلي.',
+        },
+      ],
+      relatedLabels: ['فتح ضاغط PNG', 'فتح ضاغط WebP', 'محسّن SVG'],
     },
   },
   id: {
@@ -1272,9 +2257,9 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
     'how-to-compress-images-without-losing-quality': {
       title: 'Cara Memilih Pengaturan Kualitas Tanpa Merusak Ketajaman Visual',
       metaDescription:
-        'Panduan praktis memilih persentase kualitas JPG dan WebP agar target KB tercapai dengan hasil tetap jernih.',
+        'Panduan praktis memilih persentase kualitas JPG dan WebP, menghindari penyimpanan ulang berulang, agar target KB tercapai jernih.',
       category: 'Optimasi',
-      readTime: '5 menit baca',
+      readTime: '6 menit baca',
       directAnswer:
         'Mulailah di kisaran kualitas 78%–85% untuk JPG atau WebP, perkecil foto 4000px+ ke lebar tampilan nyata, lalu cek detail memakai slider Sebelum/Sesudah.',
       sections: [
@@ -1282,15 +2267,45 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
           heading: 'Penyesuaian Dimensi Lebih Baik daripada Kualitas Ekstrem',
           paragraphs: [
             'Memaksa foto 4000×3000px ke 50KB pada kualitas 10% menimbulkan kotak pecah; menurunkan ke ~800×600px menjaga kualitas ~75% tetap bersih.',
+            'Menurunkan dari 95%–100% ke 82% biasanya memotong ukuran file hingga separuhnya tanpa perbedaan berarti di layar.',
+          ],
+          bullets: [
+            'Selalu mulai kompresi dari foto asli beresolusi tinggi, bukan thumbnail yang sudah terkompresi.',
+            'Periksa teks dan gradasi langit lewat slider Sebelum/Sesudah.',
+            'Gunakan WebP untuk website agar lebih hemat 25%–35% dibanding JPG.',
           ],
         },
       ],
-      relatedLabels: ['Kompres ke 50 KB', 'Kompres ke 100 KB', 'Pengubah Ukuran Gambar'],
+      table: {
+        caption: 'Tingkat Kualitas yang Disarankan',
+        headers: ['Kualitas', 'Tampilan Visual', 'Perkiraan Hemat', 'Penggunaan Terbaik'],
+        rows: [
+          ['88% – 92%', 'Hampir identik dengan asli', '30% – 45%', 'Portofolio foto dan pratinjau cetak'],
+          ['78% – 85%', 'Ketajaman harian optimal', '55% – 75%', 'Banner website, toko online, blog'],
+          ['68% – 76%', 'Efisien untuk batas KB ketat', '75% – 85%', 'Portal 50–100 KB dan lampiran email'],
+        ],
+      },
+      faqsHeading: 'Pertanyaan Seputar Kualitas Kompresi',
+      faqs: [
+        {
+          q: 'Berapa persentase kualitas JPG terbaik tanpa penurunan terlihat?',
+          a: 'Antara 78% dan 84%, sebagian besar foto tampak sama tajamnya dengan 95% di layar normal dengan ukuran file setengah lebih kecil.',
+        },
+        {
+          q: 'Bisakah JPG buram dikembalikan tajam dengan menyimpan ulang di 100%?',
+          a: 'Tidak. Artefak kompresi lossy tidak dapat dipulihkan; selalu kompres ulang dari file master asli.',
+        },
+        {
+          q: 'Kapan penyesuaian dimensi otomatis sebaiknya dimatikan?',
+          a: 'Matikan jika portal unggahan mewajibkan dimensi piksel tepat (misalnya 1200×630px).',
+        },
+      ],
+      relatedLabels: ['Kompres ke 50 KB', 'Kompres ke 100 KB', 'Pengubah Ukuran Gambar', 'Kalkulator Rasio'],
     },
     'how-to-compress-images-on-devices': {
       title: 'Cara Kompres Gambar di Windows, Mac, iPhone, dan Android',
       metaDescription:
-        'Langkah cepat mengecilkan ukuran gambar di berbagai perangkat tanpa menginstal aplikasi tambahan.',
+        'Langkah cepat mengecilkan ukuran gambar ke batas KB tepat di berbagai perangkat tanpa menginstal aplikasi tambahan.',
       category: 'Perangkat',
       readTime: '6 menit baca',
       directAnswer:
@@ -1299,47 +2314,135 @@ const GUIDE_TRANSLATIONS: Record<NonEnglishLocale, Record<string, GuideTranslati
         {
           heading: 'Langsung di Browser Mana Saja',
           paragraphs: [
-            'Buka lewat Chrome, Edge, atau Safari di laptop maupun HP—semua pemrosesan berlangsung lokal tanpa mengunggah foto.',
+            'Buka lewat Chrome, Edge, atau Safari di laptop maupun HP—masukkan target KB atau seret seluruh folder, lalu proses berlangsung lokal tanpa mengunggah foto.',
+            'Di iPhone Safari, foto HEIC yang dipilih dari galeri otomatis siap dikompres ke JPG, PNG, atau WebP.',
+          ],
+          bullets: [
+            'Tidak perlu menginstal aplikasi desktop maupun mobile.',
+            'KTP, paspor, dan tanda tangan tetap berada di RAM perangkat.',
+            'Antarmuka seragam di Windows, macOS, Linux, iOS, dan Android.',
           ],
         },
       ],
-      relatedLabels: ['Kompresor Massal', 'Privasi Tanpa Unggah'],
+      table: {
+        caption: 'Aplikasi Bawaan vs Kompresor Browser',
+        headers: ['Fitur', 'Photos / Preview', 'ImageCompressPlus'],
+        rows: [
+          ['Target KB Tepat (50KB / 100KB)', 'Perkiraan manual', 'Pencarian otomatis presisi'],
+          ['Folder & Unduh ZIP', 'Simpan satu per satu', 'ZIP lokal satu klik'],
+          ['Output WebP & AVIF', 'Terbatas', 'Bawaan di browser'],
+        ],
+      },
+      faqsHeading: 'Pertanyaan Lintas Perangkat',
+      faqs: [
+        {
+          q: 'Bisakah mengompres foto HEIC iPhone langsung di Safari?',
+          a: 'Ya, saat memilih foto lewat Safari di iOS, sistem menyediakan data gambar siap kompres ke JPG atau WebP.',
+        },
+        {
+          q: 'Apakah berjalan di Chromebook dan Linux?',
+          a: 'Ya, semua browser modern yang mendukung Canvas dan Web Workers dapat menjalankannya secara lokal.',
+        },
+        {
+          q: 'Di mana file hasil kompresi disimpan?',
+          a: 'Langsung di folder Unduhan perangkat Anda melalui download Blob lokal.',
+        },
+      ],
+      relatedLabels: ['Panduan iPhone & Android', 'Panduan Windows & Mac', 'Privasi Tanpa Unggah'],
     },
     'how-to-compress-multiple-images-at-once': {
       title: 'Cara Mengompres Banyak Gambar Sekaligus (Alur Batch)',
       metaDescription:
         'Pelajari cara mengompres puluhan gambar JPG, PNG, dan WebP secara lokal dengan target KB masing-masing dan unduhan ZIP.',
       category: 'Alur Kerja',
-      readTime: '4 menit baca',
+      readTime: '5 menit baca',
       directAnswer:
-        'Tarik banyak gambar sekaligus, pilih target global atau target berbeda per gambar, jalankan kompresi Web Worker, lalu unduh satu file ZIP lokal.',
+        'Tarik banyak gambar atau satu folder sekaligus, pilih target global atau target berbeda per gambar, jalankan kompresi Web Worker, lalu unduh satu file ZIP lokal.',
       sections: [
         {
           heading: 'Target Seragam vs Target per Berkas',
           paragraphs: [
-            'Atur 20KB untuk tanda tangan dan 200KB untuk dokumen dalam satu antrean yang sama.',
+            'Atur 20KB untuk tanda tangan dan 200KB untuk dokumen dalam satu antrean yang sama, atau pakai satu target 120KB untuk galeri toko online. Worker memproses dua file sekaligus dan segera membebaskan memori sementara.',
+          ],
+          bullets: [
+            'Indikator progres tiap file dan tombol batal kapan saja.',
+            'Ringkasan total ukuran awal, hasil akhir, dan penghematan.',
+            'ZIP dirakit lokal menjaga struktur subfolder.',
           ],
         },
       ],
-      relatedLabels: ['Buka Kompresor Massal', 'Optimalkan Foto Produk'],
+      table: {
+        caption: 'Pilihan Alur Kompresi Batch',
+        headers: ['Skenario', 'Mode Disarankan', 'Target', 'Format'],
+        rows: [
+          ['Katalog toko online', 'Optimasi Web', '100–150 KB seragam', 'WebP atau JPG'],
+          ['Berkas lamaran & visa', 'Ukuran Target (≤)', 'Kustom tiap baris', 'JPG / JPEG'],
+          ['Cadangan foto kamera', 'Kontrol Kualitas (82%)', 'Tanpa batas KB ketat', 'Asli'],
+        ],
+      },
+      faqsHeading: 'Pertanyaan Kompresi Batch',
+      faqs: [
+        {
+          q: 'Berapa banyak gambar yang bisa dikompres sekaligus?',
+          a: 'Tidak ada batas unggahan server; browser modern menangani puluhan file hingga 50 MB per gambar dengan stabil.',
+        },
+        {
+          q: 'Bisakah mengatur batas KB berbeda di satu antrean?',
+          a: 'Ya, klik Atur target per gambar pada baris mana pun di antrean.',
+        },
+        {
+          q: 'Apakah membuat file ZIP mengunggah gambar?',
+          a: 'Tidak, arsip ZIP dibuat sepenuhnya di memori browser Anda.',
+        },
+      ],
+      relatedLabels: ['Buka Kompresor Massal', 'Optimalkan Foto Produk', 'Panduan Portal Pendaftaran'],
     },
     'how-to-reduce-png-and-webp-file-size': {
       title: 'Cara Efektif Mengecilkan Ukuran File PNG dan WebP',
       metaDescription:
-        'Mengapa file PNG berukuran besar dan metode praktis memperkecil aset PNG serta WebP untuk web.',
+        'Mengapa file PNG berukuran besar dan metode praktis memperkecil aset PNG transparan serta WebP untuk web.',
       category: 'Teknis',
-      readTime: '5 menit baca',
+      readTime: '6 menit baca',
       directAnswer:
         'Untuk mengecilkan PNG transparan tanpa mengubah format, aktifkan optimasi palet warna dan perkecil dimensi berlebih. Untuk gambar web, beralih ke WebP menghemat 60%–85%.',
       sections: [
         {
           heading: 'Kapan Tetap PNG dan Kapan Beralih ke WebP',
           paragraphs: [
-            'Pertahankan PNG untuk portal lama yang menolak WebP; gunakan WebP untuk semua website modern.',
+            'Optimasi palet warna menekan entropi DEFLATE sambil mempertahankan tepi transparan tetap tajam. Pertahankan PNG untuk portal lama yang menolak WebP; gunakan WebP berkualitas 78%–84% untuk semua website modern.',
+          ],
+          bullets: [
+            'Perkecil tangkapan layar beresolusi 3000px sebelum diunggah ke web.',
+            'Gunakan SVG untuk logo vektor sederhana.',
+            'Periksa bayangan semi-transparan di pratinjau Sebelum/Sesudah.',
           ],
         },
       ],
-      relatedLabels: ['Buka Kompresor PNG', 'Buka Kompresor WebP'],
+      table: {
+        caption: 'Perbandingan Metode Optimasi PNG & WebP',
+        headers: ['Metode', 'Format', 'Perkiraan Hemat', 'Transparansi'],
+        rows: [
+          ['Optimasi palet PNG', '.png', '35% – 65%', 'Ya'],
+          ['Ubah ukuran PNG', '.png', '40% – 85%', 'Ya'],
+          ['PNG → WebP (80%–84%)', '.webp', '60% – 85%', 'Ya'],
+        ],
+      },
+      faqsHeading: 'Pertanyaan PNG & WebP',
+      faqs: [
+        {
+          q: 'Mengapa file PNG hampir tidak mengecil tanpa optimasi palet?',
+          a: 'Karena PNG standar bersifat lossless. Aktifkan optimasi palet, perkecil dimensi, atau konversi ke WebP.',
+        },
+        {
+          q: 'Apakah mengubah PNG ke WebP menghapus latar transparan?',
+          a: 'Tidak, WebP mendukung kanal alfa transparansi penuh.',
+        },
+        {
+          q: 'Apakah semua browser modern mendukung WebP?',
+          a: 'Ya, Chrome, Safari, Firefox, Edge, iOS, dan Android mendukung WebP secara native.',
+        },
+      ],
+      relatedLabels: ['Buka Kompresor PNG', 'Buka Kompresor WebP', 'Pengoptimal SVG'],
     },
   },
 };

@@ -101,9 +101,9 @@ export interface ToolPagesContent {
 
 export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
   en: {
-    title: 'ImageCompressPlus – Compress Images to Exact KB or MB Online',
+    title: 'Free Online Image Compressor – Reduce Image to KB | ImageCompressPlus',
     description:
-      'Free browser-based image compressor. Reduce JPG, JPEG, PNG, and WebP file sizes to an exact target KB or MB with zero server uploads and full quality preview.',
+      'Compress JPG, JPEG, PNG, and WebP images to your desired KB size directly in your browser. Get instant before-and-after previews, clear image quality feedback, batch compression, and convenient ZIP downloads.',
     softwareName: 'ImageCompressPlus Online Image Compressor',
     eyebrow: 'Free Online Image Compressor · Compress Images to Target KB · No Watermarks',
     h1: 'Free Online Image Compressor – Reduce Image to KB',

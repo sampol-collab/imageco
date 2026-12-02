@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CompressorWorkbench from '../components/CompressorWorkbench';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE_CONFIG } from '../config/site';
-import { buildBreadcrumbSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
+import { buildBreadcrumbSchema, buildFAQPageSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
 
 const title = 'Compress Image Online — Quality & Target KB Control';
 const description =
@@ -15,6 +15,21 @@ const breadcrumbs = [
   { name: 'Compress Image', url: '/compress-image' },
 ];
 
+const faqs = [
+  {
+    q: 'Which quality percentage should I pick in Quality Control mode?',
+    a: 'For photography and web hero visuals, 78%–85% delivers the strongest balance between crisp detail and 60%–80% file size savings. Drop to 65%–75% for smaller thumbnails, or switch to Target Size mode when a form enforces an exact KB limit.',
+  },
+  {
+    q: 'Why does PNG ignore the JPEG/WebP quality slider unless palette optimization is enabled?',
+    a: 'PNG is a lossless bitmap format that stores exact pixel values rather than JPEG DCT frequency blocks. To shrink a PNG further, enable PNG color palette optimization, resize large pixel dimensions, or convert photographic PNGs to WebP or JPG.',
+  },
+  {
+    q: 'Can I compare the original and compressed photo before downloading?',
+    a: 'Yes. Every finished item in the queue provides a Compare button opening an interactive Before/After split slider and side-by-side viewer alongside exact byte and percentage savings.',
+  },
+];
+
 const schemas = [
   buildBreadcrumbSchema(breadcrumbs),
   buildSoftwareAppSchema({
@@ -22,6 +37,7 @@ const schemas = [
     description,
     url: `${SITE_CONFIG.domain}/compress-image`,
   }),
+  buildFAQPageSchema(faqs, 'en'),
 ];
 ---
 
@@ -52,6 +68,11 @@ const schemas = [
         possible visual quality that stays under your limit. If you simply want consistent visual
         fidelity across a photo gallery, switch to <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Quality Control</strong> at 78%–85%.
       </p>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        Every encoding pass runs in background Web Workers using your browser’s native HTML5 Canvas
+        and OffscreenCanvas encoders. Personal documents, ID scans, and client assets stay inside
+        local memory and can be saved individually or bundled into a client-side ZIP download.
+      </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a href="/compress-image-to-50kb" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
           <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Need under 50 KB?</h3>
@@ -61,6 +82,23 @@ const schemas = [
           <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Compressing many files?</h3>
           <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Use Bulk Image Compressor with ZIP export.</p>
         </a>
+      </div>
+    </section>
+
+    <section class="max-w-4xl space-y-4 pt-2">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Image Compression Questions
+      </h2>
+      <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+        {faqs.map((faq) => (
+          <details class="group p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-[#1C1917] dark:text-[#F5F5F4]">
+              <span>{faq.q}</span>
+              <span class="text-[#78716C] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+          </details>
+        ))}
       </div>
     </section>
   </div>

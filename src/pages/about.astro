@@ -54,8 +54,26 @@ const breadcrumbs = [
       </ul>
     </section>
 
+    <section class="space-y-4 text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Supported Formats &amp; Browser Architecture</h2>
+      <p>
+        ImageCompressPlus supports JPG/JPEG, PNG (including optional color palette optimization),
+        WebP, AVIF (in compatible browsers with WebP fallback), local SVG XML minification, BMP
+        conversion, and static single-frame GIF conversion. Magic-byte signature checks validate
+        files locally before decoding, and multi-image batches execute inside background Web
+        Workers so browser tabs remain responsive.
+      </p>
+      <p>
+        All size benchmarks, quality percentage guidelines, and ratio calculations published in our
+        documentation are verified against real browser HTML5 Canvas and OffscreenCanvas outputs,
+        and every page reports honest attainment status so users know immediately whether a target
+        size was reached cleanly or required resolution scaling.
+      </p>
+    </section>
+
     <section class="pt-4 border-t border-[#D6D3D1] dark:border-[#3F3A36] flex flex-wrap gap-4 text-sm">
       <a href="/compress-image" class="text-[#C2410C] dark:text-[#FB923C] font-semibold hover:underline">Open Compressor &rarr;</a>
+      <a href="/guides" class="text-[#C2410C] dark:text-[#FB923C] font-semibold hover:underline">Read Optimization Guides &rarr;</a>
       <a href="/privacy-policy" class="text-[#C2410C] dark:text-[#FB923C] font-semibold hover:underline">Read Privacy Policy &rarr;</a>
       <a href="/contact" class="text-[#C2410C] dark:text-[#FB923C] font-semibold hover:underline">Contact Us &rarr;</a>
     </section>
