@@ -10,11 +10,14 @@ import {
   localizePath,
   type LocaleCode,
 } from '../../i18n/locales';
-import { TOOL_PAGES_CONTENT } from '../../i18n/homeAndTools';
+import { TOOL_PAGES_CONTENT, type ToolPagesContent } from '../../i18n/homeAndTools';
 import { getUi } from '../../i18n/ui';
+import { isLocalePageIndexable } from '../../i18n/quality';
+import { getGenericKeywordVariants, textContainsKeyword } from '../../i18n/localeKeywords';
 import {
   buildBreadcrumbSchema,
   buildFAQPageSchema,
+  buildHowToSchema,
   buildSoftwareAppSchema,
 } from '../../lib/seo/structuredData';
 
@@ -35,12 +38,52 @@ const pageCopy = TOOL_PAGES_CONTENT[lang].bulkCompressor;
 const commonUi = getUi(lang).common;
 const canonicalPath = localizePath('/bulk-image-compressor', lang);
 
+type BulkCopy = ToolPagesContent['bulkCompressor'];
+function extractBulkText(b: BulkCopy): string {
+  return [
+    b.intro,
+    b.sectionHeading,
+    b.sectionBody,
+    b.extraBody ?? '',
+    ...b.bullets,
+    ...(b.formatCards?.flatMap((c) => [c.title, c.desc]) ?? []),
+    b.howToHeading ?? '',
+    b.howToIntro ?? '',
+    ...(b.steps?.flatMap((s) => [s.name, s.text]) ?? []),
+    b.tipText ?? '',
+    ...b.faqs.flatMap((f) => [f.q, f.a]),
+  ].join(' ');
+}
+
+const enWordCount = extractBulkText(TOOL_PAGES_CONTENT.en.bulkCompressor)
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean).length;
+const visibleText = extractBulkText(pageCopy);
+const isHandWritten = lang === 'es' || lang === 'pt' || lang === 'id' || lang === 'hi';
+const g6 = getGenericKeywordVariants('G6', lang);
+
+const isNoindex = !isLocalePageIndexable(lang, '/bulk-image-compressor', {
+  isHandWritten,
+  usedEnglishFallback: !isHandWritten,
+  visibleText,
+  englishWordCount: enWordCount,
+  title: pageCopy.title,
+  h1: pageCopy.h1,
+  hasVariantAInTitleAndH1: g6
+    ? textContainsKeyword(pageCopy.title, g6.variantA) && textContainsKeyword(pageCopy.h1, g6.variantA)
+    : true,
+  hasVariantBOnPage: g6
+    ? textContainsKeyword(`${pageCopy.description} ${visibleText}`, g6.variantB)
+    : true,
+});
+
 const breadcrumbs = [
   { name: commonUi.home, url: localizePath('/', lang) },
   { name: pageCopy.breadcrumb, url: canonicalPath },
 ];
 
-const schemas = [
+const schemas: Record<string, unknown>[] = [
   buildBreadcrumbSchema(breadcrumbs),
   buildSoftwareAppSchema({
     name: pageCopy.softwareName,
@@ -50,6 +93,17 @@ const schemas = [
   }),
   buildFAQPageSchema(pageCopy.faqs, localeConfig.bcp47),
 ];
+
+if (pageCopy.steps && pageCopy.steps.length > 0) {
+  schemas.push(
+    buildHowToSchema({
+      name: pageCopy.howToHeading ?? pageCopy.h1,
+      description: pageCopy.description,
+      steps: pageCopy.steps,
+      inLanguage: localeConfig.bcp47,
+    }),
+  );
+}
 ---
 
 <BaseLayout
@@ -57,15 +111,16 @@ const schemas = [
   description={pageCopy.description}
   canonicalPath={canonicalPath}
   locale={lang}
+  noindex={isNoindex}
   structuredData={schemas}
 >
-  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-8">
-    <div>
-      <Breadcrumbs items={breadcrumbs} />
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-10">
+    <div class="space-y-3">
+      <Breadcrumbs items={breadcrumbs} locale={lang} />
       <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
         {pageCopy.h1}
       </h1>
-      <p class="mt-2 text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl">
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl leading-relaxed">
         {pageCopy.intro}
       </p>
     </div>
@@ -81,13 +136,18 @@ const schemas = [
 
     <AdSlot slotName="bulk-below-tool" format="leaderboard" />
 
-    <section class="max-w-4xl space-y-5 pt-4">
+    <section class="max-w-4xl space-y-5 pt-2">
       <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
         {pageCopy.sectionHeading}
       </h2>
       <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
         {pageCopy.sectionBody}
       </p>
+      {pageCopy.extraBody && (
+        <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          {pageCopy.extraBody}
+        </p>
+      )}
       <ul class="list-disc pl-5 space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
         {pageCopy.bullets.map((b) => (
           <li>{b}</li>
@@ -95,18 +155,87 @@ const schemas = [
       </ul>
     </section>
 
-    <section class="max-w-4xl space-y-4 pt-2">
+    {pageCopy.formatCards && pageCopy.formatCards.length > 0 && (
+      <section class="max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-5">
+        {pageCopy.formatCards.map((card) => (
+          <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2">
+            <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+              {card.title}
+            </h2>
+            <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+              {card.desc}
+            </p>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {pageCopy.steps && pageCopy.steps.length > 0 && (
+      <section class="max-w-4xl space-y-4">
+        {pageCopy.howToHeading && (
+          <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+            {pageCopy.howToHeading}
+          </h2>
+        )}
+        {pageCopy.howToIntro && (
+          <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+            {pageCopy.howToIntro}
+          </p>
+        )}
+        <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-[#57534E] dark:text-[#A8A29E]">
+          {pageCopy.steps.map((step) => (
+            <li>
+              <strong class="text-[#1C1917] dark:text-[#F5F5F4]">{step.name}:</strong> {step.text}
+            </li>
+          ))}
+        </ol>
+        {pageCopy.tipText && (
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+            {pageCopy.tipText}
+          </p>
+        )}
+      </section>
+    )}
+
+    <section class="max-w-4xl space-y-4">
+      {pageCopy.faqHeading && (
+        <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {pageCopy.faqHeading}
+        </h2>
+      )}
       <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
         {pageCopy.faqs.map((faq) => (
           <details class="group p-5">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4]">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-[#1C1917] dark:text-[#F5F5F4] text-start">
               <span>{faq.q}</span>
               <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+            <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed text-start">{faq.a}</p>
           </details>
         ))}
       </div>
     </section>
+
+    {pageCopy.relatedLinks && pageCopy.relatedLinks.length > 0 && (
+      <section class="max-w-4xl pt-4 border-t border-[#D6D3D1] dark:border-[#3F3A36] space-y-3">
+        {pageCopy.relatedHeading && (
+          <h2 class="text-base font-semibold text-[#1C1917] dark:text-[#F5F5F4]">
+            {pageCopy.relatedHeading}
+          </h2>
+        )}
+        <div class="flex flex-wrap gap-2.5 text-sm">
+          {pageCopy.relatedLinks.map((lnk, idx) => (
+            <a
+              href={localizePath(lnk.href, lang)}
+              class={`px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] ${
+                idx === 0 ? 'font-semibold text-[#C2410C] dark:text-[#FB923C]' : ''
+              }`}
+            >
+              {lnk.label}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </div>
 </BaseLayout>

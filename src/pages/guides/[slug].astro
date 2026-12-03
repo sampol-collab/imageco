@@ -8,6 +8,7 @@ import {
   buildArticleSchema,
   buildBreadcrumbSchema,
   buildFAQPageSchema,
+  buildHowToSchema,
 } from '../../lib/seo/structuredData';
 
 export function getStaticPaths() {
@@ -23,6 +24,7 @@ interface Props {
 
 const { article } = Astro.props;
 const canonicalPath = `/guides/${article.slug}`;
+const seoTitle = article.metaTitle ?? article.title;
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Guides', url: '/guides' },
@@ -40,13 +42,24 @@ const schemas: Record<string, unknown>[] = [
   }),
 ];
 
+if (article.steps && article.steps.length > 0) {
+  schemas.push(
+    buildHowToSchema({
+      name: article.title,
+      description: article.metaDescription,
+      steps: article.steps,
+      inLanguage: 'en',
+    }),
+  );
+}
+
 if (article.faqs && article.faqs.length > 0) {
   schemas.push(buildFAQPageSchema(article.faqs, 'en'));
 }
 ---
 
 <BaseLayout
-  title={`${article.title} | ImageCompressPlus`}
+  title={seoTitle}
   description={article.metaDescription}
   canonicalPath={canonicalPath}
   ogType="article"
@@ -66,6 +79,48 @@ if (article.faqs && article.faqs.length > 0) {
         {article.directAnswer}
       </div>
     </header>
+
+    {article.fasterWay && (
+      <section class="p-5 rounded-xl border border-[#C2410C]/40 bg-[#FAFAF9] dark:bg-[#1C1917] space-y-3">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {article.fasterWay.heading}
+        </h2>
+        <p class="text-sm sm:text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          {article.fasterWay.body}
+        </p>
+        <div class="flex flex-wrap gap-3 text-sm pt-1">
+          <a
+            href={article.fasterWay.ctaHref}
+            class="px-4 py-2 rounded-lg bg-[#C2410C] text-[#FAFAF9] font-semibold hover:bg-[#9A3412] transition-colors"
+          >
+            {article.fasterWay.ctaLabel} &rarr;
+          </a>
+          {article.fasterWay.secondaryHref && article.fasterWay.secondaryLabel && (
+            <a
+              href={article.fasterWay.secondaryHref}
+              class="px-4 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#292524] hover:border-[#C2410C] font-semibold text-[#1C1917] dark:text-[#F5F5F4]"
+            >
+              {article.fasterWay.secondaryLabel}
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+
+    {article.steps && article.steps.length > 0 && (
+      <section class="space-y-3">
+        <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          Step-by-Step Instructions
+        </h2>
+        <ol class="list-decimal pl-5 space-y-2.5 text-sm sm:text-base text-[#57534E] dark:text-[#A8A29E]">
+          {article.steps.map((step) => (
+            <li>
+              <strong class="text-[#1C1917] dark:text-[#F5F5F4]">{step.name}:</strong> {step.text}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
 
     <div class="space-y-8">
       {article.sections.map((section) => (

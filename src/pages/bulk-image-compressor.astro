@@ -4,15 +4,66 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CompressorWorkbench from '../components/CompressorWorkbench';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE_CONFIG } from '../config/site';
-import { buildBreadcrumbSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
+import {
+  buildBreadcrumbSchema,
+  buildFAQPageSchema,
+  buildHowToSchema,
+  buildSoftwareAppSchema,
+} from '../lib/seo/structuredData';
 
-const title = 'Bulk Image Compressor — Compress Multiple Images & Download ZIP';
+const title = 'Bulk Image Compressor – Compress Multiple Images Free';
 const description =
-  'Batch-compress multiple JPG, PNG, and WebP images locally in your browser. Assign shared or per-image KB targets and export all results as a ZIP archive.';
+  'Batch-compress multiple JPG, PNG, and WebP images locally in your browser. Assign shared or per-image KB targets and export everything in one clean ZIP archive.';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Bulk Image Compressor', url: '/bulk-image-compressor' },
+];
+
+const steps = [
+  {
+    name: 'Drop multiple images or select a folder',
+    text: 'Drag a batch of JPG, JPEG, PNG, WebP, or SVG files—or click Select Folder—into the bulk image compressor dropzone.',
+  },
+  {
+    name: 'Choose a shared target size or quality level',
+    text: 'Pick a common KB limit (such as 100 KB or 200 KB), set a quality percentage, or customize per-image targets inside the queue.',
+  },
+  {
+    name: 'Run background Web Worker batch processing',
+    text: 'Click Compress All to process two images at a time in background browser threads without uploading files to any server.',
+  },
+  {
+    name: 'Inspect savings and download one ZIP archive',
+    text: 'Review total compressed bytes saved across the batch, spot-check Before/After previews, and save every file in a single local ZIP.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How to compress multiple images at once without uploading them?',
+    a: 'Drop your photos or click Select Folder in our batch image compressor above. ImageCompressPlus processes every file locally inside browser Web Workers and packs the results into a client-side ZIP download with zero server uploads.',
+  },
+  {
+    q: 'Can I set a different KB target for each photo in a batch?',
+    a: 'Yes. While a shared target works cleanly for uniform product galleries, you can click Set individual target on any queued row to assign separate limits—for example 20 KB for a signature and 100 KB for an ID scan.',
+  },
+  {
+    q: 'How to compress photos in batches for JPG, PNG, and WebP at the same time?',
+    a: 'Leave Output Format on Keep original format when dropping mixed JPG, PNG, and WebP folders so transparent PNGs keep transparency while camera JPGs stay JPG—or switch Output Format to WebP for bulk WebP optimization across an entire website.',
+  },
+  {
+    q: 'Is there a daily quota or file-count cap in this bulk photo compressor?',
+    a: 'No accounts, daily upload limits, or watermarks apply. Because two-at-a-time Web Worker concurrency clears temporary canvas memory after each photo, modern desktop and mobile browsers handle dozens of images smoothly up to 50 MB per file.',
+  },
+  {
+    q: 'Does downloading the ZIP file preserve subfolder organization?',
+    a: 'Yes. When you select or drop a directory from Windows Explorer or macOS Finder, our local ZIP builder keeps relative subfolder paths intact so organized product catalogs stay sorted.',
+  },
+  {
+    q: 'Should I choose target KB mode or quality percentage for batch compression?',
+    a: 'Use Target File Size mode when every file must satisfy an upload portal cap (like 100 KB), and switch to Quality Control (78%–85%) or Optimize for Web when preparing photography galleries where consistent sharpness matters more than an identical byte count.',
+  },
 ];
 
 const schemas = [
@@ -22,20 +73,27 @@ const schemas = [
     description,
     url: `${SITE_CONFIG.domain}/bulk-image-compressor`,
   }),
+  buildHowToSchema({
+    name: 'How to Compress Multiple Images at Once',
+    description,
+    steps,
+    inLanguage: 'en',
+  }),
+  buildFAQPageSchema(faqs, 'en'),
 ];
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/bulk-image-compressor" structuredData={schemas}>
-  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-8">
-    <div>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-10">
+    <div class="space-y-3">
       <Breadcrumbs items={breadcrumbs} />
       <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
-        Bulk Image Compressor with Local ZIP Export
+        Bulk Image Compressor – Compress Multiple Images Free
       </h1>
-      <p class="mt-2 text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl">
-        Drop multiple JPG, JPEG, PNG, or WebP images at once. Set one common target size or click
-        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Set individual target</strong> on any queued image, then download everything in a
-        single ZIP file generated inside your browser.
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl leading-relaxed">
+        Bulk compress images online free right inside your browser. Drop multiple JPG, JPEG, PNG,
+        WebP, or SVG files—or an entire nested folder—to perform fast batch image compression with
+        shared or per-file KB limits and one-click local ZIP downloads.
       </p>
     </div>
 
@@ -49,22 +107,109 @@ const schemas = [
 
     <AdSlot slotName="bulk-below-tool" format="leaderboard" />
 
-    <section class="max-w-4xl space-y-5 pt-4">
+    <section class="max-w-4xl space-y-5 pt-2">
       <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
-        How Browser-Based Batch Compression Stays Fast
+        Fast Image Compression in Bulk Online Without Server Uploads
       </h2>
       <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
-        Processing dozens of megapixel photos sequentially on the main browser thread can freeze
-        scrolling and buttons. ImageCompressPlus runs compression jobs inside background Web
-        Workers with controlled concurrency (two images at a time) and releases temporary bitmap
-        memory immediately after each file finishes.
+        Many cloud tools throttle free accounts to five or twenty files and force your entire photo
+        folder through slow upload queues. As a dedicated browser-based batch image compressor and
+        bulk photo compressor, ImageCompressPlus runs every encoding pass locally inside background
+        Web Workers with controlled two-file concurrency. Temporary bitmaps are released immediately
+        after each item completes, keeping bulk image processing online responsive whether you need
+        to compress multiple images for a storefront or shrink client deliverables.
       </p>
-      <ul class="list-disc pl-5 space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
-        <li>Individual progress tracking and one-click cancellation mid-batch.</li>
-        <li>Per-file target KB overrides when mixing thumbnails, portraits, and banners.</li>
-        <li>Total original size, compressed size, and cumulative byte savings readout.</li>
-        <li>Zero server uploads—large batches never wait on slow upload bandwidth.</li>
-      </ul>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        Whether your goal is bulk image file size reduction for cloud backup, multiple picture
+        compression for email, or consistent bulk picture size reduction across a CMS media library,
+        you get transparent status tracking per file, instant Before/After inspection, cumulative
+        megabytes saved, and a browser-built ZIP archive preserving subfolder paths.
+      </p>
+    </section>
+
+    <section class="max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2">
+        <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          Batch JPG Size Reduction
+        </h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Compress multiple JPG files straight from DSLR cards or phone exports. Binary quality
+          search strips bloated EXIF metadata and handles multiple photo size reduction cleanly for
+          email attachments and web portals.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2">
+        <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          Batch PNG Size Reduction
+        </h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Compress multiple PNG files while keeping crisp UI edges and transparent backgrounds
+          intact. Toggle optional palette quantization and smart scaling for logos, diagrams, and
+          software screenshots.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2">
+        <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          Bulk WebP Optimization
+        </h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Use this batch image file optimizer and bulk photo size optimizer to convert heavy JPG or
+          PNG folders into lightweight WebP assets in one pass—ideal for WordPress, Shopify, and
+          Core Web Vitals speed.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl space-y-4">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        How to Compress Photos in Batches Step by Step
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        Follow these four steps whenever you want to batch compress images online and compress
+        multiple photos into one tidy download without installing desktop software:
+      </p>
+      <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-[#57534E] dark:text-[#A8A29E]">
+        {steps.map((step) => (
+          <li>
+            <strong class="text-[#1C1917] dark:text-[#F5F5F4]">{step.name}:</strong> {step.text}
+          </li>
+        ))}
+      </ol>
+      <p class="text-sm text-[#57534E] dark:text-[#A8A29E]">
+        Tip: Use our <strong class="text-[#1C1917] dark:text-[#F5F5F4]">batch photo optimizer</strong> in Quality Control mode (80%–84%) when batch photo compression targets balanced clarity, or choose Target Size mode to enforce uniform limits when you compress images in bulk or compress images online bulk for strict forms.
+      </p>
+    </section>
+
+    <section class="max-w-4xl space-y-4">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Bulk Image Compression Frequently Asked Questions
+      </h2>
+      <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+        {faqs.map((faq) => (
+          <details class="group p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-[#1C1917] dark:text-[#F5F5F4]">
+              <span>{faq.q}</span>
+              <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-4xl pt-4 border-t border-[#D6D3D1] dark:border-[#3F3A36] space-y-3">
+      <h2 class="text-base font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Related Tools &amp; Size Presets</h2>
+      <div class="flex flex-wrap gap-2.5 text-sm">
+        <a href="/reduce-image-size-in-kb" class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] font-semibold text-[#C2410C] dark:text-[#FB923C]">All Target KB Presets</a>
+        <a href="/compress-jpg" class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">JPG Compressor</a>
+        <a href="/compress-png" class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">PNG Compressor</a>
+        <a href="/compress-webp" class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">WebP Compressor</a>
+        <a href="/compress-image-to-50kb" class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">Compress to 50 KB</a>
+        <a href="/compress-image-to-100kb" class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">Compress to 100 KB</a>
+        <a href="/guides/how-to-compress-multiple-images-at-once" class="px-3.5 py-1.5 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">Batch Workflow Guide</a>
+      </div>
     </section>
   </div>
 </BaseLayout>

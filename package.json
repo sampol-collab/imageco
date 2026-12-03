@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview --port 3000 --host 0.0.0.0",
     "clean": "rm -rf dist .astro",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "seo:audit": "tsx scripts/seo-audit.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

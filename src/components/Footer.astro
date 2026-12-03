@@ -17,11 +17,136 @@ const { locale = 'en', basePath = '/' } = Astro.props;
 const ui = getUi(locale).footer;
 const extUi = getExtensionsUi(locale);
 const year = new Date().getFullYear();
+
+const popularSizesLabels: Record<LocaleCode, { heading: string; hub: string; guidesCol: string; howTo: string; ppt: string; word: string; iphone: string; android: string; windows: string; mac: string }> = {
+  en: {
+    heading: 'Popular sizes',
+    hub: 'All KB Target Sizes Hub',
+    guidesCol: 'Guides',
+    howTo: 'How to Compress an Image',
+    ppt: 'Compress Images in PowerPoint',
+    word: 'Compress Images in Word',
+    iphone: 'Compress Image on iPhone',
+    android: 'Compress Image on Android',
+    windows: 'Compress Image on Windows',
+    mac: 'Compress Image on Mac',
+  },
+  es: {
+    heading: 'Tamaños populares',
+    hub: 'Todos los tamaños en KB',
+    guidesCol: 'Guías',
+    howTo: 'Cómo comprimir una imagen',
+    ppt: 'Comprimir imágenes en PowerPoint',
+    word: 'Comprimir imágenes en Word',
+    iphone: 'Comprimir imagen en iPhone',
+    android: 'Comprimir imagen en Android',
+    windows: 'Comprimir imagen en Windows',
+    mac: 'Comprimir imagen en Mac',
+  },
+  pt: {
+    heading: 'Tamanhos populares',
+    hub: 'Todos os tamanhos em KB',
+    guidesCol: 'Guias',
+    howTo: 'Como comprimir uma imagem',
+    ppt: 'Comprimir imagens no PowerPoint',
+    word: 'Comprimir imagens no Word',
+    iphone: 'Comprimir imagem no iPhone',
+    android: 'Comprimir imagem no Android',
+    windows: 'Comprimir imagem no Windows',
+    mac: 'Comprimir imagem no Mac',
+  },
+  id: {
+    heading: 'Ukuran populer',
+    hub: 'Semua target ukuran KB',
+    guidesCol: 'Panduan',
+    howTo: 'Cara mengompres gambar',
+    ppt: 'Kompres gambar di PowerPoint',
+    word: 'Kompres gambar di Word',
+    iphone: 'Kompres gambar di iPhone',
+    android: 'Kompres gambar di Android',
+    windows: 'Kompres gambar di Windows',
+    mac: 'Kompres gambar di Mac',
+  },
+  hi: {
+    heading: 'लोकप्रिय साइज',
+    hub: 'सभी KB टारगेट साइज हब',
+    guidesCol: 'गाइड्स',
+    howTo: 'इमेज कैसे कंप्रेस करें',
+    ppt: 'PowerPoint में इमेज कंप्रेस करें',
+    word: 'Word में इमेज कंप्रेस करें',
+    iphone: 'iPhone पर इमेज कंप्रेस करें',
+    android: 'Android पर इमेज कंप्रेस करें',
+    windows: 'Windows पर इमेज कंप्रेस करें',
+    mac: 'Mac पर इमेज कंप्रेस करें',
+  },
+  fr: {
+    heading: 'Tailles populaires',
+    hub: 'Toutes les tailles en Ko',
+    guidesCol: 'Guides',
+    howTo: 'Comment compresser une image',
+    ppt: 'Compresser dans PowerPoint',
+    word: 'Compresser dans Word',
+    iphone: 'Compresser sur iPhone',
+    android: 'Compresser sur Android',
+    windows: 'Compresser sur Windows',
+    mac: 'Compresser sur Mac',
+  },
+  de: {
+    heading: 'Beliebte Größen',
+    hub: 'Alle KB-Zielgrößen',
+    guidesCol: 'Ratgeber',
+    howTo: 'Bilder richtig komprimieren',
+    ppt: 'Bilder in PowerPoint komprimieren',
+    word: 'Bilder in Word komprimieren',
+    iphone: 'Bilder auf iPhone komprimieren',
+    android: 'Bilder auf Android komprimieren',
+    windows: 'Bilder auf Windows komprimieren',
+    mac: 'Bilder auf Mac komprimieren',
+  },
+  ja: {
+    heading: 'よく使われるサイズ',
+    hub: '目標KBサイズ一覧ハブ',
+    guidesCol: 'ガイド',
+    howTo: '画像を圧縮する方法',
+    ppt: 'PowerPointで画像を圧縮',
+    word: 'Wordで画像を圧縮',
+    iphone: 'iPhoneで画像を圧縮',
+    android: 'Androidで画像を圧縮',
+    windows: 'Windowsで画像を圧縮',
+    mac: 'Macで画像を圧縮',
+  },
+  'zh-cn': {
+    heading: '常用目标大小',
+    hub: '全部 KB 目标大小汇总',
+    guidesCol: '实用指南',
+    howTo: '如何压缩图片教程',
+    ppt: 'PPT 压缩图片教程',
+    word: 'Word 压缩图片教程',
+    iphone: 'iPhone 压缩图片方法',
+    android: 'Android 压缩图片方法',
+    windows: 'Windows 压缩图片方法',
+    mac: 'Mac 压缩图片方法',
+  },
+  ar: {
+    heading: 'الأحجام الشائعة',
+    hub: 'جميع أهداف الحجم بالكيلوبايت',
+    guidesCol: 'الأدلة',
+    howTo: 'كيفية ضغط الصورة',
+    ppt: 'ضغط الصور في PowerPoint',
+    word: 'ضغط الصور في Word',
+    iphone: 'ضغط الصور على iPhone',
+    android: 'ضغط الصور على Android',
+    windows: 'ضغط الصور على Windows',
+    mac: 'ضغط الصور على Mac',
+  },
+};
+
+const colCopy = popularSizesLabels[locale] ?? popularSizesLabels.en;
 ---
 
 <footer class="border-t border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] mt-16 transition-colors duration-150">
   <div class="max-w-[1200px] mx-auto px-6 py-12">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8">
       <div class="lg:col-span-2 space-y-3">
         <a href={localizePath('/', locale)} class="inline-flex items-center gap-2.5 text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
           <img
@@ -59,25 +184,39 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="space-y-3">
-        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{ui.targetsHeading}</h3>
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{colCopy.heading}</h3>
         <ul class="space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+          <li><a href={localizePath('/reduce-image-size-in-kb', locale)} class="font-semibold text-[#1C1917] dark:text-[#F5F5F4] hover:text-[#C2410C] dark:hover:text-[#FB923C]">{colCopy.hub}</a></li>
+          <li><a href={localizePath('/compress-image-to-10kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">10 KB</a></li>
           <li><a href={localizePath('/compress-image-to-20kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to20kb}</a></li>
           <li><a href={localizePath('/compress-image-to-50kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to50kb}</a></li>
           <li><a href={localizePath('/compress-image-to-100kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to100kb}</a></li>
           <li><a href={localizePath('/compress-image-to-200kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to200kb}</a></li>
           <li><a href={localizePath('/compress-image-to-500kb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to500kb}</a></li>
           <li><a href={localizePath('/compress-image-to-1mb', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.to1mb}</a></li>
-          <li><a href={localizePath('/compress-image-for-website', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.forWebsite}</a></li>
-          <li><a href={localizePath('/compress-image-for-email', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.forEmail}</a></li>
           <li><a href={localizePath('/compress-images-for-online-application', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{extUi.navOnlineApplications}</a></li>
-          <li><a href={localizePath('/compress-camera-photos', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{extUi.navCameraPhotos}</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{colCopy.guidesCol}</h3>
+        <ul class="space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
+          <li><a href={localizePath('/guides/how-to-compress-an-image', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{colCopy.howTo}</a></li>
+          <li><a href={localizePath('/guides/compress-images-in-powerpoint', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{colCopy.ppt}</a></li>
+          <li><a href={localizePath('/guides/compress-images-in-word', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{colCopy.word}</a></li>
+          <li><a href={localizePath('/guides/compress-image-on-iphone', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{colCopy.iphone}</a></li>
+          <li><a href={localizePath('/guides/compress-image-on-android', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{colCopy.android}</a></li>
+          <li><a href={localizePath('/guides/compress-image-on-windows', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{colCopy.windows}</a></li>
+          <li><a href={localizePath('/guides/compress-image-on-mac', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{colCopy.mac}</a></li>
+          <li><a href={localizePath('/guides', locale)} class="font-semibold text-[#1C1917] dark:text-[#F5F5F4] hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.guides}</a></li>
         </ul>
       </div>
 
       <div class="space-y-3">
         <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">{ui.resourcesHeading}</h3>
         <ul class="space-y-2 text-sm text-[#57534E] dark:text-[#A8A29E]">
-          <li><a href={localizePath('/guides', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.guides}</a></li>
+          <li><a href={localizePath('/compress-image-for-website', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.forWebsite}</a></li>
+          <li><a href={localizePath('/compress-image-for-email', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.forEmail}</a></li>
           <li><a href={localizePath('/compress-image-without-losing-quality', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.keepQuality}</a></li>
           <li><a href={localizePath('/compress-image-without-uploading', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.privacyArch}</a></li>
           <li><a href={localizePath('/about', locale)} class="hover:text-[#C2410C] dark:hover:text-[#FB923C]">{ui.about}</a></li>
@@ -113,7 +252,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="mt-6 pt-6 border-t border-[#D6D3D1] dark:border-[#3F3A36] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#57534E] dark:text-[#A8A29E]">
-      <p>&copy; {year} ImageCompressPlus. {ui.copyrightSuffix}</p>
+      <p>&copy; {year} {ui.copyrightSuffix}</p>
       <div class="flex flex-wrap items-center gap-4">
         <a href={localizePath('/privacy-policy', locale)} class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.privacy}</a>
         <a href={localizePath('/terms', locale)} class="hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.terms}</a>

@@ -11,11 +11,13 @@ import {
   type LocaleCode,
 } from '../../../i18n/locales';
 import { getLocalizedGuideArticles } from '../../../i18n/guidesI18n';
+import { isLocalePageIndexable } from '../../../i18n/quality';
 import { getUi } from '../../../i18n/ui';
 import {
   buildArticleSchema,
   buildBreadcrumbSchema,
   buildFAQPageSchema,
+  buildHowToSchema,
 } from '../../../lib/seo/structuredData';
 
 export function getStaticPaths() {
@@ -43,6 +45,9 @@ const { lang, article } = Astro.props;
 const localeConfig = getLocaleConfig(lang);
 const commonUi = getUi(lang).common;
 const canonicalPath = localizePath(`/guides/${article.slug}`, lang);
+const isNoindex = !isLocalePageIndexable(lang, `/guides/${article.slug}`, {
+  isHandWritten: false,
+});
 
 const breadcrumbs = [
   { name: commonUi.home, url: localizePath('/', lang) },
@@ -62,22 +67,34 @@ const schemas: Record<string, unknown>[] = [
   }),
 ];
 
+if (article.steps && article.steps.length > 0) {
+  schemas.push(
+    buildHowToSchema({
+      name: article.title,
+      description: article.metaDescription,
+      steps: article.steps,
+      inLanguage: localeConfig.bcp47,
+    }),
+  );
+}
+
 if (article.faqs && article.faqs.length > 0) {
   schemas.push(buildFAQPageSchema(article.faqs, localeConfig.bcp47));
 }
 ---
 
 <BaseLayout
-  title={`${article.title} | ImageCompressPlus`}
+  title={article.metaTitle ?? `${article.title} | ImageCompressPlus`}
   description={article.metaDescription}
   canonicalPath={canonicalPath}
   locale={lang}
   ogType="article"
+  noindex={isNoindex}
   structuredData={schemas}
 >
   <article class="max-w-4xl mx-auto px-6 pt-8 pb-14 space-y-8">
     <header class="space-y-4 pb-6 border-b border-[#D6D3D1] dark:border-[#3F3A36]">
-      <Breadcrumbs items={breadcrumbs} />
+      <Breadcrumbs items={breadcrumbs} locale={lang} />
       <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">
         {article.category} · {article.readTime} · {commonUi.updated} {article.publishedDate}
       </p>
@@ -89,6 +106,45 @@ if (article.faqs && article.faqs.length > 0) {
         {article.directAnswer}
       </div>
     </header>
+
+    {article.fasterWay && (
+      <section class="p-5 rounded-xl border border-[#C2410C]/40 bg-[#FAFAF9] dark:bg-[#1C1917] space-y-3">
+        <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {article.fasterWay.heading}
+        </h2>
+        <p class="text-sm sm:text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          {article.fasterWay.body}
+        </p>
+        <div class="flex flex-wrap gap-3 text-sm pt-1">
+          <a
+            href={article.fasterWay.ctaHref.startsWith(`/${lang}/`) || article.fasterWay.ctaHref === `/${lang}` ? article.fasterWay.ctaHref : localizePath(article.fasterWay.ctaHref, lang)}
+            class="px-4 py-2 rounded-lg bg-[#C2410C] text-[#FAFAF9] font-semibold hover:bg-[#9A3412] transition-colors"
+          >
+            {article.fasterWay.ctaLabel} &rarr;
+          </a>
+          {article.fasterWay.secondaryHref && article.fasterWay.secondaryLabel && (
+            <a
+              href={article.fasterWay.secondaryHref.startsWith(`/${lang}/`) || article.fasterWay.secondaryHref === `/${lang}` ? article.fasterWay.secondaryHref : localizePath(article.fasterWay.secondaryHref, lang)}
+              class="px-4 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#292524] hover:border-[#C2410C] font-semibold text-[#1C1917] dark:text-[#F5F5F4]"
+            >
+              {article.fasterWay.secondaryLabel}
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+
+    {article.steps && article.steps.length > 0 && (
+      <section class="space-y-3">
+        <ol class="list-decimal pl-5 space-y-2.5 text-sm sm:text-base text-[#57534E] dark:text-[#A8A29E]">
+          {article.steps.map((step) => (
+            <li>
+              <strong class="text-[#1C1917] dark:text-[#F5F5F4]">{step.name}:</strong> {step.text}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
 
     <div class="space-y-8">
       {article.sections.map((section) => (
@@ -164,7 +220,7 @@ if (article.faqs && article.faqs.length > 0) {
       <div class="flex flex-wrap gap-3 text-sm">
         {article.relatedLinks.map((link) => (
           <a
-            href={link.href}
+            href={link.href.startsWith(`/${lang}/`) || link.href === `/${lang}` ? link.href : localizePath(link.href, lang)}
             class="px-3.5 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] font-semibold"
           >
             {link.label} &rarr;

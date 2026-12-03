@@ -138,7 +138,8 @@ export const SUPPORTED_LOCALES: LocaleConfig[] = [
     priority: 9,
     bcp47: 'ar',
     hreflang: 'ar',
-    ogLocale: 'ar_AR',
+    // Open Graph requires ISO 3166-1 alpha-2 country code; ar_SA avoids invalid region code AR.
+    ogLocale: 'ar_SA',
     dir: 'rtl',
     urlPrefix: '/ar',
     nativeName: 'العربية',
@@ -228,9 +229,16 @@ export function stripLocaleFromPath(pathname: string): {
 /**
  * Returns full hreflang alternate link descriptors for any localized base route.
  */
-export function getHreflangAlternates(basePath: string, domain: string) {
+export function getHreflangAlternates(
+  basePath: string,
+  domain: string,
+  localeFilter?: (locale: LocaleCode) => boolean,
+) {
   const normalizedBase = basePath === '/' ? '/' : basePath.replace(/\/+$/, '');
-  const alternates = SUPPORTED_LOCALES.map((loc) => ({
+  const eligibleLocales = localeFilter
+    ? SUPPORTED_LOCALES.filter((loc) => localeFilter(loc.code))
+    : SUPPORTED_LOCALES;
+  const alternates = eligibleLocales.map((loc) => ({
     locale: loc.code,
     hreflang: loc.hreflang,
     ogLocale: loc.ogLocale,

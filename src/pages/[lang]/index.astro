@@ -14,9 +14,11 @@ import {
   localizePath,
   type LocaleCode,
 } from '../../i18n/locales';
-import { HOME_CONTENT } from '../../i18n/homeAndTools';
+import { HOME_CONTENT, type HomePageContent } from '../../i18n/homeAndTools';
 import { getLocalizedGuideArticles } from '../../i18n/guidesI18n';
 import { getExtensionsUi } from '../../i18n/extensionsUi';
+import { READY_LOCALE_SLUGS, isLocalePageIndexable } from '../../i18n/quality';
+import { getGenericKeywordVariants, textContainsKeyword } from '../../i18n/localeKeywords';
 import {
   buildFAQPageSchema,
   buildHowToSchema,
@@ -41,6 +43,57 @@ const extUi = getExtensionsUi(lang);
 const guides = getLocalizedGuideArticles(lang).slice(0, 3);
 const canonicalPath = localizePath('/', lang);
 
+function extractHomeText(h: HomePageContent): string {
+  return [
+    h.subtitle,
+    ...h.benefits.flatMap((b) => [b.title, b.desc]),
+    h.targetGridHeading ?? '',
+    h.targetGridSubtitle ?? '',
+    ...(h.targetSizeCards?.map((c) => `${c.label} ${c.note}`) ?? []),
+    h.howToHeading,
+    h.howToIntro,
+    ...h.steps.flatMap((s) => [s.title, s.desc]),
+    h.formatsHeading,
+    h.formatsSubheading,
+    ...h.formatCards.flatMap((c) => [c.title, c.desc]),
+    h.batchTitle,
+    h.batchDesc,
+    h.resizerTitle,
+    h.resizerDesc,
+    h.architectureHeading ?? '',
+    ...(h.architectureParagraphs ?? []),
+    h.formatsNote,
+    h.referenceHeading,
+    h.referenceSubheading,
+    ...h.faqs.flatMap((f) => [f.q, f.a]),
+  ].join(' ');
+}
+
+const enWordCount = extractHomeText(HOME_CONTENT.en).trim().split(/\s+/).filter(Boolean).length;
+const visibleText = extractHomeText(copy);
+const isHandWritten = lang === 'es' || lang === 'pt' || lang === 'id' || lang === 'hi';
+const g2 = getGenericKeywordVariants('G2', lang);
+const isNoindex = !isLocalePageIndexable(lang, '/', {
+  isHandWritten,
+  usedEnglishFallback: !isHandWritten,
+  visibleText,
+  englishWordCount: enWordCount,
+  title: copy.title,
+  h1: copy.h1,
+  hasVariantAInTitleAndH1: g2
+    ? textContainsKeyword(copy.title, g2.variantA) && textContainsKeyword(copy.h1, g2.variantA)
+    : true,
+  hasVariantBOnPage: g2
+    ? textContainsKeyword(`${copy.description} ${visibleText}`, g2.variantB)
+    : true,
+});
+
+const readySet = READY_LOCALE_SLUGS[lang];
+const targetPresetsForLang =
+  readySet && readySet.size > 0
+    ? INDEXABLE_TARGET_PRESETS_KB.filter((kb) => readySet.has(formatPresetSlug(kb)))
+    : INDEXABLE_TARGET_PRESETS_KB;
+
 const schemas = [
   buildSoftwareAppSchema({
     name: copy.softwareName,
@@ -63,6 +116,7 @@ const schemas = [
   description={copy.description}
   canonicalPath={canonicalPath}
   locale={lang}
+  noindex={isNoindex}
   structuredData={schemas}
 >
   {/* Hero & Immediately Accessible Compression Tool */}
@@ -91,7 +145,7 @@ const schemas = [
           <span class="font-semibold text-[#57534E] dark:text-[#A8A29E] me-1">
             {copy.targetSizePagesLabel}
           </span>
-          {INDEXABLE_TARGET_PRESETS_KB.map((kb) => (
+          {targetPresetsForLang.map((kb) => (
             <a
               href={localizePath(formatPresetSlug(kb), lang)}
               class="px-3 py-1 rounded-full border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] text-[#57534E] dark:text-[#A8A29E] font-mono tabular-nums transition-colors duration-150"
@@ -122,6 +176,48 @@ const schemas = [
     </div>
   </section>
 
+  {/* Choose Your Target Size Hub Grid */}
+  {copy.targetSizeCards && copy.targetSizeCards.length > 0 && (
+    <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4] leading-tight">
+            {copy.targetGridHeading}
+          </h2>
+          {copy.targetGridSubtitle && (
+            <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+              {copy.targetGridSubtitle}
+            </p>
+          )}
+        </div>
+        {copy.targetGridCta && (
+          <a
+            href={localizePath('/reduce-image-size-in-kb', lang)}
+            class="text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+          >
+            {copy.targetGridCta} &rarr;
+          </a>
+        )}
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {copy.targetSizeCards
+          .filter((item) => !readySet || readySet.size === 0 || readySet.has(formatPresetSlug(item.kb)))
+          .map((item) => (
+            <a
+              href={localizePath(formatPresetSlug(item.kb), lang)}
+              class="p-4 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] transition-colors space-y-1 block"
+            >
+              <span class="text-sm font-display font-bold text-[#C2410C] dark:text-[#FB923C]">
+                {item.label}
+              </span>
+              <p class="text-xs text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{item.note}</p>
+            </a>
+          ))}
+      </div>
+    </section>
+  )}
+
   {/* How to Compress Images (AEO Step-by-Step) */}
   <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60 space-y-6">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -134,7 +230,7 @@ const schemas = [
         </p>
       </div>
       <a
-        href={localizePath('/compress-image', lang)}
+        href={localizePath('/reduce-image-size-in-kb', lang)}
         class="text-sm font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
       >
         {copy.howToCta} &rarr;
@@ -209,6 +305,17 @@ const schemas = [
         </a>
       </div>
     </div>
+
+    {copy.architectureHeading && copy.architectureParagraphs && copy.architectureParagraphs.length > 0 && (
+      <div class="p-6 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#FAFAF9] dark:bg-[#1C1917] space-y-3">
+        <h3 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {copy.architectureHeading}
+        </h3>
+        {copy.architectureParagraphs.map((para) => (
+          <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{para}</p>
+        ))}
+      </div>
+    )}
 
     <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
       <a
@@ -291,20 +398,20 @@ const schemas = [
 
   {/* AEO Frequently Asked Questions */}
   <section class="max-w-[1200px] mx-auto px-6 py-10 border-t border-[#D6D3D1]/60 dark:border-[#3F3A36]/60">
-    <div class="max-w-3xl space-y-6">
+    <div class="max-w-4xl space-y-6">
       <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
         {copy.faqHeading}
       </h2>
       <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
         {copy.faqs.map((item) => (
           <details class="group p-5">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-base text-[#1C1917] dark:text-[#F5F5F4]">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-base text-[#1C1917] dark:text-[#F5F5F4] text-start">
               <span>{item.q}</span>
               <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">
                 +
               </span>
             </summary>
-            <p class="mt-3 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{item.a}</p>
+            <p class="mt-3 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed text-start">{item.a}</p>
           </details>
         ))}
       </div>

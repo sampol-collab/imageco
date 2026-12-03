@@ -6,9 +6,9 @@ export const SITE_CONFIG = {
   brand: 'ImageCompressPlus',
   domain: 'https://imagecompressplus.com',
   tagline: 'Compress Images. Keep Quality. Save Space.',
-  defaultTitle: 'Free Online Image Compressor – Reduce Image to KB | ImageCompressPlus',
+  defaultTitle: 'Free Image Compressor – Compress Image to KB Online',
   defaultDescription:
-    'Compress JPG, JPEG, PNG, and WebP images to your desired KB size directly in your browser. Get instant before-and-after previews, clear image quality feedback, batch compression, and convenient ZIP downloads.',
+    'Compress JPG, JPEG, PNG, and WebP images to any target KB or MB size directly in your browser. Preview before and after, resize photos, and download ZIPs.',
   ogImagePath: '/og-image.png',
   supportEmail: 'support@imagecompressplus.com',
   googleSiteVerification,
@@ -34,7 +34,7 @@ export const TARGET_SIZE_PRESETS_KB = [
 ] as const;
 
 export const INDEXABLE_TARGET_PRESETS_KB = [
-  10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1024,
+  10, 20, 25, 30, 40, 50, 75, 100, 150, 200, 300, 500, 1024,
 ] as const;
 
 const INDEXABLE_TARGET_SET = new Set<number>(INDEXABLE_TARGET_PRESETS_KB);

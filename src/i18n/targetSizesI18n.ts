@@ -2,129 +2,262 @@ import type { LocaleCode } from './locales';
 import { TARGET_SIZE_PROFILES, type TargetSizeProfile } from '../data/targetSizes';
 import { TARGET_MILESTONES_A } from './targetMilestonesA';
 import { TARGET_MILESTONES_B } from './targetMilestonesB';
+import { TARGET_SIZES_WAVE_L1 } from './targetSizesWaveL1';
 
 export interface TargetSizeSectionLabels {
   presetPrefix: string;
+  whatMeansHeading: (label: string) => string;
   recommendedDimensions: string;
   bestOutputFormat: string;
   typicalQualityRange: string;
-  commonUseCases: (label: string) => string;
-  practicalLimitations: (label: string) => string;
   howToCompress: (label: string) => string;
+  situationsHeading: (label: string) => string;
+  commonUseCases: (label: string) => string;
+  tableHeading: (label: string) => string;
+  practicalLimitations: (label: string) => string;
+  tipsHeading: (label: string) => string;
   faqHeading: (label: string) => string;
+  smallerTarget: (label: string) => string;
+  largerTarget: (label: string) => string;
+  relatedToolsHeading: string;
+  allKbHubLabel: string;
+  jpgCompressor: string;
+  pngCompressor: string;
+  bulkToSize: (label: string) => string;
   otherTargetSizes: string;
+  otherTargetChipLabel: (label: string) => string;
 }
 
 export const TARGET_SIZE_LABELS: Record<LocaleCode, TargetSizeSectionLabels> = {
   en: {
     presetPrefix: 'Preset:',
+    whatMeansHeading: (l) => `What ${l} actually means for images`,
     recommendedDimensions: 'Recommended Dimensions',
     bestOutputFormat: 'Best Output Format',
     typicalQualityRange: 'Typical Quality Range',
-    commonUseCases: (l) => `Common ${l} Use Cases`,
-    practicalLimitations: (l) => `Practical Limitations at ${l}`,
     howToCompress: (l) => `How to Compress an Image to ${l}`,
+    situationsHeading: (l) => `Situations where ${l} is the right target`,
+    commonUseCases: (l) => `Common ${l} Use Cases`,
+    tableHeading: (l) => `What format and pixel size work best for ${l}`,
+    practicalLimitations: (l) => `Practical Limitations at ${l}`,
+    tipsHeading: (l) => `What to do if your file is still over ${l}`,
     faqHeading: (l) => `${l} Compression Questions`,
+    smallerTarget: (l) => `Smaller target: ${l}`,
+    largerTarget: (l) => `Larger target: ${l}`,
+    relatedToolsHeading: 'Related Tools & Compression Guides',
+    allKbHubLabel: 'All KB Size Targets Hub',
+    jpgCompressor: 'JPG Compressor',
+    pngCompressor: 'PNG Compressor',
+    bulkToSize: (l) => `Bulk Compress Images to ${l}`,
     otherTargetSizes: 'Other Target File Sizes',
+    otherTargetChipLabel: (l) => `Compress image to ${l}`,
   },
   es: {
     presetPrefix: 'Preajuste:',
+    whatMeansHeading: (l) => `Qué implica realmente ${l} para tus imágenes`,
     recommendedDimensions: 'Dimensiones recomendadas',
     bestOutputFormat: 'Mejor formato de salida',
     typicalQualityRange: 'Rango de calidad típico',
-    commonUseCases: (l) => `Usos frecuentes de ${l}`,
-    practicalLimitations: (l) => `Limitaciones prácticas en ${l}`,
     howToCompress: (l) => `Cómo comprimir una imagen a ${l}`,
+    situationsHeading: (l) => `Cuándo ${l} es el límite adecuado`,
+    commonUseCases: (l) => `Usos frecuentes de ${l}`,
+    tableHeading: (l) => `Qué formato y píxeles funcionan mejor para ${l}`,
+    practicalLimitations: (l) => `Limitaciones prácticas en ${l}`,
+    tipsHeading: (l) => `Qué hacer si tu archivo sigue pasando de ${l}`,
     faqHeading: (l) => `Preguntas sobre compresión a ${l}`,
+    smallerTarget: (l) => `Objetivo menor: ${l}`,
+    largerTarget: (l) => `Objetivo mayor: ${l}`,
+    relatedToolsHeading: 'Herramientas y Guías Relacionadas',
+    allKbHubLabel: 'Todos los Límites en KB',
+    jpgCompressor: 'Compresor JPG',
+    pngCompressor: 'Compresor PNG',
+    bulkToSize: (l) => `Comprimir lote a ${l}`,
     otherTargetSizes: 'Otros tamaños objetivo',
+    otherTargetChipLabel: (l) => `Comprimir imagen a ${l}`,
   },
   pt: {
     presetPrefix: 'Predefinição:',
+    whatMeansHeading: (l) => `O que ${l} realmente significa nas imagens`,
     recommendedDimensions: 'Dimensões recomendadas',
     bestOutputFormat: 'Melhor formato de saída',
     typicalQualityRange: 'Faixa típica de qualidade',
-    commonUseCases: (l) => `Usos comuns para ${l}`,
-    practicalLimitations: (l) => `Limitações práticas em ${l}`,
     howToCompress: (l) => `Como comprimir uma imagem para ${l}`,
+    situationsHeading: (l) => `Situações em que ${l} é a meta ideal`,
+    commonUseCases: (l) => `Usos comuns para ${l}`,
+    tableHeading: (l) => `Qual formato e largura funcionam melhor em ${l}`,
+    practicalLimitations: (l) => `Limitações práticas em ${l}`,
+    tipsHeading: (l) => `O que fazer se o arquivo continuar acima de ${l}`,
     faqHeading: (l) => `Perguntas sobre compressão para ${l}`,
+    smallerTarget: (l) => `Meta menor: ${l}`,
+    largerTarget: (l) => `Meta maior: ${l}`,
+    relatedToolsHeading: 'Ferramentas e Guias Relacionados',
+    allKbHubLabel: 'Central de Metas em KB',
+    jpgCompressor: 'Compressor JPG',
+    pngCompressor: 'Compressor PNG',
+    bulkToSize: (l) => `Comprimir lote para ${l}`,
     otherTargetSizes: 'Outros tamanhos desejados',
+    otherTargetChipLabel: (l) => `Comprimir imagem para ${l}`,
   },
   fr: {
     presetPrefix: 'Préréglage :',
+    whatMeansHeading: (l) => `Ce que ${l} représente concrètement pour vos images`,
     recommendedDimensions: 'Dimensions recommandées',
     bestOutputFormat: 'Meilleur format de sortie',
     typicalQualityRange: 'Plage de qualité habituelle',
-    commonUseCases: (l) => `Usages courants à ${l}`,
-    practicalLimitations: (l) => `Limites pratiques à ${l}`,
     howToCompress: (l) => `Comment compresser une image à ${l}`,
+    situationsHeading: (l) => `Quand ${l} est la bonne cible`,
+    commonUseCases: (l) => `Usages courants à ${l}`,
+    tableHeading: (l) => `Quel format et quelle résolution choisir pour ${l}`,
+    practicalLimitations: (l) => `Limites pratiques à ${l}`,
+    tipsHeading: (l) => `Que faire si votre fichier dépasse encore ${l}`,
     faqHeading: (l) => `Questions fréquentes (${l})`,
+    smallerTarget: (l) => `Cible inférieure : ${l}`,
+    largerTarget: (l) => `Cible supérieure : ${l}`,
+    relatedToolsHeading: 'Outils et Guides Associés',
+    allKbHubLabel: 'Tous les Objectifs Ko',
+    jpgCompressor: 'Compresseur JPG',
+    pngCompressor: 'Compresseur PNG',
+    bulkToSize: (l) => `Compresser un lot à ${l}`,
     otherTargetSizes: 'Autres tailles cibles',
+    otherTargetChipLabel: (l) => `Compresser une image à ${l}`,
   },
   de: {
     presetPrefix: 'Preset:',
+    whatMeansHeading: (l) => `Was ${l} bei Bildern praktisch bedeutet`,
     recommendedDimensions: 'Empfohlene Bildmaße',
     bestOutputFormat: 'Bestes Ausgabeformat',
     typicalQualityRange: 'Typischer Qualitätsbereich',
-    commonUseCases: (l) => `Typische Einsatzbereiche für ${l}`,
-    practicalLimitations: (l) => `Praktische Grenzen bei ${l}`,
     howToCompress: (l) => `So komprimieren Sie ein Bild auf ${l}`,
+    situationsHeading: (l) => `Wann ${l} die richtige Zielgröße ist`,
+    commonUseCases: (l) => `Typische Einsatzbereiche für ${l}`,
+    tableHeading: (l) => `Welches Format und welche Pixelmaße zu ${l} passen`,
+    practicalLimitations: (l) => `Praktische Grenzen bei ${l}`,
+    tipsHeading: (l) => `Was tun, wenn die Datei noch über ${l} liegt`,
     faqHeading: (l) => `Fragen zur ${l}-Komprimierung`,
+    smallerTarget: (l) => `Kleineres Ziel: ${l}`,
+    largerTarget: (l) => `Größeres Ziel: ${l}`,
+    relatedToolsHeading: 'Verwandte Tools & Ratgeber',
+    allKbHubLabel: 'Alle KB-Zielgrößen',
+    jpgCompressor: 'JPG-Kompressor',
+    pngCompressor: 'PNG-Kompressor',
+    bulkToSize: (l) => `Stapel auf ${l} komprimieren`,
     otherTargetSizes: 'Weitere Zielgrößen',
+    otherTargetChipLabel: (l) => `Bild auf ${l} komprimieren`,
   },
   ja: {
     presetPrefix: '目標:',
+    whatMeansHeading: (l) => `${l}という容量上限の技術的な意味`,
     recommendedDimensions: '推奨ピクセルサイズ',
     bestOutputFormat: '最適な出力形式',
     typicalQualityRange: '想定品質レンジ',
-    commonUseCases: (l) => `${l}圧縮の主な用途`,
-    practicalLimitations: (l) => `${l}圧縮における技術的注意点`,
     howToCompress: (l) => `画像を${l}以下に圧縮する手順`,
+    situationsHeading: (l) => `${l}が最適な主な場面`,
+    commonUseCases: (l) => `${l}圧縮の主な用途`,
+    tableHeading: (l) => `${l}に適した形式とピクセル幅`,
+    practicalLimitations: (l) => `${l}圧縮における技術的注意点`,
+    tipsHeading: (l) => `まだ${l}を超える場合の対処法`,
     faqHeading: (l) => `${l}圧縮に関するよくある質問`,
+    smallerTarget: (l) => `より小さい目標: ${l}`,
+    largerTarget: (l) => `より大きい目標: ${l}`,
+    relatedToolsHeading: '関連ツール・圧縮ガイド',
+    allKbHubLabel: 'すべてのKB目標ページ',
+    jpgCompressor: 'JPG圧縮ツール',
+    pngCompressor: 'PNG圧縮ツール',
+    bulkToSize: (l) => `複数画像を${l}に一括圧縮`,
     otherTargetSizes: 'その他の目標サイズ',
+    otherTargetChipLabel: (l) => `画像を${l}に圧縮`,
   },
   'zh-cn': {
     presetPrefix: '目标预设：',
+    whatMeansHeading: (l) => `${l} 体积上限的实际含义`,
     recommendedDimensions: '推荐像素尺寸',
     bestOutputFormat: '最佳输出格式',
     typicalQualityRange: '常见画质范围',
-    commonUseCases: (l) => `${l} 常见应用场景`,
-    practicalLimitations: (l) => `${l} 目标的物理限制说明`,
     howToCompress: (l) => `如何将图片压缩到 ${l}`,
+    situationsHeading: (l) => `适合设置 ${l} 上限的场景`,
+    commonUseCases: (l) => `${l} 常见应用场景`,
+    tableHeading: (l) => `压缩到 ${l} 推荐的格式与分辨率`,
+    practicalLimitations: (l) => `${l} 目标的物理限制说明`,
+    tipsHeading: (l) => `文件仍然超过 ${l} 时的处理建议`,
     faqHeading: (l) => `${l} 压缩常见问题`,
+    smallerTarget: (l) => `更小目标：${l}`,
+    largerTarget: (l) => `更大目标：${l}`,
+    relatedToolsHeading: '相关工具与压缩教程',
+    allKbHubLabel: '全部 KB 目标汇总',
+    jpgCompressor: 'JPG 压缩器',
+    pngCompressor: 'PNG 压缩器',
+    bulkToSize: (l) => `批量压缩图片到 ${l}`,
     otherTargetSizes: '其他目标大小页面',
+    otherTargetChipLabel: (l) => `将图片压缩到 ${l}`,
   },
   hi: {
     presetPrefix: 'प्रीसेट:',
+    whatMeansHeading: (l) => `इमेज के लिए ${l} सीमा का वास्तविक अर्थ`,
     recommendedDimensions: 'सुझाए गए डाइमेंशन',
     bestOutputFormat: 'सर्वोत्तम आउटपुट फॉर्मेट',
     typicalQualityRange: 'सामान्य क्वालिटी रेंज',
-    commonUseCases: (l) => `${l} के प्रमुख उपयोग`,
-    practicalLimitations: (l) => `${l} पर व्यावहारिक सीमाएं`,
     howToCompress: (l) => `इमेज को ${l} तक कैसे कंप्रेस करें`,
+    situationsHeading: (l) => `वे स्थितियाँ जहाँ ${l} सही लक्ष्य है`,
+    commonUseCases: (l) => `${l} के प्रमुख उपयोग`,
+    tableHeading: (l) => `${l} के लिए उपयुक्त फॉर्मेट और पिक्सल साइज`,
+    practicalLimitations: (l) => `${l} पर व्यावहारिक सीमाएं`,
+    tipsHeading: (l) => `यदि फाइल अभी भी ${l} से बड़ी है तो क्या करें`,
     faqHeading: (l) => `${l} कम्प्रेशन से जुड़े प्रश्न`,
+    smallerTarget: (l) => `छोटा साइज: ${l}`,
+    largerTarget: (l) => `बड़ा साइज: ${l}`,
+    relatedToolsHeading: 'संबंधित टूल्स और गाइड',
+    allKbHubLabel: 'सभी KB टारगेट पेज',
+    jpgCompressor: 'JPG कंप्रेसर',
+    pngCompressor: 'PNG कंप्रेसर',
+    bulkToSize: (l) => `कई इमेज एक साथ ${l} में कंप्रेस करें`,
     otherTargetSizes: 'अन्य टारगेट साइज',
+    otherTargetChipLabel: (l) => `इमेज को ${l} में कंप्रेस करें`,
   },
   ar: {
     presetPrefix: 'الهدف:',
+    whatMeansHeading: (l) => `ماذا يعني حد ${l} عمليًا للصور`,
     recommendedDimensions: 'الأبعاد الموصى بها',
     bestOutputFormat: 'أفضل صيغة إخراج',
     typicalQualityRange: 'نطاق الجودة المعتاد',
-    commonUseCases: (l) => `أبرز استخدامات حجم ${l}`,
-    practicalLimitations: (l) => `الحدود العملية عند ${l}`,
     howToCompress: (l) => `كيفية ضغط صورة إلى ${l}`,
+    situationsHeading: (l) => `حالات يكون فيها ${l} الهدف المناسب`,
+    commonUseCases: (l) => `أبرز استخدامات حجم ${l}`,
+    tableHeading: (l) => `أفضل صيغة وأبعاد بكسل لحجم ${l}`,
+    practicalLimitations: (l) => `الحدود العملية عند ${l}`,
+    tipsHeading: (l) => `ماذا تفعل إذا بقيت الصورة أكبر من ${l}`,
     faqHeading: (l) => `أسئلة شائعة حول الضغط إلى ${l}`,
+    smallerTarget: (l) => `حجم أصغر: ${l}`,
+    largerTarget: (l) => `حجم أكبر: ${l}`,
+    relatedToolsHeading: 'أدوات وأدلة ذات صلة',
+    allKbHubLabel: 'جميع أهداف الكيلوبايت',
+    jpgCompressor: 'ضاغط JPG',
+    pngCompressor: 'ضاغط PNG',
+    bulkToSize: (l) => `ضغط مجموعة صور إلى ${l}`,
     otherTargetSizes: 'أحجام مستهدفة أخرى',
+    otherTargetChipLabel: (l) => `ضغط الصورة إلى ${l}`,
   },
   id: {
     presetPrefix: 'Preset:',
+    whatMeansHeading: (l) => `Arti sebenarnya batas ${l} pada gambar`,
     recommendedDimensions: 'Dimensi Disarankan',
     bestOutputFormat: 'Format Output Terbaik',
     typicalQualityRange: 'Rentang Kualitas Umum',
-    commonUseCases: (l) => `Penggunaan Umum ${l}`,
-    practicalLimitations: (l) => `Batasan Praktis pada ${l}`,
     howToCompress: (l) => `Cara Mengompres Gambar ke ${l}`,
+    situationsHeading: (l) => `Situasi di mana ${l} adalah target paling tepat`,
+    commonUseCases: (l) => `Penggunaan Umum ${l}`,
+    tableHeading: (l) => `Format dan ukuran piksel terbaik untuk ${l}`,
+    practicalLimitations: (l) => `Batasan Praktis pada ${l}`,
+    tipsHeading: (l) => `Yang perlu dilakukan jika file masih di atas ${l}`,
     faqHeading: (l) => `Pertanyaan seputar Kompresi ${l}`,
+    smallerTarget: (l) => `Target lebih kecil: ${l}`,
+    largerTarget: (l) => `Target lebih besar: ${l}`,
+    relatedToolsHeading: 'Alat & Panduan Terkait',
+    allKbHubLabel: 'Semua Preset Ukuran KB',
+    jpgCompressor: 'Kompresor JPG',
+    pngCompressor: 'Kompresor PNG',
+    bulkToSize: (l) => `Kompres Massal ke ${l}`,
     otherTargetSizes: 'Ukuran Target Lainnya',
+    otherTargetChipLabel: (l) => `Kompres gambar ke ${l}`,
   },
 };
 
@@ -1121,6 +1254,11 @@ const LOCALE_TARGET_TEMPLATES: Record<Exclude<LocaleCode, 'en'>, LocaleTargetTem
   },
 };
 
+export function hasHandWrittenTargetOverride(slug: string, locale: LocaleCode): boolean {
+  if (locale === 'en') return true;
+  return Boolean(TARGET_SIZES_WAVE_L1[locale]?.[slug]);
+}
+
 export function getLocalizedTargetSizeProfile(
   slug: string,
   locale: LocaleCode = 'en',
@@ -1128,6 +1266,15 @@ export function getLocalizedTargetSizeProfile(
   const base = TARGET_SIZE_PROFILES.find((p) => p.slug === slug);
   if (!base) return undefined;
   if (locale === 'en') return base;
+
+  const waveL1Override = TARGET_SIZES_WAVE_L1[locale]?.[slug];
+  if (waveL1Override) {
+    return {
+      slug: base.slug,
+      kb: base.kb,
+      ...waveL1Override,
+    };
+  }
 
   const milestoneOverride =
     locale in TARGET_MILESTONES_A

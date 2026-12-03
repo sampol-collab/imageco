@@ -1,0 +1,417 @@
+wave,owner_page,role,keyword,monthly_volume,difficulty,cpc_usd,intent,tier,opportunity_score
+DO NOT TARGET,SKIP,skip,i love image compressor,27100,55,0.2,navigational,Skip,12195
+DO NOT TARGET,SKIP,skip,adobe compress image,50000,76,4.2,navigational,Skip,12000
+DO NOT TARGET,SKIP,skip,pi7 image compressor,12100,15,0.1,navigational,Skip,10285
+DO NOT TARGET,SKIP,skip,optimizilla image compressor,22200,58,0.2,navigational,Skip,9324
+DO NOT TARGET,SKIP,skip,does google photos compress images,8100,24,0.2,informational,Skip,6156
+DO NOT TARGET,SKIP,skip,compress images online i love pdf,12100,55,0.85,navigational,Skip,5445
+DO NOT TARGET,SKIP,skip,adobe image compressor,12100,68,4.5,navigational,Skip,3872
+DO NOT TARGET,SKIP,skip,sharper image compression boots,5400,35,0.15,commercial,Skip,3510
+DO NOT TARGET,SKIP,skip,does discord compress images,3600,12,0.1,informational,Skip,3168
+DO NOT TARGET,SKIP,skip,image compressor adobe,8100,65,4.25,navigational,Skip,2835
+DO NOT TARGET,SKIP,skip,sharper image compression,4400,40,0.3,navigational,Skip,2640
+DO NOT TARGET,SKIP,skip,discord image compressor,3600,28,0.12,informational,Skip,2592
+DO NOT TARGET,SKIP,skip,image compressor for discord,2900,25,0.15,informational,Skip,2175
+DO NOT TARGET,SKIP,skip,caesium image compressor,1600,32,0.05,navigational,Skip,1088
+DO NOT TARGET,SKIP,skip,costco sharper image compression boots,1300,22,0.1,navigational,Skip,1014
+DO NOT TARGET,SKIP,skip,p7 image compressor,800,10,0.05,navigational,Skip,720
+DO NOT TARGET,SKIP,skip,sharper image compression boots review,700,18,0.2,commercial,Skip,574
+DO NOT TARGET,SKIP,skip,llzon image compressor,400,5,0.02,navigational,Skip,380
+DO NOT TARGET,SKIP,skip,i love compress image,150,10,0.05,informational,Skip,135
+W1,/compress-image-to-100kb,primary,compress image to 100kb,135000,52,0.65,transactional,Tier 3 - Later,64800
+W1,/compress-image-to-100kb,secondary,compress image online to 100kb,40500,41,0.95,transactional,Tier 2 - Next,23895
+W1,/compress-image-to-100kb,secondary,image compressor to 100kb,33100,38,0.6,transactional,Tier 2 - Next,20522
+W1,/compress-image-to-100kb,secondary,image compression to 100 kb,22200,32,0.55,transactional,Tier 1 - Start now,15096
+W1,/compress-image-to-100kb,secondary,compress image below 100kb,22000,35,0.5,transactional,Tier 1 - Start now,14300
+W1,/compress-image-to-100kb,secondary,image compression 100kb,18000,32,0.55,transactional,Tier 1 - Start now,12240
+W1,/compress-image-to-100kb,secondary,photo under 100kb,8100,35,0.7,transactional,Tier 1 - Start now,5265
+W1,/compress-image-to-100kb,secondary,how to compress an image to 100kb,8100,40,0.35,informational,Tier 2 - Next,4860
+W1,/compress-image-to-100kb,secondary,image file size less than 100kb,5400,42,0.85,transactional,Tier 2 - Next,3132
+W1,/compress-image-to-10kb,primary,compress image to 10kb,33000,42,0.45,transactional,Tier 2 - Next,19140
+W1,/compress-image-to-10kb,secondary,image compressor to 10kb,9900,30,0.3,transactional,Tier 1 - Start now,6930
+W1,/compress-image-to-10kb,secondary,image compression to 10 kb,2900,20,0.4,transactional,Tier 1 - Start now,2320
+W1,/compress-image-to-150kb,primary,compress image to 150kb,5000,22,0.4,transactional,Tier 1 - Start now,3900
+W1,/compress-image-to-150kb,secondary,image under 150kb,1100,19,0.35,transactional,Tier 1 - Start now,891
+W1,/compress-image-to-1mb,primary,compress image to 1mb,8800,38,0.3,transactional,Tier 2 - Next,5456
+W1,/compress-image-to-1mb,secondary,image under 1mb,4400,25,0.25,transactional,Tier 1 - Start now,3300
+W1,/compress-image-to-1mb,secondary,image compression to 1 mb,3200,28,0.65,transactional,Tier 1 - Start now,2304
+W1,/compress-image-to-200kb,primary,compress image to 200kb,33000,30,0.5,transactional,Tier 1 - Start now,23100
+W1,/compress-image-to-200kb,secondary,image compressor to 200kb,14800,35,0.55,transactional,Tier 1 - Start now,9620
+W1,/compress-image-to-200kb,secondary,compress image below 200kb,9500,28,0.45,transactional,Tier 1 - Start now,6840
+W1,/compress-image-to-200kb,secondary,picture under 200kb,2900,24,0.4,transactional,Tier 1 - Start now,2204
+W1,/compress-image-to-200kb,secondary,image compression to 200 kb,1900,30,0.4,transactional,Tier 1 - Start now,1330
+W1,/compress-image-to-20kb,primary,compress image to 20kb,45000,32,0.45,transactional,Tier 1 - Start now,30600
+W1,/compress-image-to-20kb,secondary,image compressor to 20kb,49500,42,0.45,transactional,Tier 2 - Next,28710
+W1,/compress-image-to-20kb,secondary,image compression to 20 kb,6600,36,0.35,transactional,Tier 2 - Next,4224
+W1,/compress-image-to-20kb,secondary,image compressor to 20kb to 50kb,4400,25,0.35,transactional,Tier 1 - Start now,3300
+W1,/compress-image-to-25kb,primary,image under 25kb,2400,32,0.65,transactional,Tier 1 - Start now,1632
+W1,/compress-image-to-25kb,secondary,photo compressor 25kb,2400,44,1.1,transactional,Tier 2 - Next,1344
+W1,/compress-image-to-300kb,primary,compress image to 300kb,12000,45,0.55,transactional,Tier 2 - Next,6600
+W1,/compress-image-to-300kb,secondary,image compressor to 300kb,8100,32,0.4,transactional,Tier 1 - Start now,5508
+W1,/compress-image-to-30kb,primary,compress image to 30kb,12000,28,0.4,transactional,Tier 1 - Start now,8640
+W1,/compress-image-to-40kb,primary,image compressor to 40kb,3600,22,0.3,transactional,Tier 1 - Start now,2808
+W1,/compress-image-to-40kb,secondary,compress image to 40kb,3600,50,0.5,transactional,Tier 3 - Later,1800
+W1,/compress-image-to-40kb,secondary,image compression to 40 kb,1600,22,0.5,transactional,Tier 1 - Start now,1248
+W1,/compress-image-to-40kb,secondary,photo compressor 40kb,1300,38,0.95,transactional,Tier 2 - Next,806
+W1,/compress-image-to-500kb,primary,compress image to 500kb,15000,25,0.45,transactional,Tier 1 - Start now,11250
+W1,/compress-image-to-500kb,secondary,image compression to 500kb,4400,24,0.45,transactional,Tier 1 - Start now,3344
+W1,/compress-image-to-500kb,secondary,compress image below 500kb,4200,24,0.4,transactional,Tier 1 - Start now,3192
+W1,/compress-image-to-500kb,secondary,image file size less than 500kb,1600,20,0.45,transactional,Tier 1 - Start now,1280
+W1,/compress-image-to-50kb,primary,compress image to 50kb,74000,48,0.5,transactional,Tier 3 - Later,38480
+W1,/compress-image-to-50kb,secondary,image compressor to 50kb,40500,40,0.5,transactional,Tier 2 - Next,24300
+W1,/compress-image-to-50kb,secondary,image compression to 50 kb,9900,26,0.45,transactional,Tier 1 - Start now,7326
+W1,/compress-image-to-50kb,secondary,how to compress an image to 50kb,4400,38,0.3,informational,Tier 2 - Next,2728
+W1,/compress-image-to-50kb,secondary,image under 50kb,3600,28,0.55,transactional,Tier 1 - Start now,2592
+W2,/,primary,compress image,1200000,92,2.5,transactional,Tier 4 - Long-term,96000
+W2,/,secondary,image compressor,450000,88,1.85,transactional,Tier 4 - Long-term,54000
+W2,/,secondary,online image compressor,165000,82,1.65,transactional,Tier 4 - Long-term,29700
+W2,/,secondary,compress images online,246000,88,4.5,transactional,Tier 4 - Long-term,29520
+W2,/,secondary,compress image online,245000,88,2.35,transactional,Tier 4 - Long-term,29400
+W2,/,secondary,image compressor online,165000,85,1.8,transactional,Tier 4 - Long-term,24750
+W2,/,secondary,free image compressor,90500,78,1.2,transactional,Tier 4 - Long-term,19910
+W2,/,secondary,compress image online free,95000,82,1.65,transactional,Tier 4 - Long-term,17100
+W2,/,secondary,image compression,90500,82,2.1,informational,Tier 4 - Long-term,16290
+W2,/,secondary,compress images,201000,92,1.4,commercial,Tier 4 - Long-term,16080
+W2,/,secondary,compress image file,45000,65,1.45,transactional,Tier 3 - Later,15750
+W2,/,secondary,compress image free,60000,74,0.85,transactional,Tier 4 - Long-term,15600
+W2,/,secondary,compress photos online,74000,79,1.4,transactional,Tier 4 - Long-term,15540
+W2,/,secondary,photo compressor,40500,62,1.4,transactional,Tier 3 - Later,15390
+W2,/,secondary,picture compressor,33100,58,1.1,transactional,Tier 3 - Later,13902
+W2,/,secondary,compress images free,49500,74,3.8,transactional,Tier 4 - Long-term,12870
+W2,/,secondary,compress images online free,74000,85,1.85,transactional,Tier 4 - Long-term,11100
+W2,/,secondary,image compression online,27100,68,1.2,transactional,Tier 4 - Long-term,8672
+W2,/,secondary,image compressor free,22200,62,0.8,transactional,Tier 3 - Later,8436
+W2,/,secondary,free compress image,22000,68,0.75,transactional,Tier 4 - Long-term,7040
+W2,/,secondary,compress images online without losing quality,22000,68,2.1,transactional,Tier 4 - Long-term,7040
+W2,/,secondary,free online image compressor,18100,62,1.65,commercial,Tier 3 - Later,6878
+W2,/,secondary,compress image without losing quality,18000,62,2.8,transactional,Tier 3 - Later,6840
+W2,/,secondary,image compress free,14800,55,0.9,transactional,Tier 3 - Later,6660
+W2,/,secondary,compress picture online,22200,70,1.1,transactional,Tier 4 - Long-term,6660
+W2,/,secondary,image quality compressor,12000,45,1.8,transactional,Tier 2 - Next,6600
+W2,/,secondary,best image compressor,12100,51,2.2,commercial,Tier 3 - Later,5929
+W2,/,secondary,image compression tool,18100,68,2.1,commercial,Tier 4 - Long-term,5792
+W2,/,secondary,online image compression,22200,75,1.9,commercial,Tier 4 - Long-term,5550
+W2,/,secondary,free image compression,12100,65,0.95,transactional,Tier 3 - Later,4235
+W2,/,secondary,image compressor for pc,5400,55,1.8,transactional,Tier 3 - Later,2430
+W2,/,secondary,tiny image compressor,3600,38,0.95,commercial,Tier 2 - Next,2232
+W2,/,secondary,free image compressor without watermark,3900,48,2.9,transactional,Tier 3 - Later,2028
+W2,/,secondary,compress images online reddit,2900,32,0.1,informational,Tier 1 - Start now,1972
+W2,/,secondary,image compression algorithm,3600,55,4.2,informational,Tier 3 - Later,1620
+W2,/,secondary,online image compressor for mobile,2900,48,2.1,transactional,Tier 3 - Later,1508
+W2,/,secondary,types of image compression,2400,38,1.5,informational,Tier 2 - Next,1488
+W2,/,secondary,image compressor without registration,2100,40,2.4,transactional,Tier 2 - Next,1260
+W2,/,secondary,image compression formats,2400,48,1.2,informational,Tier 3 - Later,1248
+W2,/,secondary,image compression in image processing,1900,35,0.8,informational,Tier 1 - Start now,1235
+W2,/,secondary,compress camera photos,1600,28,0.85,informational,Tier 1 - Start now,1152
+W2,/,secondary,image compressor for laptop,1900,41,1.6,transactional,Tier 2 - Next,1121
+W2,/,secondary,cloudinary compress images,1900,42,5.2,commercial,Tier 2 - Next,1102
+W2,/,secondary,php image compression,1900,45,2.8,informational,Tier 2 - Next,1045
+W2,/,secondary,offline image compressor,1600,35,0.8,transactional,Tier 1 - Start now,1040
+W2,/,secondary,image compression ratio calculator,1200,15,0.5,informational,Tier 1 - Start now,1020
+W2,/,secondary,image compression tools,2900,65,2.05,commercial,Tier 3 - Later,1015
+W2,/,secondary,mass image compression online,1600,37,1.95,transactional,Tier 2 - Next,1008
+W2,/,secondary,compress image without uploading,1300,32,1.2,transactional,Tier 1 - Start now,884
+W2,/,secondary,compress images for facebook upload,1200,31,0.8,informational,Tier 1 - Start now,828
+W2,/,secondary,compress product images,1300,39,3.9,commercial,Tier 2 - Next,793
+W2,/,secondary,image quality optimization online,1600,52,2.5,transactional,Tier 3 - Later,768
+W2,/,secondary,high quality image compression,1300,41,3.1,commercial,Tier 2 - Next,767
+W2,/,secondary,best image compression tools,1900,60,2.3,commercial,Tier 3 - Later,760
+W2,/,secondary,compress image using browser,1100,33,1.25,informational,Tier 1 - Start now,737
+W2,/,secondary,compress hundreds of images,1200,42,2.1,transactional,Tier 2 - Next,696
+W2,/,secondary,best image compression format,1300,48,1.55,informational,Tier 3 - Later,676
+W2,/,secondary,compress transparent background image,950,31,1.4,informational,Tier 1 - Start now,656
+W2,/,secondary,image compression quality settings,800,21,0.65,informational,Tier 1 - Start now,632
+W2,/,secondary,compress images for linkedin upload,850,27,1.2,informational,Tier 1 - Start now,620
+W2,/,secondary,best image compression settings,850,28,0.95,informational,Tier 1 - Start now,612
+W2,/,secondary,browser image compression,800,30,1.1,informational,Tier 1 - Start now,560
+W2,/,secondary,client side image compression,880,38,3.2,informational,Tier 2 - Next,546
+W2,/,secondary,compress images for ecommerce,880,42,4.2,commercial,Tier 2 - Next,510
+W2,/,secondary,compress thousands of images,850,45,2.5,transactional,Tier 2 - Next,468
+W2,/,secondary,photo quality size optimizer,900,49,2.2,transactional,Tier 3 - Later,459
+W2,/,secondary,image compression technology,850,48,3.9,informational,Tier 3 - Later,442
+W2,/,secondary,image compression level,500,12,0.4,informational,Tier 1 - Start now,440
+W2,/,secondary,private image compressor,590,28,1.8,transactional,Tier 1 - Start now,425
+W2,/,secondary,compress images for blog,590,30,2.1,informational,Tier 1 - Start now,413
+W2,/,secondary,image compression percentage,450,10,0.35,informational,Tier 1 - Start now,405
+W2,/,secondary,webflow compress images,720,45,5.5,commercial,Tier 2 - Next,396
+W2,/,secondary,best image quality compression,700,44,2.8,commercial,Tier 2 - Next,392
+W2,/,secondary,small image file generator,450,22,0.5,transactional,Tier 1 - Start now,351
+W2,/,secondary,compress images locally,450,25,1.1,transactional,Tier 1 - Start now,338
+W2,/,secondary,secure image compressor,480,30,2.1,transactional,Tier 1 - Start now,336
+W2,/,secondary,optimize transparent images,450,29,1.75,informational,Tier 1 - Start now,320
+W2,/,secondary,compress dslr photos,450,31,1.1,informational,Tier 1 - Start now,310
+W2,/,secondary,multi image optimizer,400,27,1.5,commercial,Tier 1 - Start now,292
+W2,/,secondary,compress images for online store,450,36,3.8,commercial,Tier 2 - Next,288
+W2,/,secondary,compress image collection,350,22,0.9,informational,Tier 1 - Start now,273
+W2,/,secondary,browser based image compressor,320,22,1.4,informational,Tier 1 - Start now,250
+W2,/,secondary,compress images for portfolio,320,22,1.8,informational,Tier 1 - Start now,250
+W2,/,secondary,image compression comparison,450,45,3.5,commercial,Tier 2 - Next,248
+W2,/,secondary,compress image files together,300,18,0.7,informational,Tier 1 - Start now,246
+W2,/,secondary,compress photo collection,280,20,0.85,informational,Tier 1 - Start now,224
+W2,/,secondary,image compression without server upload,260,18,0.9,informational,Tier 1 - Start now,213
+W2,/,secondary,photo compression quality control,300,38,2.6,transactional,Tier 2 - Next,186
+W2,/,secondary,image compression preview,250,28,1.2,navigational,Tier 1 - Start now,180
+W2,/,secondary,image encoding optimization,200,35,5.5,informational,Tier 1 - Start now,130
+W2,/,secondary,image compression artifact reduction,150,30,4.5,informational,Tier 1 - Start now,105
+W2,/bulk-image-compressor,primary,bulk compress images,18100,52,2.5,transactional,Tier 3 - Later,8688
+W2,/bulk-image-compressor,secondary,bulk image compressor,8100,42,1.6,transactional,Tier 2 - Next,4698
+W2,/bulk-image-compressor,secondary,how to compress multiple images at once,8100,52,3.45,transactional,Tier 3 - Later,3888
+W2,/bulk-image-compressor,secondary,batch image compression,5400,38,1.9,transactional,Tier 2 - Next,3348
+W2,/bulk-image-compressor,secondary,image compression in bulk online,4800,35,1.8,transactional,Tier 1 - Start now,3120
+W2,/bulk-image-compressor,secondary,compress multiple images,5400,50,1.5,transactional,Tier 3 - Later,2700
+W2,/bulk-image-compressor,secondary,compress images online bulk,5400,52,1.45,transactional,Tier 3 - Later,2592
+W2,/bulk-image-compressor,secondary,batch jpg size reduction,3200,32,1.6,transactional,Tier 1 - Start now,2176
+W2,/bulk-image-compressor,secondary,compress multiple photos,3600,48,1.3,transactional,Tier 3 - Later,1872
+W2,/bulk-image-compressor,secondary,batch compress images online,3600,49,1.75,transactional,Tier 3 - Later,1836
+W2,/bulk-image-compressor,secondary,batch png size reduction,2400,30,1.55,transactional,Tier 1 - Start now,1680
+W2,/bulk-image-compressor,secondary,compress images in bulk,3200,49,1.2,transactional,Tier 3 - Later,1632
+W2,/bulk-image-compressor,secondary,batch photo optimizer,2100,31,1.7,commercial,Tier 1 - Start now,1449
+W2,/bulk-image-compressor,secondary,batch image compressor,2900,53,1.9,transactional,Tier 3 - Later,1363
+W2,/bulk-image-compressor,secondary,bulk compress images online free,2400,44,1.35,transactional,Tier 2 - Next,1344
+W2,/bulk-image-compressor,secondary,bulk photo compressor,2400,47,1.4,transactional,Tier 3 - Later,1272
+W2,/bulk-image-compressor,secondary,bulk photo size optimizer,1900,38,1.75,commercial,Tier 2 - Next,1178
+W2,/bulk-image-compressor,secondary,batch photo compression,1900,45,1.7,commercial,Tier 2 - Next,1045
+W2,/bulk-image-compressor,secondary,bulk picture size reduction,1400,29,1.4,transactional,Tier 1 - Start now,994
+W2,/bulk-image-compressor,secondary,compress multiple jpg files,1600,42,1.6,transactional,Tier 2 - Next,928
+W2,/bulk-image-compressor,secondary,compress multiple png files,1300,40,1.6,transactional,Tier 2 - Next,780
+W2,/bulk-image-compressor,secondary,bulk image file size reduction,1100,34,1.85,transactional,Tier 1 - Start now,726
+W2,/bulk-image-compressor,secondary,bulk webp optimization,1100,40,2.2,commercial,Tier 2 - Next,660
+W2,/bulk-image-compressor,secondary,how to compress photos in batches,1100,42,2.5,transactional,Tier 2 - Next,638
+W2,/bulk-image-compressor,secondary,multiple picture compression,750,25,1.1,transactional,Tier 1 - Start now,562
+W2,/bulk-image-compressor,secondary,bulk image processing online,900,48,2.8,commercial,Tier 3 - Later,468
+W2,/bulk-image-compressor,secondary,multiple photo size reduction,600,28,1.45,commercial,Tier 1 - Start now,432
+W2,/bulk-image-compressor,secondary,batch image file optimizer,550,36,1.65,commercial,Tier 2 - Next,352
+W2,/compress-image-for-email,primary,compress images for email,6600,32,1.5,informational,Tier 1 - Start now,4488
+W2,/compress-image-for-email,secondary,compress images for email attachment,2900,28,1.2,informational,Tier 1 - Start now,2088
+W2,/compress-image-for-email,secondary,how to reduce image size for email attachments,3200,45,1.2,transactional,Tier 2 - Next,1760
+W2,/compress-image-for-email,secondary,does email compress images,450,24,1.2,informational,Tier 1 - Start now,342
+W2,/compress-images-for-online-application,primary,compress images for online application,2900,24,0.5,informational,Tier 1 - Start now,2204
+W2,/compress-images-for-online-application,secondary,compress images for document upload,1900,22,0.4,informational,Tier 1 - Start now,1482
+W2,/compress-images-for-online-application,secondary,compress images for job application,1300,20,0.4,informational,Tier 1 - Start now,1040
+W2,/compress-jpg,primary,jpg compressor,450000,88,1.85,transactional,Tier 4 - Long-term,54000
+W2,/compress-jpg,secondary,compress jpg online,165000,78,1.95,transactional,Tier 4 - Long-term,36300
+W2,/compress-jpg,secondary,reduce jpg file size,60500,65,2.1,informational,Tier 3 - Later,21175
+W2,/compress-jpg,secondary,jpg image compressor,60500,70,1.2,transactional,Tier 4 - Long-term,18150
+W2,/compress-jpg,secondary,jpg size reducer,49500,68,2.4,transactional,Tier 4 - Long-term,15840
+W2,/compress-jpg,secondary,make jpg smaller,27100,62,2.15,informational,Tier 3 - Later,10298
+W2,/compress-jpg,secondary,decrease jpg size,14800,54,1.95,informational,Tier 3 - Later,6808
+W2,/compress-jpg,secondary,shrink jpg file,12100,57,1.75,informational,Tier 3 - Later,5203
+W2,/compress-jpg,secondary,how to compress jpg without losing quality,9900,48,1.1,informational,Tier 3 - Later,5148
+W2,/compress-jpg,secondary,jpg image size optimizer,8100,45,1.8,commercial,Tier 2 - Next,4455
+W2,/compress-jpg,secondary,jpg file optimizer online,6600,48,2.3,transactional,Tier 3 - Later,3432
+W2,/compress-jpg,secondary,small size jpg converter,2900,34,1.45,transactional,Tier 1 - Start now,1914
+W2,/compress-jpg,secondary,jpg file size minimizer,2900,42,1.9,transactional,Tier 2 - Next,1682
+W2,/compress-jpg,secondary,jpg compression utility,1200,38,2.1,transactional,Tier 2 - Next,744
+W2,/compress-jpg,secondary,jpg quality optimizer,590,31,1.2,informational,Tier 1 - Start now,407
+W2,/compress-png,primary,png compressor,90500,76,1.6,transactional,Tier 4 - Long-term,21720
+W2,/compress-png,secondary,compress png online,40500,68,1.65,transactional,Tier 4 - Long-term,12960
+W2,/compress-png,secondary,reduce png file size,22200,60,1.75,informational,Tier 3 - Later,8880
+W2,/compress-png,secondary,make png smaller,18100,55,2.1,informational,Tier 3 - Later,8145
+W2,/compress-png,secondary,compress images online png,18100,61,1.55,transactional,Tier 3 - Later,7059
+W2,/compress-png,secondary,image compressor png,9900,52,1.2,commercial,Tier 3 - Later,4752
+W2,/compress-png,secondary,how to compress png without losing quality,5400,46,1.05,informational,Tier 3 - Later,2916
+W2,/compress-png,secondary,shrink png file,3600,41,1.45,informational,Tier 2 - Next,2124
+W2,/compress-png,secondary,decrease png file size,2900,38,1.2,informational,Tier 2 - Next,1798
+W2,/compress-png,secondary,png file optimizer online,2400,44,2.75,transactional,Tier 2 - Next,1344
+W2,/compress-png,secondary,png file size minimizer,1600,32,1.5,informational,Tier 1 - Start now,1088
+W2,/compress-png,secondary,reduce transparent png size,1300,28,1.6,informational,Tier 1 - Start now,936
+W2,/compress-png,secondary,png optimization tool,1200,39,2.2,commercial,Tier 2 - Next,732
+W2,/compress-png,secondary,reduce png dimensions and size,1100,34,1.1,informational,Tier 1 - Start now,726
+W2,/compress-png,secondary,minimize png image,850,30,1.25,informational,Tier 1 - Start now,595
+W2,/compress-png,secondary,png image size optimizer,800,35,2.5,commercial,Tier 1 - Start now,520
+W2,/compress-png,secondary,how to reduce png size with transparency,750,38,2.8,informational,Tier 2 - Next,465
+W2,/compress-png,secondary,image compression jpeg png comparison,800,42,1.75,informational,Tier 2 - Next,464
+W2,/compress-png,secondary,png size optimization,700,36,1.9,informational,Tier 2 - Next,448
+W2,/compress-png,secondary,png image size minimizer,500,24,1.3,informational,Tier 1 - Start now,380
+W2,/compress-png,secondary,png optimization online tool,600,37,2.1,transactional,Tier 2 - Next,378
+W2,/compress-png,secondary,png compression utility,350,25,0.9,commercial,Tier 1 - Start now,262
+W2,/compress-png,secondary,small png file generator,300,21,0.75,informational,Tier 1 - Start now,237
+W2,/compress-png,secondary,png storage size reducer,150,19,0.6,informational,Tier 1 - Start now,122
+W2,/compress-png,secondary,png image weight reducer,90,18,0.5,informational,Tier 1 - Start now,74
+W2,/compress-webp,primary,webp compressor,33100,58,1.15,transactional,Tier 3 - Later,13902
+W2,/compress-webp,secondary,compress webp online,14800,54,1.2,transactional,Tier 3 - Later,6808
+W2,/compress-webp,secondary,reduce webp file size,6600,45,1.3,informational,Tier 2 - Next,3630
+W2,/compress-webp,secondary,compress images online webp,6600,48,1.3,transactional,Tier 3 - Later,3432
+W2,/compress-webp,secondary,webp image compressor,5400,42,1.1,commercial,Tier 2 - Next,3132
+W2,/guides/compress-image-on-android,primary,compress image on android,8100,45,1.2,informational,Tier 2 - Next,4455
+W2,/guides/compress-image-on-android,secondary,reduce photo size on android,6600,42,1.1,informational,Tier 2 - Next,3828
+W2,/guides/compress-image-on-android,secondary,image compressor for android phone,3200,44,1.4,transactional,Tier 2 - Next,1792
+W2,/guides/compress-image-on-android,secondary,reduce smartphone photo size,700,25,0.7,informational,Tier 1 - Start now,525
+W2,/guides/compress-image-on-iphone,primary,compress image on iphone,14800,50,0.9,informational,Tier 3 - Later,7400
+W2,/guides/compress-image-on-iphone,secondary,how to compress images on iphone,12100,48,0.85,informational,Tier 3 - Later,6292
+W2,/guides/compress-image-on-iphone,secondary,reduce photo size on iphone,12100,52,1.5,informational,Tier 3 - Later,5808
+W2,/guides/compress-image-on-iphone,secondary,how to compress image on iphone,3900,34,0.85,informational,Tier 1 - Start now,2574
+W2,/guides/compress-image-on-iphone,secondary,compress image on ipad,2900,35,0.8,informational,Tier 1 - Start now,1885
+W2,/guides/compress-image-on-iphone,secondary,how to compress an image on iphone,2400,34,0.8,informational,Tier 1 - Start now,1584
+W2,/guides/compress-image-on-iphone,secondary,image compressor for iphone browser,850,35,1.7,transactional,Tier 1 - Start now,552
+W2,/guides/compress-image-on-mac,primary,compress image on mac,8100,42,1.7,informational,Tier 2 - Next,4698
+W2,/guides/compress-image-on-mac,secondary,reduce image size on macbook,3600,40,1.05,informational,Tier 2 - Next,2160
+W2,/guides/compress-image-on-mac,secondary,how to compress an image on mac,2900,38,1.2,informational,Tier 2 - Next,1798
+W2,/guides/compress-image-on-windows,primary,compress image on windows,9900,44,1.5,informational,Tier 2 - Next,5544
+W2,/guides/compress-image-on-windows,secondary,reduce image size on windows,4400,38,0.9,informational,Tier 2 - Next,2728
+W2,/guides/compress-image-on-windows,secondary,how to compress an image on windows,1600,35,1.1,informational,Tier 1 - Start now,1040
+W2,/guides/compress-images-in-powerpoint,primary,compress images in powerpoint,12100,48,0.5,informational,Tier 3 - Later,6292
+W2,/guides/compress-images-in-powerpoint,secondary,how to compress images in powerpoint,9900,42,0.65,informational,Tier 2 - Next,5742
+W2,/guides/compress-images-in-powerpoint,secondary,powerpoint compress images,6600,45,0.75,transactional,Tier 2 - Next,3630
+W2,/guides/compress-images-in-powerpoint,secondary,how to compress an image in powerpoint,4400,32,0.45,informational,Tier 1 - Start now,2992
+W2,/guides/compress-images-in-powerpoint,secondary,how do i compress images in powerpoint,4400,34,0.9,informational,Tier 1 - Start now,2904
+W2,/guides/compress-images-in-powerpoint,secondary,how to compress image in powerpoint,3600,30,0.4,informational,Tier 1 - Start now,2520
+W2,/guides/compress-images-in-powerpoint,secondary,how to turn off image compression in powerpoint,2400,15,0.1,informational,Tier 1 - Start now,2040
+W2,/guides/compress-images-in-powerpoint,secondary,how to disable image compression in powerpoint,1600,12,0.05,informational,Tier 1 - Start now,1408
+W2,/guides/compress-images-in-powerpoint,secondary,how to compress all images in powerpoint,1900,32,0.95,informational,Tier 1 - Start now,1292
+W2,/guides/compress-images-in-word,primary,how to compress images in word,6600,35,0.7,informational,Tier 1 - Start now,4290
+W2,/guides/how-to-compress-an-image,primary,how to compress an image,33100,55,0.85,informational,Tier 3 - Later,14895
+W2,/guides/how-to-compress-an-image,secondary,how to reduce image file size,27100,52,0.9,informational,Tier 3 - Later,13008
+W2,/guides/how-to-compress-an-image,secondary,how to compress image,28000,58,0.15,informational,Tier 3 - Later,11760
+W2,/guides/how-to-compress-an-image,secondary,how to make an image smaller,22200,58,0.65,informational,Tier 3 - Later,9324
+W2,/guides/how-to-compress-an-image,secondary,how to compress images,14800,52,0.4,informational,Tier 3 - Later,7104
+W2,/guides/how-to-compress-an-image,secondary,how to reduce photo size in kb,12100,42,0.45,informational,Tier 2 - Next,7018
+W2,/guides/how-to-compress-an-image,secondary,how to compress image size,18100,62,2.5,informational,Tier 3 - Later,6878
+W2,/guides/how-to-compress-an-image,secondary,how can i make an image file smaller,18000,65,1.6,informational,Tier 3 - Later,6300
+W2,/guides/how-to-compress-an-image,secondary,how do i decrease photo file size,12000,62,1.4,informational,Tier 3 - Later,4560
+W2,/guides/how-to-compress-an-image,secondary,how to compress image file size,12100,65,1.8,transactional,Tier 3 - Later,4235
+W2,/guides/how-to-compress-an-image,secondary,compress photos without app,5900,39,1.3,informational,Tier 2 - Next,3599
+W2,/guides/how-to-compress-an-image,secondary,how do i compress an image,5400,45,1.85,informational,Tier 2 - Next,2970
+W2,/guides/how-to-compress-an-image,secondary,how to reduce image size for uploading,5400,58,1.9,transactional,Tier 3 - Later,2268
+W2,/guides/how-to-compress-an-image,secondary,does google drive compress images,2400,18,0.15,informational,Tier 1 - Start now,1968
+W2,/guides/how-to-compress-an-image,secondary,how to compress a image,2900,42,1.5,informational,Tier 2 - Next,1682
+W2,/guides/how-to-compress-an-image,secondary,how to compress images in excel,2400,30,0.65,informational,Tier 1 - Start now,1680
+W2,/guides/how-to-compress-an-image,secondary,how to compress an image file,2400,47,2.0,informational,Tier 3 - Later,1272
+W2,/guides/how-to-compress-an-image,secondary,does gmail compress images,1600,28,1.1,informational,Tier 1 - Start now,1152
+W2,/guides/how-to-compress-an-image,secondary,how to compress image files,1900,48,2.1,informational,Tier 3 - Later,988
+W2,/guides/how-to-compress-an-image,secondary,how image compression works,1900,52,0.95,informational,Tier 3 - Later,912
+W2,/guides/how-to-compress-an-image,secondary,why is my image file so large,1200,28,0.5,informational,Tier 1 - Start now,864
+W2,/guides/how-to-compress-an-image,secondary,what does image compression do,1300,38,0.7,informational,Tier 2 - Next,806
+W2,/guides/how-to-compress-an-image,secondary,does slack compress images,880,9,0.05,informational,Tier 1 - Start now,801
+W2,/guides/how-to-compress-an-image,secondary,how to compress images in ppt,1000,28,0.4,informational,Tier 1 - Start now,720
+W2,/guides/how-to-compress-an-image,secondary,how svd is used in image compression,850,18,0.2,informational,Tier 1 - Start now,697
+W2,/guides/how-to-compress-an-image,secondary,does image compression reduce quality,1200,42,0.65,informational,Tier 2 - Next,696
+W2,/guides/how-to-compress-an-image,secondary,does amazon photos compress images,880,21,1.05,informational,Tier 1 - Start now,695
+W2,/guides/how-to-compress-an-image,secondary,what does image compression mean,950,32,0.6,informational,Tier 1 - Start now,646
+W2,/guides/how-to-compress-an-image,secondary,how can i reduce picture storage space,900,40,0.8,informational,Tier 2 - Next,540
+W2,/guides/how-to-compress-an-image,secondary,how to compress images while retaining dimensions,600,35,1.5,informational,Tier 1 - Start now,390
+W2,/guides/how-to-compress-an-image,secondary,does gmail compress image attachments,450,15,0.05,informational,Tier 1 - Start now,382
+W2,/guides/how-to-compress-an-image,secondary,how to compress an image in krita,250,12,0.1,informational,Tier 1 - Start now,220
+W2,/reduce-image-size-in-kb,primary,reduce image size,201000,85,1.3,transactional,Tier 4 - Long-term,30150
+W2,/reduce-image-size-in-kb,secondary,compress image size,110000,78,1.8,transactional,Tier 4 - Long-term,24200
+W2,/reduce-image-size-in-kb,secondary,reduce image file size,74000,72,1.15,transactional,Tier 4 - Long-term,20720
+W2,/reduce-image-size-in-kb,secondary,image size reducer,49500,64,1.2,transactional,Tier 3 - Later,17820
+W2,/reduce-image-size-in-kb,secondary,make image file smaller,49500,68,1.85,informational,Tier 4 - Long-term,15840
+W2,/reduce-image-size-in-kb,secondary,image compressor to kb,25000,48,0.95,transactional,Tier 3 - Later,13000
+W2,/reduce-image-size-in-kb,secondary,photo compressor to kb,19000,45,0.8,transactional,Tier 2 - Next,10450
+W2,/reduce-image-size-in-kb,secondary,compress image to specific size,18000,45,1.2,transactional,Tier 2 - Next,9900
+W2,/reduce-image-size-in-kb,secondary,resize image to specific file size,14000,52,1.35,transactional,Tier 3 - Later,6720
+W2,/reduce-image-size-in-kb,secondary,image file size compressor,12100,45,0.85,transactional,Tier 2 - Next,6655
+W2,/reduce-image-size-in-kb,secondary,image compressor by size,11000,42,0.9,transactional,Tier 2 - Next,6380
+W2,/reduce-image-size-in-kb,secondary,compress image file size,15000,60,1.35,transactional,Tier 3 - Later,6000
+W2,/reduce-image-size-in-kb,secondary,image size optimizer,9900,48,2.5,commercial,Tier 3 - Later,5148
+W2,/reduce-image-size-in-kb,secondary,make picture file smaller,12100,58,1.5,informational,Tier 3 - Later,5082
+W2,/reduce-image-size-in-kb,secondary,reduce image to specific kb,7800,40,1.1,transactional,Tier 2 - Next,4680
+W2,/reduce-image-size-in-kb,secondary,make photo file smaller,9900,55,1.45,informational,Tier 3 - Later,4455
+W2,/reduce-image-size-in-kb,secondary,compress image to exact size,6500,38,0.85,transactional,Tier 2 - Next,4030
+W2,/reduce-image-size-in-kb,secondary,decrease image file size,8100,52,1.6,informational,Tier 3 - Later,3888
+W2,/reduce-image-size-in-kb,secondary,decrease photo size,6600,48,1.3,informational,Tier 3 - Later,3432
+W2,/reduce-image-size-in-kb,secondary,reduce photo file size online,6600,48,1.8,transactional,Tier 3 - Later,3432
+W2,/reduce-image-size-in-kb,secondary,resize and compress images online,8100,58,1.9,transactional,Tier 3 - Later,3402
+W2,/reduce-image-size-in-kb,secondary,reduce picture file size online,5400,46,1.75,transactional,Tier 3 - Later,2916
+W2,/reduce-image-size-in-kb,secondary,photo size reducer online,4400,42,1.4,transactional,Tier 2 - Next,2552
+W2,/reduce-image-size-in-kb,secondary,decrease picture size,4400,45,1.2,informational,Tier 2 - Next,2420
+W2,/reduce-image-size-in-kb,secondary,compress image to desired size,2800,32,0.7,transactional,Tier 1 - Start now,1904
+W2,/reduce-image-size-in-kb,secondary,smaller image online,2900,38,1.1,transactional,Tier 2 - Next,1798
+W2,/reduce-image-size-in-kb,secondary,minimize image file size,1900,30,1.05,informational,Tier 1 - Start now,1330
+W2,/reduce-image-size-in-kb,secondary,which image format has smallest file size,2200,42,0.95,informational,Tier 2 - Next,1276
+W2,/reduce-image-size-in-kb,secondary,lower image file size,1600,32,0.95,informational,Tier 1 - Start now,1088
+W2,/reduce-image-size-in-kb,secondary,minimize photo size,1200,27,0.9,informational,Tier 1 - Start now,876
+W2,/reduce-image-size-in-kb,secondary,reduce digital image size,1300,35,1.15,informational,Tier 1 - Start now,845
+W2,/reduce-image-size-in-kb,secondary,lower photo file size,1100,28,0.85,informational,Tier 1 - Start now,792
+W2,/reduce-image-size-in-kb,secondary,image quality versus file size,1200,35,1.8,informational,Tier 1 - Start now,780
+W2,/reduce-image-size-in-kb,secondary,reduce image storage size,600,25,0.75,informational,Tier 1 - Start now,450
+W2,/reduce-image-size-in-kb,secondary,image folder size reducer,450,33,1.3,commercial,Tier 1 - Start now,302
+W2,/reduce-image-size-in-kb,secondary,image file size minimizer,350,20,0.6,transactional,Tier 1 - Start now,280
+W2,/reduce-image-size-in-kb,secondary,picture size minimizer,250,18,0.55,transactional,Tier 1 - Start now,205
+W2,/reduce-image-size-in-kb,secondary,image weight reducer,150,15,0.4,informational,Tier 1 - Start now,128
+W3,/compress-bmp,primary,bmp compressor,5400,45,0.65,transactional,Tier 2 - Next,2970
+W3,/compress-gif,primary,gif compressor,27100,65,0.95,transactional,Tier 3 - Later,9485
+W3,/compress-gif,secondary,compress gif online,12100,61,1.05,transactional,Tier 3 - Later,4719
+W3,/compress-heic,primary,heic compressor,18100,52,0.8,transactional,Tier 3 - Later,8688
+W3,/compress-heic,secondary,compress heic image,9900,48,0.85,transactional,Tier 3 - Later,5148
+W3,/compress-image-for-website,primary,compress images for website,14800,68,4.2,commercial,Tier 4 - Long-term,4736
+W3,/compress-image-for-website,secondary,compress image for website,9600,55,3.5,commercial,Tier 3 - Later,4320
+W3,/compress-image-for-website,secondary,image compressor for website,8100,48,3.5,commercial,Tier 3 - Later,4212
+W3,/compress-image-for-website,secondary,how to compress images for website,6600,61,3.1,informational,Tier 3 - Later,2574
+W3,/compress-image-for-website,secondary,how to reduce image size for websites,4800,55,3.8,transactional,Tier 3 - Later,2160
+W3,/compress-image-for-website,secondary,compress images online for web,3900,45,1.2,transactional,Tier 2 - Next,2145
+W3,/compress-image-for-website,secondary,image optimization for web,4400,52,2.5,informational,Tier 3 - Later,2112
+W3,/compress-image-for-website,secondary,how to compress images for web,3600,45,3.5,informational,Tier 2 - Next,1980
+W3,/compress-image-for-website,secondary,website image optimization,3600,58,3.15,commercial,Tier 3 - Later,1512
+W3,/compress-image-for-website,secondary,compress images for website upload,1900,35,2.8,informational,Tier 1 - Start now,1235
+W3,/compress-image-for-website,secondary,how does image compression affect seo,600,28,3.2,informational,Tier 1 - Start now,432
+W3,/compress-image-for-website,secondary,compress images for web publishing,140,25,2.5,informational,Tier 1 - Start now,105
+W3,/compress-image-to-120kb,primary,photo compressor 120kb,800,15,0.35,transactional,Tier 1 - Start now,680
+W3,/compress-image-to-250kb,primary,image under 250kb,1300,16,0.3,transactional,Tier 1 - Start now,1092
+W3,/compress-image-to-250kb,secondary,photo compressor 250kb,600,14,0.3,transactional,Tier 1 - Start now,516
+W3,/compress-image-to-400kb,primary,photo compressor 400kb,450,12,0.25,transactional,Tier 1 - Start now,396
+W3,/compress-image-to-600kb,primary,photo compressor 600kb,300,10,0.2,transactional,Tier 1 - Start now,270
+W3,/compress-image-to-60kb,primary,photo compressor 60kb,800,32,0.85,transactional,Tier 1 - Start now,544
+W3,/compress-image-to-75kb,primary,image under 75kb,900,22,0.4,transactional,Tier 1 - Start now,702
+W3,/compress-image-to-800kb,primary,photo compressor 800kb,250,10,0.2,transactional,Tier 1 - Start now,225
+W3,/compress-image-to-80kb,primary,photo compressor 80kb,700,30,0.8,transactional,Tier 1 - Start now,490
+W3,/compress-image-to-90kb,primary,photo compressor 90kb,1200,18,0.45,transactional,Tier 1 - Start now,984
+W3,/compress-images-for-shopify,primary,compress images for shopify,3600,46,4.5,commercial,Tier 3 - Later,1944
+W3,/compress-images-for-shopify,secondary,shopify compress images,2900,58,6.8,commercial,Tier 3 - Later,1218
+W3,/compress-images-for-shopify,secondary,shopify image compressor,1900,48,5.5,commercial,Tier 3 - Later,988
+W3,/compress-images-for-social-media,primary,does instagram compress images,2900,38,1.4,informational,Tier 2 - Next,1798
+W3,/compress-images-for-social-media,secondary,compress images for instagram upload,2400,35,0.9,informational,Tier 1 - Start now,1560
+W3,/compress-images-for-social-media,secondary,compress images for social media,1600,38,1.1,informational,Tier 2 - Next,992
+W3,/compress-images-for-woocommerce,primary,compress images for woocommerce,720,40,3.2,commercial,Tier 2 - Next,432
+W3,/compress-images-for-wordpress,primary,compress images for wordpress,5400,55,2.5,commercial,Tier 3 - Later,2430
+W3,/compress-images-for-wordpress,secondary,wordpress image compression plugin,5400,62,3.5,commercial,Tier 3 - Later,2052
+W3,/compress-images-for-wordpress,secondary,wordpress image compression,3600,64,3.15,commercial,Tier 3 - Later,1296
+W3,/compress-images-for-wordpress,secondary,how to compress images for wordpress,2200,42,4.25,informational,Tier 2 - Next,1276
+W3,/compress-images-for-wordpress,secondary,image compression wordpress plugins,1600,61,3.4,commercial,Tier 3 - Later,624
+W3,/compress-jpeg,primary,jpeg compressor,110000,82,1.45,transactional,Tier 4 - Long-term,19800
+W3,/compress-jpeg,secondary,compress jpeg online,49500,74,1.55,transactional,Tier 4 - Long-term,12870
+W3,/compress-jpeg,secondary,jpeg size reducer,33100,65,2.3,transactional,Tier 3 - Later,11585
+W3,/compress-jpeg,secondary,make jpeg smaller,18100,58,2.05,informational,Tier 3 - Later,7602
+W3,/compress-jpeg,secondary,jpeg image compressor,14800,55,1.45,commercial,Tier 3 - Later,6660
+W3,/compress-jpeg,secondary,decrease jpeg size,9900,51,1.8,informational,Tier 3 - Later,4851
+W3,/compress-jpeg,secondary,jpeg image size optimizer,4400,42,1.65,commercial,Tier 2 - Next,2552
+W3,/compress-jpeg,secondary,jpeg file optimizer online,3900,46,2.15,transactional,Tier 3 - Later,2106
+W3,/compress-jpeg,secondary,jpeg file size minimizer,1600,38,1.85,transactional,Tier 2 - Next,992
+W3,/compress-jpeg,secondary,reduce jpeg dimensions and size,1600,39,0.95,informational,Tier 2 - Next,976
+W3,/compress-jpeg,secondary,jpeg compression utility,880,35,1.95,transactional,Tier 1 - Start now,572
+W3,/compress-jpeg,secondary,what does jpeg compression do to an image,500,40,0.85,informational,Tier 2 - Next,300
+W3,/compress-jpeg,secondary,jpeg quality optimizer,320,29,1.15,informational,Tier 1 - Start now,227
+W3,/compress-tiff,primary,tiff compressor,4400,42,0.7,transactional,Tier 2 - Next,2552
+W3,/guides/how-to-compress-images-without-losing-quality,primary,how to compress an image without losing quality,9900,58,2.1,transactional,Tier 3 - Later,4158
+W3,/guides/how-to-compress-images-without-losing-quality,secondary,how to compress image without losing quality,5400,52,2.8,informational,Tier 3 - Later,2592
+W3,/guides/what-is-image-compression,primary,what is image compression,8100,62,1.5,informational,Tier 3 - Later,3078
+W3,/guides/what-is-image-compression,secondary,what is image compression?,8100,62,1.5,informational,Tier 3 - Later,3078
+W3,/guides/what-is-image-compression,secondary,how does image compression work,5400,45,2.1,informational,Tier 2 - Next,2970
+W3,/guides/what-is-image-compression,secondary,what is the best image compressor?,3600,48,2.5,commercial,Tier 3 - Later,1872
+W3,/guides/what-is-image-compression,secondary,what is the best free image compressor?,1200,24,1.2,commercial,Tier 1 - Start now,912
+W3,/guides/what-is-image-compression,secondary,what is the best image compressor for free?,900,22,1.1,commercial,Tier 1 - Start now,702
+W3,/guides/what-is-image-compression,secondary,what is image compressor,800,35,0.8,informational,Tier 1 - Start now,520
+W3,/guides/what-is-image-compression,secondary,how does svd help in image compression,400,16,0.15,informational,Tier 1 - Start now,336
+W3,/guides/what-is-image-compression,secondary,what is image compression format,450,40,0.45,informational,Tier 2 - Next,270
+W3,/guides/what-is-image-compression,secondary,how does compression software compress an image,250,44,1.3,informational,Tier 2 - Next,140
+W3,/image-resizer,primary,image resizer,673000,92,2.45,transactional,Tier 4 - Long-term,53840
+W3,/image-resizer,secondary,resize image online,246000,85,2.2,transactional,Tier 4 - Long-term,36900
+W3,/image-resizer,secondary,resize jpg,135000,74,1.7,transactional,Tier 4 - Long-term,35100
+W3,/image-resizer,secondary,resize png,60500,70,1.65,transactional,Tier 4 - Long-term,18150
+W3,/image-resizer,secondary,resize jpeg,49500,72,1.6,transactional,Tier 4 - Long-term,13860
+W3,/image-resizer,secondary,free image resizer,49500,75,1.9,transactional,Tier 4 - Long-term,12375
+W3,/image-resizer,secondary,photo resizer,90500,88,2.1,transactional,Tier 4 - Long-term,10860
+W3,/image-resizer,secondary,picture resizer,40500,80,1.8,transactional,Tier 4 - Long-term,8100
+W3,/image-resizer,secondary,image compressor with width and height in cm,2900,28,0.25,informational,Tier 1 - Start now,2088
+W3,/image-resizer,secondary,compress high resolution photos,2400,46,1.45,informational,Tier 3 - Later,1296
+W3,/image-resizer,secondary,reduce image resolution and file size,2400,48,2.1,transactional,Tier 3 - Later,1248
+W3,/image-resizer,secondary,image file size versus resolution,800,42,1.5,informational,Tier 2 - Next,464
+W3,/lossless-image-compression,primary,lossless image compression,8100,55,1.45,informational,Tier 3 - Later,3645
+W3,/lossless-image-compression,secondary,what is lossless image compression,4800,35,1.8,informational,Tier 1 - Start now,3120
+W3,/lossless-image-compression,secondary,which image formats use lossless compression,1400,35,1.4,informational,Tier 1 - Start now,910
+W3,/lossless-image-compression,secondary,image lossless optimization tool,550,34,2.6,transactional,Tier 1 - Start now,363
+W3,/lossy-image-compression,primary,lossy image compression,6600,52,1.35,informational,Tier 3 - Later,3168
+W3,/lossy-image-compression,secondary,what is lossy image compression,3900,32,1.6,informational,Tier 1 - Start now,2652
+W3,/lossy-image-compression,secondary,which image file type uses lossy compression,1100,30,1.1,informational,Tier 1 - Start now,770
+W3,/lossy-image-compression,secondary,image lossy compression tool,450,32,2.4,transactional,Tier 1 - Start now,306

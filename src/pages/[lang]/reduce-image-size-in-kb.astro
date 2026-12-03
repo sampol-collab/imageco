@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CompressorWorkbench from '../../components/CompressorWorkbench';
+import AdSlot from '../../components/AdSlot.astro';
+import {
+  SITE_CONFIG,
+  INDEXABLE_TARGET_PRESETS_KB,
+  formatPresetLabel,
+  formatPresetSlug,
+} from '../../config/site';
+import {
+  NON_ENGLISH_LOCALES,
+  getLocaleConfig,
+  localizePath,
+  type LocaleCode,
+} from '../../i18n/locales';
+import { getUi } from '../../i18n/ui';
+import {
+  buildBreadcrumbSchema,
+  buildFAQPageSchema,
+  buildSoftwareAppSchema,
+} from '../../lib/seo/structuredData';
+import { KB_HUB_ENGLISH, getKbHubContent, type KbHubContent } from '../../data/kbHubPage';
+import { READY_LOCALE_SLUGS, isLocalePageIndexable } from '../../i18n/quality';
+import { getGenericKeywordVariants, textContainsKeyword } from '../../i18n/localeKeywords';
+
+export function getStaticPaths() {
+  return NON_ENGLISH_LOCALES.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }));
+}
+
+interface Props {
+  lang: LocaleCode;
+}
+
+const { lang } = Astro.props;
+const localeConfig = getLocaleConfig(lang);
+const commonUi = getUi(lang).common;
+const canonicalPath = localizePath('/reduce-image-size-in-kb', lang);
+const { content: pageCopy, isHandWritten } = getKbHubContent(lang);
+
+function extractHubText(c: KbHubContent): string {
+  return [
+    c.directAnswer,
+    c.introHeading,
+    ...c.introParagraphs,
+    c.howItWorksHeading,
+    ...c.howItWorksParagraphs,
+    c.comparisonHeading,
+    ...c.comparisonParagraphs,
+    ...c.faqs.flatMap((f) => [f.q, f.a]),
+  ].join(' ');
+}
+
+const enWordCount = extractHubText(KB_HUB_ENGLISH).trim().split(/\s+/).filter(Boolean).length;
+const visibleText = extractHubText(pageCopy);
+const g3 = getGenericKeywordVariants('G3', lang);
+
+const isNoindex = !isLocalePageIndexable(lang, '/reduce-image-size-in-kb', {
+  isHandWritten,
+  usedEnglishFallback: !isHandWritten,
+  visibleText,
+  englishWordCount: enWordCount,
+  title: pageCopy.title,
+  h1: pageCopy.h1,
+  hasVariantAInTitleAndH1: g3
+    ? textContainsKeyword(pageCopy.title, g3.variantA) && textContainsKeyword(pageCopy.h1, g3.variantA)
+    : true,
+  hasVariantBOnPage: g3
+    ? textContainsKeyword(`${pageCopy.metaDescription} ${visibleText}`, g3.variantB)
+    : true,
+});
+
+const readySet = READY_LOCALE_SLUGS[lang];
+const targetPresetsForLang =
+  readySet && readySet.size > 0
+    ? INDEXABLE_TARGET_PRESETS_KB.filter((kb) => readySet.has(formatPresetSlug(kb)))
+    : INDEXABLE_TARGET_PRESETS_KB;
+
+const breadcrumbs = [
+  { name: commonUi.home, url: localizePath('/', lang) },
+  { name: pageCopy.breadcrumb, url: canonicalPath },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildSoftwareAppSchema({
+    name: pageCopy.softwareName,
+    description: pageCopy.metaDescription,
+    url: `${SITE_CONFIG.domain}${canonicalPath}`,
+    inLanguage: localeConfig.bcp47,
+  }),
+  buildFAQPageSchema(pageCopy.faqs, localeConfig.bcp47),
+];
+---
+
+<BaseLayout
+  title={pageCopy.title}
+  description={pageCopy.metaDescription}
+  canonicalPath={canonicalPath}
+  locale={lang}
+  noindex={isNoindex}
+  structuredData={schemas}
+>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-10">
+    <div class="space-y-4">
+      <Breadcrumbs items={breadcrumbs} locale={lang} />
+      <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.h1}
+      </h1>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl leading-relaxed">
+        {pageCopy.directAnswer}
+      </p>
+    </div>
+
+    <CompressorWorkbench
+      client:load
+      initialMode="target-size"
+      initialTargetKb={100}
+      syncPresetNavigation={true}
+      locale={lang}
+    />
+
+    <AdSlot slotName="kb-hub-below-tool" format="leaderboard" />
+
+    <section class="max-w-4xl space-y-3">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.introHeading}
+      </h2>
+      {pageCopy.introParagraphs.map((p) => (
+        <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{p}</p>
+      ))}
+    </section>
+
+    <section class="space-y-4">
+      <div class="space-y-1.5">
+        <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+          {pageCopy.presetsHeading}
+        </h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E]">{pageCopy.presetsSubtitle}</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {targetPresetsForLang.map((kb) => (
+          <a
+            href={localizePath(formatPresetSlug(kb), lang)}
+            class="p-4 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] transition-colors block"
+          >
+            <span class="block text-sm font-display font-bold text-[#C2410C] dark:text-[#FB923C]">
+              {formatPresetLabel(kb, lang)}
+            </span>
+            <span class="block text-xs text-[#57534E] dark:text-[#A8A29E] mt-1 font-mono tabular-nums">
+              &le; {kb >= 1024 ? '1,024 KB' : `${kb} KB`}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-4xl space-y-3">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.howItWorksHeading}
+      </h2>
+      {pageCopy.howItWorksParagraphs.map((p) => (
+        <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{p}</p>
+      ))}
+    </section>
+
+    <section class="max-w-4xl space-y-3">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.comparisonHeading}
+      </h2>
+      {pageCopy.comparisonParagraphs.map((p) => (
+        <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">{p}</p>
+      ))}
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.tableCaption}
+      </h2>
+      <div class="overflow-x-auto border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#FAFAF9] dark:bg-[#1C1917]">
+        <table class="w-full text-start text-sm border-collapse">
+          <thead class="bg-[#F5F5F4] dark:bg-[#292524] border-b border-[#D6D3D1] dark:border-[#3F3A36] text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
+            <tr>
+              {pageCopy.tableHeaders.map((h) => (
+                <th class="py-3 px-4">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] text-[#57534E] dark:text-[#A8A29E]">
+            {pageCopy.tableRows.map((row) => (
+              <tr>
+                <td class="py-3 px-4 font-semibold font-mono text-[#1C1917] dark:text-[#F5F5F4]">{row[0]}</td>
+                <td class="py-3 px-4">{row[1]}</td>
+                <td class="py-3 px-4 font-mono">{row[2]}</td>
+                <td class="py-3 px-4">{row[3]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-4xl space-y-4">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.faqHeading}
+      </h2>
+      <div class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#F5F5F4] dark:bg-[#1C1917]">
+        {pageCopy.faqs.map((faq) => (
+          <details class="group p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm text-[#1C1917] dark:text-[#F5F5F4] text-start">
+              <span>{faq.q}</span>
+              <span class="text-[#57534E] dark:text-[#A8A29E] group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed text-start">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="pt-4 border-t border-[#D6D3D1] dark:border-[#3F3A36] space-y-3">
+      <h2 class="text-base font-semibold text-[#1C1917] dark:text-[#F5F5F4]">
+        {pageCopy.toolsHeading}
+      </h2>
+      <div class="flex flex-wrap gap-2.5 text-sm">
+        <a href={localizePath('/bulk-image-compressor', lang)} class="px-3.5 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] font-semibold">
+          {pageCopy.relatedLabels.bulk}
+        </a>
+        <a href={localizePath('/image-resizer', lang)} class="px-3.5 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] font-semibold">
+          {pageCopy.relatedLabels.resizer}
+        </a>
+        <a href={localizePath('/compress-jpg', lang)} class="px-3.5 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">
+          {pageCopy.relatedLabels.jpg}
+        </a>
+        <a href={localizePath('/compress-png', lang)} class="px-3.5 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">
+          {pageCopy.relatedLabels.png}
+        </a>
+        <a href={localizePath('/image-compression-ratio-calculator', lang)} class="px-3.5 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C]">
+          {pageCopy.relatedLabels.calculator}
+        </a>
+        <a href={localizePath('/guides/how-to-compress-an-image', lang)} class="px-3.5 py-2 rounded-lg border border-[#D6D3D1] dark:border-[#44403C] bg-[#F5F5F4] dark:bg-[#1C1917] hover:border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] font-semibold">
+          {pageCopy.relatedLabels.guide}
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

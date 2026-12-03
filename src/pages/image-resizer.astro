@@ -6,9 +6,9 @@ import AdSlot from '../components/AdSlot.astro';
 import { SITE_CONFIG } from '../config/site';
 import { buildBreadcrumbSchema, buildFAQPageSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
 
-const title = 'Online Image Resizer — Resize JPG, PNG & WebP by Pixels or %';
+const title = 'Online Image Resizer – Resize JPG, PNG & WebP Free';
 const description =
-  'Resize JPG, JPEG, PNG, and WebP images by exact width and height, percentage, or web presets in your browser. Lock aspect ratio and combine with compression.';
+  'Resize JPG, JPEG, PNG, and WebP images online by pixels, percentage, or cm print reference in your browser. Lock aspect ratio and compress to exact KB.';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -18,19 +18,23 @@ const breadcrumbs = [
 const faqs = [
   {
     q: 'Does resizing an image reduce its file size?',
-    a: 'Yes. Reducing pixel dimensions lowers the total pixel count dramatically—shrinking a 4000×3000px photo (12 MP) to 1200×900px (1.08 MP) cuts raw pixel data by over 90%, making both PNG and JPG files significantly smaller without heavy compression artifacts.',
+    a: 'Yes. Reducing pixel dimensions lowers total pixel count dramatically—shrinking a 4000×3000px photo (12 MP) to 1200×900px (1.08 MP) cuts raw pixel data by over 90%, making both PNG and JPG files far smaller without heavy compression artifacts.',
   },
   {
     q: 'How do I resize an image without stretching or distorting it?',
-    a: 'Keep "Aspect Ratio Locked" enabled. When you type a new pixel width, the matching proportional height updates automatically so portraits, logos, and product photos never stretch or squash.',
+    a: 'Keep "Aspect Ratio Locked" enabled in our free image resizer. Typing a new pixel width automatically updates the proportional height so portraits, logos, and product shots never squash or stretch.',
   },
   {
-    q: 'Can I resize and compress images at the same time?',
-    a: 'Yes. Enable "Combine resizing with file compression" for JPG or WebP output and choose a quality percentage (78%–85% works best for websites) to reduce both pixel dimensions and byte weight in one local pass.',
+    q: 'Can I convert centimeter (cm) passport dimensions into exact pixels?',
+    a: 'Yes. Multiply centimeters by your target DPI and divide by 2.54. At 300 DPI (print/visa standard), 3.5 × 4.5 cm equals 413 × 531 px; at 96 DPI (screen), 3.5 × 4.5 cm equals 132 × 170 px. Enter those pixel numbers above, then compress to your exact KB target.',
+  },
+  {
+    q: 'Can I resize and compress high resolution photos at the same time?',
+    a: 'Yes. Enable "Combine resizing with file compression" for JPG or WebP output at 78%–85% quality, or download the resized photo and feed it straight into our Target KB Compressor.',
   },
   {
     q: 'What happens if I upscale a small image to larger pixel dimensions?',
-    a: 'Browser canvas interpolation stretches existing pixels to fit the larger grid, which softens edges because no new photographic detail exists. For crisp results, always downscale from a larger original whenever possible.',
+    a: 'Browser canvas interpolation stretches existing pixels onto a larger grid, which softens edges because no extra detail exists in the source. Always resize down from a larger original whenever possible.',
   },
 ];
 
@@ -46,15 +50,16 @@ const schemas = [
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/image-resizer" structuredData={schemas}>
-  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-8">
-    <div>
+  <div class="max-w-[1200px] mx-auto px-6 pt-8 pb-12 space-y-10">
+    <div class="space-y-3">
       <Breadcrumbs items={breadcrumbs} />
       <h1 class="text-3xl sm:text-5xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
         Online Image Resizer
       </h1>
-      <p class="mt-2 text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl">
-        Change pixel width and height, scale by percentage, lock aspect ratio, and optionally
-        compress JPG, PNG, or WebP output—all inside your browser without uploading files.
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] max-w-3xl leading-relaxed">
+        Resize image online with a fast, browser-based photo resizer and picture resizer. Adjust
+        pixel width and height, scale by percentage, lock aspect ratio, and optionally compress JPG,
+        PNG, JPEG, or WebP output without uploading private photos to a server.
       </p>
     </div>
 
@@ -62,29 +67,97 @@ const schemas = [
 
     <AdSlot slotName="resizer-below-tool" format="leaderboard" />
 
-    <section class="max-w-4xl space-y-5 pt-4">
+    <section class="max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2">
+        <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Resize JPG</h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Downscale oversized smartphone and DSLR camera shots cleanly to 1920px, 1200px, or custom
+          dimensions while stripping hidden EXIF metadata and optional quality tuning.
+        </p>
+      </div>
+      <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2">
+        <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Resize PNG</h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Scale logos, transparent product cutouts, and crisp Retina UI screenshots to exact display
+          widths while keeping alpha transparency intact.
+        </p>
+      </div>
+      <div class="p-5 rounded-xl border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] space-y-2">
+        <h2 class="text-lg font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">Resize JPEG</h2>
+        <p class="text-sm text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+          Prepare `.jpeg` documents, certificates, and passport photos for institutional portals that
+          require both exact pixel geometry and tight KB ceilings.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl space-y-4">
       <h2 class="text-[28px] font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
-        Resizing vs. Compressing: Honest Quality Trade-Offs
+        Image File Size Versus Resolution
       </h2>
       <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
-        Downscaling a 4000×3000px camera image to 1200×900px permanently discards surplus pixels,
-        which shrinks file size dramatically and makes images fit web layouts cleanly. Upscaling a
-        small image beyond its original dimensions cannot invent new sharp detail and may look
-        soft—always start from the highest-resolution original available.
+        Understanding image file size versus resolution prevents blurry uploads. Pixel resolution
+        describes how many pixels wide and tall an image contains (such as 4000×3000 px), whereas
+        file size measures compressed bytes on disk (KB or MB). When you compress high resolution
+        photos without resizing, extreme KB targets force blocky artifacts. Pairing smart dimension
+        downscaling to reduce image resolution and file size together produces dramatically cleaner
+        visuals than lowering quality alone.
       </p>
       <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
-        For common workflows, use <strong class="text-[#1C1917] dark:text-[#F5F5F4]">1920px wide</strong> for full-bleed website banners,
-        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">1200×630px</strong> for Open Graph social share cards,
-        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">1080px</strong> for square social and e-commerce product shots, and
-        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">800px or 50% scale</strong> for lightweight blog illustrations and email attachments.
+        Practical defaults: use <strong class="text-[#1C1917] dark:text-[#F5F5F4]">1920px wide</strong> for hero banners,
+        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">1200×630px</strong> for link previews,
+        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">1080px</strong> for square social and product cards, and
+        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">800px</strong> for articles and email newsletters.
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="/compress-image-to-100kb" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
-          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Target a File Size Instead?</h3>
-          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Compress directly to 50KB, 100KB, or custom KB.</p>
+    </section>
+
+    <section class="max-w-4xl space-y-4">
+      <h2 class="text-2xl font-display font-bold text-[#1C1917] dark:text-[#F5F5F4]">
+        Width &amp; Height in cm to Pixel Conversion Guide
+      </h2>
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        Need an image compressor with width and height in cm for passport, exam, or ID applications?
+        Digital images use pixels, not physical centimeters—use <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F5F5F4] dark:bg-[#292524]">pixels = (cm / 2.54) × DPI</code> below, type those pixel values into the resizer, and then compress to 20KB, 50KB, or 100KB.
+      </p>
+      <div class="overflow-x-auto border border-[#D6D3D1] dark:border-[#3F3A36] rounded-xl bg-[#FAFAF9] dark:bg-[#1C1917]">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#F5F5F4] dark:bg-[#292524] border-b border-[#D6D3D1] dark:border-[#3F3A36] text-xs font-semibold text-[#57534E] dark:text-[#A8A29E]">
+            <tr>
+              <th class="py-3 px-4">Physical Size (cm)</th>
+              <th class="py-3 px-4">Screen / Portal (96 DPI)</th>
+              <th class="py-3 px-4">Official Print / Visa (300 DPI)</th>
+              <th class="py-3 px-4">Common Use</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#D6D3D1] dark:divide-[#3F3A36] text-[#57534E] dark:text-[#A8A29E]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#1C1917] dark:text-[#F5F5F4]">3.5 × 4.5 cm</td>
+              <td class="py-3 px-4 font-mono tabular-nums">132 × 170 px</td>
+              <td class="py-3 px-4 font-mono tabular-nums">413 × 531 px</td>
+              <td class="py-3 px-4">Passport, visa &amp; civil exam photos</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#1C1917] dark:text-[#F5F5F4]">5.0 × 5.0 cm (2×2 in)</td>
+              <td class="py-3 px-4 font-mono tabular-nums">189 × 189 px</td>
+              <td class="py-3 px-4 font-mono tabular-nums">600 × 600 px</td>
+              <td class="py-3 px-4">US/consular square visa portraits</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#1C1917] dark:text-[#F5F5F4]">6.0 × 2.0 cm</td>
+              <td class="py-3 px-4 font-mono tabular-nums">227 × 76 px</td>
+              <td class="py-3 px-4 font-mono tabular-nums">709 × 236 px</td>
+              <td class="py-3 px-4">Digital signature strip scans</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <a href="/reduce-image-size-in-kb" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Target a Specific File Size in KB?</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Visit the Reduce Image Size in KB Hub for 10KB–1MB presets.</p>
         </a>
         <a href="/image-optimizer" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
-          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Optimize for Websites</h3>
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Optimize Images for Websites</h3>
           <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Strip EXIF metadata and export WebP for Core Web Vitals.</p>
         </a>
       </div>

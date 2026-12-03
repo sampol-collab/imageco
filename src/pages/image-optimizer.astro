@@ -6,9 +6,9 @@ import AdSlot from '../components/AdSlot.astro';
 import { SITE_CONFIG } from '../config/site';
 import { buildBreadcrumbSchema, buildFAQPageSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
 
-const title = 'Image Optimizer for Web — Reduce File Size & Keep Clarity';
+const title = 'Image Optimizer for Web – Reduce File Size & Keep Clarity';
 const description =
-  'Optimize JPG, PNG, and WebP images for websites in your browser. Strip hidden EXIF metadata, cap oversized widths, and preview Before/After clarity.';
+  'Optimize JPG, PNG, and WebP images for websites locally in your browser. Strip hidden EXIF metadata, cap oversized widths, and improve Core Web Vitals.';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -73,20 +73,25 @@ const schemas = [
       </h2>
       <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
         <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Lossless optimization</strong> strips redundant headers and compresses pixel blocks
-        without altering decoded color values—ideal for logos and UI graphics in PNG.
-        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Lossy optimization</strong> (JPG and lossy WebP) removes subtle high-frequency noise
+        without altering decoded color values—ideal for logos and UI graphics in PNG or clean SVG.
+        <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Lossy optimization</strong> (JPG, lossy WebP, and AVIF) removes subtle high-frequency noise
         imperceptible to human vision, shrinking web photographs by 60%–85% for dramatic Core Web
         Vitals gains.
       </p>
       <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
         Before deploying assets to production, verify hero images stay under 180 KB, product
         thumbnails stay under 60 KB, and transparent icons use minified SVG or palette-optimized
-        PNG. You can also batch-optimize entire folders or compare savings in our Compression Ratio
-        Calculator.
+        PNG. Removing oversized 4000px pixel grids and camera EXIF headers saves extra bandwidth on
+        slow mobile networks while keeping typography, UI edges, and photography razor sharp. You can
+        also batch-optimize entire folders or compare savings in our Compression Ratio Calculator.
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <a href="/reduce-image-size-in-kb" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Target Size Hub</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Compress directly to 20KB, 50KB, 100KB, or 1MB.</p>
+        </a>
         <a href="/bulk-image-compressor" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
-          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Batch Optimize Product Galleries</h3>
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Batch Optimize Galleries</h3>
           <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Process folders of images locally and export a ZIP archive.</p>
         </a>
         <a href="/guides/image-compression-faq-and-ratio-guide" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">

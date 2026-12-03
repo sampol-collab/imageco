@@ -1,0 +1,217 @@
+﻿concept_id,english_reference_keyword,owner_page,wave,where_to_use,apply_to_sizes,locale,variant_a_primary_candidate,variant_b_secondary_candidate,status,notes
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",es,comprimir imagen a {N}kb,reducir imagen a {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",pt,comprimir imagem para {N}kb,reduzir imagem para {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",fr,compresser une image à {N} Ko,réduire une image à {N} Ko,unvalidated,"Use ""Ko"" for KB and ""Mo"" for MB. For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1."
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",de,Bild auf {N} KB komprimieren,Bild auf {N} KB verkleinern,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",id,kompres foto ke {N}kb,kompres gambar jadi {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",hi,फोटो {N}kb में कंप्रेस करें,compress image to {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",ja,画像を{N}KBに圧縮,画像 {N}KB 圧縮,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",zh-cn,图片压缩到{N}kb,把图片压缩到{N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S1,"compress image to 100kb (135,000/mo, KD 52)",size pages,W1,title+H1+first paragraph,"10,20,30,40,50,100,150,200,300,500,1MB",ar,ضغط الصورة إلى {N} كيلوبايت,تصغير الصورة إلى {N}KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",es,compresor de imágenes a {N}kb,compresor de fotos {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",pt,compressor de imagem {N}kb,compressor de imagens para {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",fr,compresseur d'image {N} Ko,compresseur d'images à {N} Ko,unvalidated,"Use ""Ko"" for KB and ""Mo"" for MB. For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1."
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",de,Bildkomprimierer {N} KB,Bilder komprimieren auf {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",id,kompresor gambar {N}kb,aplikasi kompres foto {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",hi,इमेज कंप्रेसर {N}kb,image compressor {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",ja,画像圧縮 {N}KB,画像圧縮ツール {N}KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",zh-cn,{N}kb图片压缩工具,图片压缩器{N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S2,"image compressor to 100kb (33,100/mo, KD 38)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",ar,ضاغط الصور {N}KB,برنامج ضغط الصور {N} كيلوبايت,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",es,comprimir imagen por debajo de {N}kb,imagen menor a {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",pt,comprimir imagem abaixo de {N}kb,imagem menor que {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",fr,compresser une image sous {N} Ko,image de moins de {N} Ko,unvalidated,"Use ""Ko"" for KB and ""Mo"" for MB. For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1."
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",de,Bild unter {N} KB komprimieren,Bild kleiner als {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",id,kompres gambar di bawah {N}kb,foto kurang dari {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",hi,फोटो {N}kb से कम करें,photo size {N}kb se kam kare,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",ja,画像 {N}KB以下 圧縮,{N}KB以下 画像 変換,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",zh-cn,图片压缩到{N}kb以下,图片小于{N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S3,"compress image below 100kb (22,000/mo, KD 35)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",ar,ضغط الصورة أقل من {N} كيلوبايت,صورة أقل من {N}KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",es,foto de menos de {N}kb,foto de menos de {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",pt,foto com menos de {N}kb,foto até {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",fr,photo de moins de {N} Ko,photo sous {N} Ko,unvalidated,"Use ""Ko"" for KB and ""Mo"" for MB. For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1."
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",de,Foto unter {N} KB,Foto kleiner als {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",id,foto di bawah {N}kb,gambar maksimal {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",hi,{N}kb से कम की फोटो,photo under {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",ja,{N}KB以下の写真,写真 {N}KB以下,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",zh-cn,{N}kb以内的照片,照片压缩到{N}kb以内,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S4,"photo under 100kb (8,100/mo, KD 35)",size pages,W1,H2+FAQ,"10,20,30,40,50,100,150,200,300,500,1MB",ar,صورة أقل من {N} كيلوبايت,صورة بحجم أقل من {N}KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",es,compresión de imagen a {N} kb,comprimir foto a {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",pt,compressão de imagem para {N} kb,comprimir foto para {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",fr,compression d'image à {N} Ko,compresser une photo à {N} Ko,unvalidated,"Use ""Ko"" for KB and ""Mo"" for MB. For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1."
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",de,Bildkomprimierung auf {N} KB,Foto auf {N} KB komprimieren,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",id,kompresi gambar {N} kb,kecilkan foto jadi {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",hi,इमेज कंप्रेशन {N} kb,image size {N}kb kaise kare,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",ja,画像圧縮 {N}KB以下,画像 容量 {N}KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",zh-cn,图片压缩{N}kb,图片大小改为{N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S5,"image compression to 100 kb (22,200/mo, KD 32)",size pages,W1,H2+body,"10,20,30,40,50,100,150,200,300,500,1MB",ar,ضغط الصور {N}KB,تقليل حجم الصورة إلى {N} كيلوبايت,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",es,cómo comprimir una imagen a {N}kb,cómo reducir una foto a {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",pt,como comprimir imagem para {N}kb,como diminuir foto para {N} KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",fr,comment compresser une image à {N} Ko,comment réduire une photo à {N} Ko,unvalidated,"Use ""Ko"" for KB and ""Mo"" for MB. For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1."
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",de,wie Bild auf {N} KB komprimieren,wie Foto auf {N} KB verkleinern,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",id,cara kompres foto ke {N}kb,cara mengecilkan foto jadi {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",hi,फोटो का साइज़ {N}kb कैसे करें,photo ka size {N}kb kaise kare,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",ja,画像を{N}KB以下にする方法,写真 {N}KB 圧縮 方法,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",zh-cn,怎么把图片压缩到{N}kb,照片如何压缩到{N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S6,"how to compress an image to 100kb (8,100/mo, KD 40)",size pages,W1,FAQ question + H2,"10,20,30,40,50,100,150,200,300,500,1MB",ar,كيفية ضغط الصورة إلى {N} كيلوبايت,كيف أصغر حجم الصورة إلى {N}KB,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",es,comprimir imagen online a {N}kb,comprimir imagen a {N}kb gratis,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",pt,comprimir imagem online para {N}kb,comprimir imagem para {N}kb grátis,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",fr,compresser une image en ligne à {N} Ko,compresser image {N} Ko gratuit,unvalidated,"Use ""Ko"" for KB and ""Mo"" for MB. For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1."
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",de,Bild online auf {N} KB komprimieren,Bild auf {N} KB komprimieren kostenlos,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",id,kompres foto online ke {N}kb,kompres foto {N}kb gratis,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",hi,ऑनलाइन फोटो {N}kb कंप्रेस,online photo compress {N}kb,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",ja,画像 圧縮 オンライン {N}KB,画像を{N}KBに圧縮 無料,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",zh-cn,在线图片压缩到{N}kb,在线压缩图片{N}kb 免费,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+S7,"compress image online to 100kb (40,500/mo, KD 41)",size pages,W1,H2+meta description,"10,20,30,40,50,100,150,200,300,500,1MB",ar,ضغط الصور أونلاين إلى {N}KB,ضغط صورة {N} كيلوبايت مجانا,unvalidated,For 1MB replace KB/kb with MB/mb (fr: Mo) and {N} with 1.
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,es,comprimir imagen online,comprimir imágenes online,unvalidated,
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,pt,comprimir imagem online,comprimir imagens online,unvalidated,
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,fr,compresser une image en ligne,compresser des images en ligne,unvalidated,
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,de,Bild komprimieren online,Bilder online komprimieren,unvalidated,
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,id,kompres gambar online,kompres foto online,unvalidated,
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,hi,ऑनलाइन इमेज कंप्रेस करें,image compress online,unvalidated,
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,ja,画像 圧縮 オンライン,画像圧縮 サイト,unvalidated,
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,zh-cn,在线图片压缩,图片在线压缩,unvalidated,
+G1,"compress image online (245,000/mo, KD 88)",/ (homepage),W2,homepage H2+intro,,ar,ضغط الصور اونلاين,ضغط صورة أونلاين,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,es,compresor de imágenes gratis,compresor de imágenes online gratis,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,pt,compressor de imagens grátis,compressor de imagem online grátis,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,fr,compresseur d'image gratuit,compresseur d'images en ligne gratuit,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,de,Bildkomprimierer kostenlos,kostenloser Bildkomprimierer online,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,id,kompres gambar gratis,aplikasi kompres foto online gratis,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,hi,फ्री इमेज कंप्रेसर,free image compressor,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,ja,無料 画像圧縮,画像圧縮 無料 ツール,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,zh-cn,免费图片压缩,免费在线图片压缩工具,unvalidated,
+G2,"free image compressor (90,500/mo, KD 78)",/ (homepage),W2,homepage title+H1,,ar,ضاغط صور مجاني,ضغط الصور مجانا,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,es,reducir tamaño de imagen,reducir peso de imagen,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,pt,reduzir tamanho de imagem,diminuir tamanho da imagem,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,fr,réduire la taille d'une image,réduire le poids d'une image,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,de,Bildgröße verkleinern,Bilddatei verkleinern,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,id,memperkecil ukuran gambar,mengecilkan ukuran foto,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,hi,फोटो का साइज़ कम करें,photo size kam kare,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,ja,画像 サイズ 小さくする,画像 容量 減らす,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,zh-cn,缩小图片大小,减小图片体积,unvalidated,
+G3,"reduce image size (201,000/mo, KD 85)",/reduce-image-size-in-kb,W2,hub title+H1,,ar,تصغير حجم الصورة,تقليل حجم الصورة,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,es,reducir imagen a kb,reducir tamaño de foto en KB,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,pt,reduzir imagem em kb,diminuir tamanho da foto em KB,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,fr,réduire une image en Ko,réduire la taille d'une photo en Ko,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,de,Bild in KB verkleinern,Dateigröße von Bildern in KB reduzieren,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,id,memperkecil ukuran foto dalam kb,kecilkan ukuran foto kb,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,hi,फोटो का साइज़ kb में कम करें,photo size kb me kaise kare,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,ja,画像 KB 小さくする,画像 容量 KB 変更,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,zh-cn,图片缩小到多少kb,图片kb大小修改,unvalidated,
+G4,"image compressor to kb (25,000/mo, KD 48)",/reduce-image-size-in-kb,W2,hub H2+meta,,ar,تصغير حجم الصورة بالكيلوبايت,تقليل حجم الصورة KB,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,es,comprimir imagen a un tamaño específico,comprimir imagen a tamaño exacto,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,pt,comprimir imagem para tamanho específico,comprimir imagem para tamanho exato,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,fr,compresser une image à une taille précise,compresser une image à taille exacte,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,de,Bild auf bestimmte Dateigröße komprimieren,Bild auf genaue Größe komprimieren,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,id,kompres gambar ke ukuran tertentu,kompres foto sesuai ukuran kb,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,hi,फोटो को सही साइज़ में कंप्रेस करें,image specific size me compress,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,ja,画像 指定サイズ 圧縮,画像 容量 指定 圧縮,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,zh-cn,图片压缩到指定大小,图片指定kb压缩,unvalidated,
+G5,"compress image to specific size (18,000/mo, KD 45)",/reduce-image-size-in-kb,W2,hub H2+FAQ,,ar,ضغط الصورة إلى حجم محدد,ضغط الصورة بحجم معين,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,es,compresor de imágenes por lotes,comprimir imágenes en masa,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,pt,compressor de imagens em lote,comprimir imagens em massa,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,fr,compression d'images par lot,compresseur d'images en masse,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,de,Bilder stapelweise komprimieren,Bilder gleichzeitig komprimieren,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,id,kompres banyak gambar sekaligus,kompres gambar massal,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,hi,एक साथ कई इमेज कंप्रेस करें,bulk image compressor,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,ja,画像 一括圧縮,画像 まとめて 圧縮,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,zh-cn,批量压缩图片,图片批量压缩在线,unvalidated,
+G6,"bulk image compressor (8,100/mo, KD 42)",/bulk-image-compressor,W2,bulk page title+H1,,ar,ضغط عدة صور دفعة واحدة,ضاغط صور جماعي,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,es,comprimir varias imágenes,comprimir varias fotos a la vez,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,pt,comprimir várias imagens,comprimir várias fotos de uma vez,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,fr,compresser plusieurs images,compresser plusieurs photos à la fois,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,de,mehrere Bilder komprimieren,mehrere Fotos auf einmal komprimieren,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,id,kompres beberapa foto sekaligus,kompres foto banyak,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,hi,कई फोटो एक साथ कंप्रेस करें,multiple photos compress,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,ja,複数画像 圧縮,写真 複数 まとめて 圧縮,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,zh-cn,多张图片压缩,一次压缩多张照片,unvalidated,
+G7,"compress multiple images (5,400/mo, KD 50)",/bulk-image-compressor,W2,bulk H2+FAQ,,ar,ضغط مجموعة صور,ضغط عدة صور مرة واحدة,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,es,comprimir jpg online,reducir tamaño de jpg,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,pt,comprimir jpg online,reduzir tamanho de jpg,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,fr,compresser jpg en ligne,réduire la taille d'un jpg,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,de,JPG komprimieren online,JPG verkleinern,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,id,kompres jpg online,kecilkan ukuran jpg,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,hi,jpg फोटो कंप्रेस करें,jpg compress online,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,ja,JPG 圧縮 オンライン,JPEG 容量 小さくする,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,zh-cn,jpg图片压缩,jpg压缩在线,unvalidated,
+G8,"compress jpg online (165,000/mo, KD 78)",/compress-jpg,W2,jpg page title+H1,,ar,ضغط صور jpg اونلاين,تقليل حجم صورة jpg,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,es,comprimir png online,reducir peso de png,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,pt,comprimir png online,reduzir tamanho de png,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,fr,compresser png en ligne,réduire le poids d'un png,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,de,PNG komprimieren online,PNG verkleinern,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,id,kompres png online,kecilkan ukuran png,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,hi,png इमेज कंप्रेस करें,png compressor,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,ja,PNG 圧縮 オンライン,PNG 容量 減らす,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,zh-cn,png图片压缩,png压缩在线,unvalidated,
+G9,"compress png online (40,500/mo, KD 68)",/compress-png,W2,png page title+H1,,ar,ضغط صور png اونلاين,تقليل حجم صورة png,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,es,comprimir webp,compresor webp online,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,pt,comprimir webp,compressor webp online,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,fr,compresser webp,compresseur webp en ligne,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,de,WebP komprimieren,WebP Komprimierer online,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,id,kompres webp,kompres webp online,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,hi,webp इमेज कंप्रेस करें,webp compressor,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,ja,WebP 圧縮,WebP 圧縮 オンライン,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,zh-cn,webp压缩,webp图片压缩在线,unvalidated,
+G10,"webp compressor (33,100/mo, KD 58)",/compress-webp,W2,webp page title+H1,,ar,ضغط webp,ضاغط webp اونلاين,unvalidated,
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,es,redimensionar imagen online,cambiar tamaño de imagen,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,pt,redimensionar imagem online,alterar tamanho da imagem,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,fr,redimensionner une image en ligne,changer la taille d'une image,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,de,Bildgröße ändern online,Bild online skalieren,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,id,ubah ukuran gambar online,resize foto online,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,hi,फोटो का साइज़ बदलें ऑनलाइन,image resizer online,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,ja,画像 リサイズ オンライン,画像 サイズ 変更,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,zh-cn,在线修改图片尺寸,图片调整大小,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G11,"image resizer (673,000/mo, KD 92)",/image-resizer,W3,resizer title+H1,,ar,تغيير حجم الصورة اونلاين,تغيير أبعاد الصورة,unvalidated,"Resizing changes pixel dimensions, not KB; keep the copy distinct from compression pages."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,es,comprimir imagen sin perder calidad,reducir imagen sin perder calidad,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,pt,comprimir imagem sem perder qualidade,reduzir imagem sem perder qualidade,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,fr,compresser une image sans perte de qualité,réduire une image sans perdre en qualité,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,de,Bild komprimieren ohne Qualitätsverlust,Bildgröße reduzieren ohne Qualitätsverlust,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,id,kompres gambar tanpa mengurangi kualitas,kecilkan foto tanpa pecah,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,hi,क्वालिटी खराब किए बिना फोटो कंप्रेस,image compress without losing quality,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,ja,画質を落とさず 画像 圧縮,画像 圧縮 劣化しない,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,zh-cn,压缩图片不影响清晰度,保持画质压缩图片,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G12,"compress image without losing quality (18,000/mo, KD 62)",use-case page,W3,use-case title+H1,,ar,ضغط الصور بدون فقدان الجودة,تصغير الصورة مع الحفاظ على الجودة,unvalidated,"Searchers use this phrase, but the tool is lossy. Use it in a heading only with an honest explanation (minimal visible loss, not lossless). Never write ""no quality loss""."
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,es,comprimir imagen sin subirla,comprimir imagen sin subir a servidor,unvalidated,Code-verified: no network requests in the compression engine.
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,pt,comprimir imagem sem enviar,comprimir imagem sem upload,unvalidated,Code-verified: no network requests in the compression engine.
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,fr,compresser une image sans l'envoyer,compresser une image sans upload,unvalidated,Code-verified: no network requests in the compression engine.
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,de,Bild komprimieren ohne Upload,Bilder lokal im Browser komprimieren,unvalidated,Code-verified: no network requests in the compression engine.
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,id,kompres gambar tanpa upload,kompres foto tanpa unggah ke server,unvalidated,Code-verified: no network requests in the compression engine.
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,hi,बिना अपलोड किए फोटो कंप्रेस करें,compress image without upload,unvalidated,Code-verified: no network requests in the compression engine.
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,ja,アップロードなし 画像圧縮,ブラウザ上で 画像圧縮,unvalidated,Code-verified: no network requests in the compression engine.
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,zh-cn,不上传图片压缩,本地浏览器压缩图片,unvalidated,Code-verified: no network requests in the compression engine.
+G13,"compress image without uploading (1,300/mo, KD 32)",use-case page,W3,use-case title+H1,,ar,ضغط الصور بدون رفع,ضغط الصور داخل المتصفح,unvalidated,Code-verified: no network requests in the compression engine.
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,es,cómo comprimir una imagen,cómo reducir el tamaño de una imagen,unvalidated,
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,pt,como comprimir uma imagem,como diminuir o tamanho de uma imagem,unvalidated,
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,fr,comment compresser une image,comment réduire la taille d'une image,unvalidated,
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,de,wie kann man ein Bild komprimieren,Bild verkleinern Anleitung,unvalidated,
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,id,cara kompres gambar,cara mengecilkan ukuran foto,unvalidated,
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,hi,इमेज कंप्रेस कैसे करें,image compress kaise kare,unvalidated,
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,ja,画像 圧縮 方法,画像の容量を小さくする方法,unvalidated,
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,zh-cn,图片怎么压缩,如何缩小图片大小,unvalidated,
+G14,"how to compress an image (33,100/mo, KD 55)",/guides/how-to-compress-an-image,W2,guide title+H1,,ar,كيفية ضغط الصور,كيف أقلل حجم الصورة,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,es,comprimir imagen en iphone,reducir tamaño de foto en iphone,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,pt,comprimir imagem no iphone,diminuir tamanho de foto no iphone,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,fr,compresser une image sur iphone,réduire la taille d'une photo sur iphone,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,de,Bild auf dem iPhone komprimieren,Foto verkleinern iPhone,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,id,cara kompres foto di iphone,mengecilkan ukuran foto di iphone,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,hi,iPhone में फोटो का साइज़ कम करें,iphone photo compress kaise kare,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,ja,iPhone 画像 圧縮,iPhone 写真 容量 小さくする,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,zh-cn,iPhone怎么压缩照片,苹果手机照片压缩,unvalidated,
+G15,"compress image on iphone (14,800/mo, KD 50)",/guides/compress-image-on-iphone,W2,guide title+H1,,ar,ضغط الصور على الايفون,تصغير حجم الصور في الايفون,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,es,comprimir imágenes en powerpoint,reducir tamaño de imágenes powerpoint,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,pt,comprimir imagens no powerpoint,reduzir tamanho de imagens no powerpoint,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,fr,compresser les images dans powerpoint,réduire la taille des images powerpoint,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,de,Bilder in PowerPoint komprimieren,PowerPoint Bilder verkleinern,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,id,cara kompres gambar di powerpoint,mengecilkan ukuran gambar powerpoint,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,hi,पावरपॉइंट में इमेज कंप्रेस करें,powerpoint image compress,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,ja,パワーポイント 画像 圧縮,PowerPoint 画像 容量 減らす,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,zh-cn,PPT图片压缩,PPT怎么压缩图片,unvalidated,
+G16,"compress images in powerpoint (12,100/mo, KD 48)",/guides/compress-images-in-powerpoint,W2,guide title+H1,,ar,ضغط الصور في بوربوينت,تقليل حجم الصور في PowerPoint,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,es,comprimir imagen en android,reducir tamaño de foto en android,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,pt,comprimir imagem no android,diminuir tamanho de foto no android,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,fr,compresser une image sur android,réduire la taille d'une photo sur android,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,de,Bild auf Android komprimieren,Foto verkleinern Android,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,id,cara kompres foto di android,mengecilkan ukuran foto di android,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,hi,एंड्रॉयड में फोटो का साइज़ कम करें,android photo size kam kare,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,ja,Android 画像 圧縮,Android 写真 容量 小さくする,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,zh-cn,安卓手机压缩图片,安卓照片怎么缩小,unvalidated,
+G17,"compress image on android (8,100/mo, KD 45)",/guides/compress-image-on-android,W2,guide title+H1,,ar,ضغط الصور على الاندرويد,تقليل حجم الصور في الاندرويد,unvalidated,

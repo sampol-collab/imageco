@@ -142,7 +142,7 @@ export const TRUST_PAGES_I18N: Record<LocaleCode, TrustPagesLocaleCopy> = {
       breadcrumb: 'Contact',
       title: 'Contact ImageCompressPlus — Support & Feedback',
       description:
-        'Get in touch with ImageCompressPlus regarding browser compatibility, bug reports, accessibility feedback, or general inquiries.',
+        'Get in touch with ImageCompressPlus regarding browser compatibility, encoding bug reports, accessibility feedback, or general inquiries via email.',
       h1: 'Contact Us',
       introPrefix:
         'Have feedback, spotted a browser-specific encoding issue, or want to suggest a guide? Send us a message below or reach us directly at',
@@ -205,7 +205,7 @@ export const TRUST_PAGES_I18N: Record<LocaleCode, TrustPagesLocaleCopy> = {
       breadcrumb: 'Terms of Use',
       title: 'Terms of Use — ImageCompressPlus',
       description:
-        'Terms of use governing the free browser-based image compression, resizing, and educational resources provided on ImageCompressPlus.',
+        'Terms of use governing the free 100% browser-based image compression, resizing, batch ZIP tools, and technical guides provided on ImageCompressPlus.',
       h1: 'Terms of Use',
       effectiveDate: 'Effective Date: December 1, 2026',
       sections: [
@@ -231,7 +231,7 @@ export const TRUST_PAGES_I18N: Record<LocaleCode, TrustPagesLocaleCopy> = {
       breadcrumb: 'Disclaimer',
       title: 'Disclaimer — ImageCompressPlus',
       description:
-        'Technical limitations, browser processing disclaimers, and quality responsibility notices for ImageCompressPlus users.',
+        'Technical limitations, client-side browser processing disclosures, backup advice, and quality responsibility notices for ImageCompressPlus users.',
       h1: 'Disclaimer',
       effectiveDate: 'Effective Date: December 1, 2026',
       sections: [

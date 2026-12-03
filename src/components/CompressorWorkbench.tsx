@@ -65,7 +65,7 @@ export interface CompressorWorkbenchProps {
   locale?: LocaleCode;
 }
 
-const FEATURED_PRESETS_KB = [10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1024];
+const FEATURED_PRESETS_KB = [10, 20, 25, 30, 40, 50, 75, 100, 150, 200, 300, 500, 1024];
 
 export default function CompressorWorkbench({
   initialMode = 'target-size',

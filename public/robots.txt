@@ -1,3 +1,8 @@
+# Note: If Cloudflare Security -> Bots -> "Manage your robots.txt" is enabled in the
+# dashboard, Cloudflare prepends a managed block (including "User-agent: Baiduspider
+# Disallow: /") ahead of this file. Disable that setting in the Cloudflare dashboard if
+# you want Baiduspider Allow: / below to take effect (see docs/seo/FINAL-REPORT.md).
+
 # Search engines & ad crawlers
 User-agent: Googlebot
 Allow: /

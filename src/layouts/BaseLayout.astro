@@ -14,6 +14,7 @@ import {
   stripLocaleFromPath,
   type LocaleCode,
 } from '../i18n/locales';
+import { isLocalePageIndexable } from '../i18n/quality';
 import { getUi } from '../i18n/ui';
 
 interface Props {
@@ -45,12 +46,17 @@ const basePath = stripped.basePath;
 const localeConfig = getLocaleConfig(activeLocale);
 const ui = getUi(activeLocale);
 
+const effectiveNoindex = noindex || !isLocalePageIndexable(activeLocale, basePath);
 const canonicalUrl = `${SITE_CONFIG.domain}${cleanPath}`;
 const ogImageUrl = `${SITE_CONFIG.domain}${SITE_CONFIG.ogImagePath}`;
-const { alternates, xDefault } = getHreflangAlternates(basePath, SITE_CONFIG.domain);
+const { alternates, xDefault } = getHreflangAlternates(
+  basePath,
+  SITE_CONFIG.domain,
+  (loc) => isLocalePageIndexable(loc, basePath),
+);
 
 const allSchemas = [
-  buildWebSiteSchema(localeConfig.bcp47, description),
+  ...(basePath === '/' ? [buildWebSiteSchema(localeConfig.bcp47, description)] : []),
   buildOrganizationSchema(),
   ...structuredData,
 ];
@@ -129,13 +135,13 @@ const needsConsentMode = hasGa4 || hasAdSense;
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!effectiveNoindex && <link rel="canonical" href={canonicalUrl} />}
 
     {SITE_CONFIG.googleSiteVerification && (
       <meta name="google-site-verification" content={SITE_CONFIG.googleSiteVerification} />
     )}
 
-    {isLocalizedRoute && !noindex && (
+    {isLocalizedRoute && !effectiveNoindex && (
       <>
         <link rel="alternate" hreflang="x-default" href={xDefault} />
         {alternates.map((alt) => (
@@ -151,7 +157,7 @@ const needsConsentMode = hasGa4 || hasAdSense;
     <meta name="apple-mobile-web-app-title" content="ImageCompressPlus" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {effectiveNoindex && <meta name="robots" content="noindex, follow" />}
 
     {/* Prevent theme flash before first paint */}
     <script is:inline>
@@ -173,14 +179,14 @@ const needsConsentMode = hasGa4 || hasAdSense;
     <meta property="og:site_name" content={SITE_CONFIG.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    {!effectiveNoindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${SITE_CONFIG.brand} — ${SITE_CONFIG.tagline}`} />
     <meta property="og:locale" content={localeConfig.ogLocale} />
     {isLocalizedRoute &&
-      !noindex &&
+      !effectiveNoindex &&
       alternates
         .filter((alt) => alt.locale !== localeConfig.code)
         .map((alt) => <meta property="og:locale:alternate" content={alt.ogLocale} />)}

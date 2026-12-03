@@ -6,9 +6,9 @@ import AdSlot from '../components/AdSlot.astro';
 import { SITE_CONFIG } from '../config/site';
 import { buildBreadcrumbSchema, buildFAQPageSchema, buildSoftwareAppSchema } from '../lib/seo/structuredData';
 
-const title = 'Compress Image Online — Quality & Target KB Control';
+const title = 'Compress Image Online – Quality & Target KB Control';
 const description =
-  'Compress JPG, JPEG, PNG, and WebP images online in your browser using either manual quality control or exact target KB/MB compression.';
+  'Compress JPG, JPEG, PNG, and WebP images online in your browser using manual quality sliders or exact target KB/MB compression. Free and 100% private.';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -27,6 +27,10 @@ const faqs = [
   {
     q: 'Can I compare the original and compressed photo before downloading?',
     a: 'Yes. Every finished item in the queue provides a Compare button opening an interactive Before/After split slider and side-by-side viewer alongside exact byte and percentage savings.',
+  },
+  {
+    q: 'Does browser-side compression work without sending files to a server?',
+    a: 'Yes. All pixel decoding, resizing, encoding, and ZIP archiving run inside local browser memory using HTML5 Canvas and Web Workers with zero file uploads.',
   },
 ];
 
@@ -72,8 +76,20 @@ const schemas = [
         Every encoding pass runs in background Web Workers using your browser’s native HTML5 Canvas
         and OffscreenCanvas encoders. Personal documents, ID scans, and client assets stay inside
         local memory and can be saved individually or bundled into a client-side ZIP download.
+        Because we never transmit images over the network, compression finishes instantly without
+        waiting on upload bandwidth or worrying about third-party retention policies.
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <p class="text-base text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+        Need help choosing between formats? Leave Output Format on <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Keep original format</strong> for
+        application forms requiring strict JPG or PNG files, or pick <strong class="text-[#1C1917] dark:text-[#F5F5F4]">Convert to WebP</strong>
+        for websites targeting smaller byte sizes and stronger Core Web Vitals. Every completed image
+        includes an interactive Before/After split slider and exact byte savings summary.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <a href="/reduce-image-size-in-kb" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
+          <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">All Target KB Presets</h3>
+          <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Explore 10KB, 20KB, 50KB, 100KB, and 1MB tools.</p>
+        </a>
         <a href="/compress-image-to-50kb" class="p-4 border border-[#D6D3D1] dark:border-[#3F3A36] bg-[#F5F5F4] dark:bg-[#1C1917] rounded-xl hover:border-[#C2410C]">
           <h3 class="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Need under 50 KB?</h3>
           <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-1">Open the pre-configured 50 KB target compressor.</p>

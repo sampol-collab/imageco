@@ -18,7 +18,7 @@ const extUi = getExtensionsUi(locale);
 const currentPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
 
 const navLinks = [
-  { href: localizePath('/compress-image-to-100kb', locale), base: '/compress-image-to-100kb', label: ui.compressToKb },
+  { href: localizePath('/reduce-image-size-in-kb', locale), base: '/reduce-image-size-in-kb', label: ui.compressToKb },
   { href: localizePath('/bulk-image-compressor', locale), base: '/bulk-image-compressor', label: ui.bulkCompressor },
   { href: localizePath('/image-resizer', locale), base: '/image-resizer', label: ui.imageResizer },
   { href: localizePath('/compress-jpg', locale), base: '/compress-jpg', label: ui.formatsNav },
@@ -161,6 +161,7 @@ const ctaHref = `${homeHref === '/' ? '' : homeHref}/#compressor`;
 
     <nav aria-label="Mobile Navigation" class="grid grid-cols-1 gap-1 text-sm font-semibold text-[#57534E] dark:text-[#A8A29E]">
       <a href={localizePath('/', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerCompressor}</a>
+      <a href={localizePath('/reduce-image-size-in-kb', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.compressToKb}</a>
       <a href={localizePath('/compress-image-to-50kb', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawer50kb}</a>
       <a href={localizePath('/compress-image-to-100kb', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawer100kb}</a>
       <a href={localizePath('/bulk-image-compressor', locale)} class="px-3 py-2 rounded-lg hover:bg-[#E7E5E4] dark:hover:bg-[#292524] hover:text-[#1C1917] dark:hover:text-[#F5F5F4]">{ui.drawerBulk}</a>

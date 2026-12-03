@@ -32,6 +32,12 @@ export interface HomePageContent {
   faqs: { q: string; a: string }[];
   workflowsHeading: string;
   workflowLinks: { href: string; label: string }[];
+  targetGridHeading?: string;
+  targetGridSubtitle?: string;
+  targetGridCta?: string;
+  targetSizeCards?: { kb: number; label: string; note: string }[];
+  architectureHeading?: string;
+  architectureParagraphs?: string[];
 }
 
 export interface ToolPagesContent {
@@ -60,8 +66,17 @@ export interface ToolPagesContent {
     headingHint: string;
     sectionHeading: string;
     sectionBody: string;
+    extraBody?: string;
     bullets: string[];
+    formatCards?: { title: string; desc: string }[];
+    howToHeading?: string;
+    howToIntro?: string;
+    steps?: { name: string; text: string }[];
+    tipText?: string;
+    faqHeading?: string;
     faqs: { q: string; a: string }[];
+    relatedHeading?: string;
+    relatedLinks?: { href: string; label: string; highlight?: boolean }[];
   };
   imageResizer: {
     breadcrumb: string;
@@ -242,36 +257,55 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
   },
 
   es: {
-    title: 'ImageCompressPlus – Comprimir Imágenes a KB o MB Exactos Online',
+    title: 'Compresor de Imágenes Gratis a KB – ImageCompressPlus',
     description:
-      'Compresor de imágenes gratuito en el navegador. Reduce el tamaño de JPG, JPEG, PNG y WebP a un peso exacto en KB o MB sin subir archivos a servidores.',
-    softwareName: 'ImageCompressPlus Compresor de Imágenes Online',
-    eyebrow: 'Compresión solo en navegador · Sin subir a servidores · Sin marcas de agua',
-    h1: 'Comprime Imágenes a KB o MB Exactos Sin Subir Archivos',
+      'Usa nuestro compresor de imágenes online gratis para comprimir imágenes online (JPG, PNG y WebP) a KB o MB exactos sin subir archivos a servidores.',
+    softwareName: 'ImageCompressPlus Compresor de Imágenes Gratis',
+    eyebrow: 'Compresor de imágenes online gratis · Solo en tu navegador · Sin marcas de agua',
+    h1: 'Compresor de Imágenes Gratis Online – Reduce a KB',
     subtitle:
-      'Reduce archivos JPG, JPEG, PNG y WebP a un tamaño objetivo específico directamente en tu navegador. Control de calidad transparente, exportación ZIP por lotes y vista previa Antes/Después.',
+      'Necesitas comprimir imagen online (JPG, JPEG, PNG o WebP) a un peso exacto sin ceder tu privacidad? Nuestro compresor de imágenes gratis procesa cada archivo en la memoria local con vista Antes/Después, feedback transparente de calidad y descarga en ZIP.',
     targetSizePagesLabel: 'Páginas por tamaño objetivo:',
     benefits: [
       {
         title: 'Precisión por tamaño exacto',
-        desc: 'Elige 20 KB, 50 KB, 100 KB, 1 MB o cualquier valor personalizado para encontrar la mayor nitidez dentro de tu límite.',
+        desc: 'Elige 20 KB, 50 KB, 100 KB, 1 MB o cualquier límite propio. La búsqueda iterativa halla la máxima nitidez posible.',
       },
       {
         title: '100% privado por diseño',
-        desc: 'Sin servidores de carga. Documentos, firmas, pasaportes y fotos permanecen siempre en la memoria de tu navegador.',
+        desc: 'Sin servidores de carga. Pasaportes, firmas, fotos de identidad y archivos confidenciales nunca salen de tu navegador.',
       },
       {
         title: 'Resultados transparentes',
-        desc: 'Indicamos con honestidad si el peso objetivo se logró, se aproximó o requiere ajustar dimensiones.',
+        desc: 'Indicamos claramente si el objetivo se cumplió, se aproximó o requirió ajustar píxeles—sin falsas métricas.',
       },
       {
         title: 'Gratis y sin registro',
-        desc: 'Sin cuentas, sin límites diarios ni marcas de agua. Procesa imágenes individuales o lotes completos en ZIP.',
+        desc: 'Sin cuentas, sin cuotas diarias ni marcas de agua. Comprime imágenes individuales o lotes completos en archivo ZIP.',
       },
     ],
-    howToHeading: 'Cómo Comprimir Imágenes a un Peso Exacto',
+    targetGridHeading: 'Elige Tu Límite Exacto en KB o MB',
+    targetGridSubtitle:
+      'Salta directo a una herramienta preconfigurada para portales de empleo, visados, oposiciones o páginas web ultrarrápidas.',
+    targetGridCta: 'Abrir guía de reducción en KB',
+    targetSizeCards: [
+      { kb: 10, label: '10 KB', note: 'Firmas escaneadas, sellos y microavatares' },
+      { kb: 20, label: '20 KB', note: 'Fotos de carné, oposiciones y becas' },
+      { kb: 25, label: '25 KB', note: 'Insignias y formularios administrativos estrictos' },
+      { kb: 30, label: '30 KB', note: 'Retratos KYC y fichas compactas' },
+      { kb: 40, label: '40 KB', note: 'Portales de empleo y tarjetas web' },
+      { kb: 50, label: '50 KB', note: 'Visados, currículums y miniaturas móviles' },
+      { kb: 75, label: '75 KB', note: 'Cabeceras de boletín y muestras de tienda' },
+      { kb: 100, label: '100 KB', note: 'Artículos WordPress y trámites a 100 KB' },
+      { kb: 150, label: '150 KB', note: 'Imágenes Open Graph y vistas de producto' },
+      { kb: 200, label: '200 KB', note: 'Zoom de catálogo e-commerce y actas A4' },
+      { kb: 300, label: '300 KB', note: 'Banners panorámicos de escritorio' },
+      { kb: 500, label: '500 KB', note: 'Archivos DSLR, portafolios y reclamaciones' },
+      { kb: 1024, label: '1 MB', note: 'Pruebas en alta resolución aligeradas desde 10 MB+' },
+    ],
+    howToHeading: 'Cómo Comprimir Imagen Online a un Peso Exacto en KB',
     howToIntro:
-      'En lugar de probar porcentajes al azar una y otra vez, deja que el motor local converja automáticamente hacia tu presupuesto exacto de kilobytes.',
+      'En lugar de exportar diez borradores probando porcentajes al azar para comprimir imágenes online, deja que el motor local converja hacia tu presupuesto exacto en kilobytes.',
     howToCta: 'Explorar control manual de calidad',
     steps: [
       {
@@ -282,12 +316,12 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
       {
         tag: '02. Define KB o MB',
         title: 'Elige un preajuste o valor propio',
-        desc: 'Usa un límite común (ej. 100 KB) o asigna un tamaño distinto a cada imagen de la cola.',
+        desc: 'Usa un límite común (ej. 50 KB o 100 KB) o asigna un tamaño distinto a cada imagen de la cola.',
       },
       {
         tag: '03. Búsqueda iterativa',
         title: 'Calidad y escalado inteligente',
-        desc: 'Web Workers prueban la calidad primero y solo ajustan píxeles si es indispensable para mantener la nitidez.',
+        desc: 'Web Workers prueban la mejor calidad primero y solo ajustan píxeles si es indispensable para mantener la nitidez.',
       },
       {
         tag: '04. Revisa y descarga',
@@ -295,42 +329,47 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         desc: 'Inspecciona el deslizador Antes/Después, revisa el ahorro en bytes y descarga archivo a archivo o en ZIP.',
       },
     ],
-    formatsHeading: 'Formatos Compatibles y Compresión Específica',
+    formatsHeading: 'Formatos Compatibles y Arquitectura Local en Navegador',
     formatsSubheading:
-      'Nunca convertimos tus formatos en secreto. Cada tipo de imagen aplica reglas de codificación optimizadas en el navegador.',
+      'Nunca convertimos tus formatos en secreto. Elige la codificación ideal para velocidad web, transparencia o compatibilidad oficial.',
     supportedBadge: 'Compatible',
     formatCards: [
       {
         href: '/compress-jpg',
         title: 'Compresor JPG',
-        desc: 'Ajuste iterativo con pérdida ideal para fotografías, retratos y formularios oficiales.',
+        desc: 'Ajuste iterativo con pérdida ideal para fotografías DSLR, retratos, redes sociales y formularios oficiales.',
       },
       {
         href: '/compress-jpeg',
         title: 'Compresor JPEG',
-        desc: 'Soporte idéntico del estándar ISO JPEG para archivos .jpeg eliminando metadatos EXIF.',
+        desc: 'Soporte idéntico del estándar ISO JPEG para archivos .jpeg eliminando metadatos ocultos EXIF.',
       },
       {
         href: '/compress-png',
         title: 'Compresor PNG',
-        desc: 'Preservación sin pérdida con optimización opcional de paleta y canal alfa transparente.',
+        desc: 'Preservación del canal transparente con optimización opcional de paleta de colores y escalado.',
       },
       {
         href: '/compress-webp',
         title: 'Compresor WebP',
-        desc: 'Formato web moderno entre 25% y 35% más ligero que JPG con soporte de transparencia.',
+        desc: 'Formato web moderno entre 25% y 35% más ligero que JPG con soporte de transparencia para Core Web Vitals.',
       },
     ],
     formatsNote:
-      'Soporte adicional: la optimización XML de SVG, la codificación AVIF (con respaldo WebP), la conversión de BMP sin comprimir y GIF de un solo fotograma también funcionan localmente. Los GIF animados, HEIC en escritorio y TIFF reciben aviso claro.',
+      'Soporte adicional: la optimización XML de SVG, la codificación AVIF (con respaldo WebP), la conversión de BMP sin comprimir y GIF de un solo fotograma funcionan localmente. Los GIF animados, HEIC en escritorio y TIFF reciben aviso claro.',
     batchTitle: 'Compresión Masiva con Exportación ZIP',
     batchDesc:
       '¿Necesitas optimizar 20 fotos de producto o varios documentos a la vez? Agrúpalos, asigna un objetivo global o por archivo y descarga un único archivo ZIP generado localmente.',
     batchCta: 'Abrir compresor por lotes',
     resizerTitle: 'Redimensionador de Imágenes por Píxeles o %',
     resizerDesc:
-      'Cambia el ancho y alto exacto en píxeles, escala por porcentaje o usa medidas predefinidas manteniendo la proporción y combinando compresión.',
+      'Cambia el ancho y alto exacto en píxeles, escala por porcentaje o usa medidas predefinidas manteniendo la proporción antes de comprimir.',
     resizerCta: 'Abrir redimensionador',
+    architectureHeading: 'Compresión Local en Navegador frente a Servidores y CMS',
+    architectureParagraphs: [
+      'Quienes comparan el mejor compresor de imágenes gratis suelen elegir entre plataformas en la nube y herramientas locales. Mientras los servidores obligan a esperar la subida de tus archivos y almacenan copias temporales remotas, ejecutar Canvas y Web Workers en tu propio dispositivo protege documentos sensibles como pasaportes, contratos y firmas escaneadas.',
+      'Además, al eliminar automáticamente las etiquetas EXIF (ubicación GPS, modelo de cámara y fecha) antes de generar la descarga, evitas filtrar metadatos privados en blogs, portales de empleo o tiendas online.',
+    ],
     referenceHeading: 'Guía de Referencia Técnica de Compresión',
     referenceSubheading:
       'Comparativa rápida para decidir entre JPG con pérdida, PNG sin pérdida y WebP antes de comprimir.',
@@ -344,27 +383,35 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
     faqs: [
       {
         q: '¿Qué es la compresión de imágenes?',
-        a: 'Es la reducción del tamaño en bytes de una imagen eliminando patrones repetitivos (sin pérdida) o variaciones de color imperceptibles (con pérdida), logrando archivos más rápidos para webs, correos y formularios.',
+        a: 'Es la reducción del tamaño en bytes de una imagen eliminando patrones repetitivos (sin pérdida) o variaciones imperceptibles al ojo humano (con pérdida), acelerando la carga web y envíos.',
       },
       {
-        q: '¿Cómo comprimir una imagen a 50 KB o 100 KB?',
-        a: 'Suelta tu imagen arriba, selecciona 50 KB o 100 KB (o escribe tu valor) y pulsa Comprimir imagen. El motor calcula automáticamente la mejor calidad que cumple el límite.',
+        q: '¿Cómo comprimir imagen online a 50 KB o 100 KB?',
+        a: 'Suelta tu imagen arriba, selecciona 50 KB o 100 KB (o escribe tu valor exacto) y pulsa Comprimir imagen. El motor halla la mayor nitidez posible dentro del límite.',
       },
       {
-        q: '¿Mis fotos se suben a algún servidor?',
-        a: 'No. ImageCompressPlus ejecuta el 100% del procesamiento en tu dispositivo mediante HTML5 Canvas y Web Workers. Ninguna imagen sale de tu navegador.',
+        q: '¿Este compresor de imágenes online gratis sube mis fotos a servidores?',
+        a: 'No. ImageCompressPlus ejecuta el 100% del procesamiento en tu propio dispositivo mediante HTML5 Canvas, OffscreenCanvas y Web Workers. Ninguna foto sale de tu navegador.',
       },
       {
-        q: '¿La compresión reduce la resolución en píxeles?',
-        a: 'Solo si es necesario. Si ajustar la calidad alcanza tu objetivo en KB, el ancho y alto originales quedan intactos. El escalado solo entra cuando un límite muy bajo (como 20 KB en una foto 4K) lo exige.',
+        q: '¿La compresión reduce siempre la resolución en píxeles?',
+        a: 'No. Si ajustar la calidad ya cumple tu límite en KB, el ancho y alto originales permanecen intactos. El escalado gradual solo actúa en límites muy bajos sobre fotos 4K.',
       },
       {
-        q: '¿Por qué un PNG pesa mucho más que un JPG?',
-        a: 'PNG guarda cada píxel de forma exacta sin pérdida, mientras JPG descarta matices imperceptibles en fotografías. Convertir una foto PNG a WebP o JPG suele reducir su peso entre 60% y 85%.',
+        q: '¿Por qué un archivo PNG pesa mucho más que un JPG?',
+        a: 'PNG conserva cada píxel exacto sin pérdida junto con la transparencia alfa, mientras JPG optimiza fotografías de tono continuo. Pasar fotos PNG a WebP o JPG ahorra un 60%–85%.',
       },
       {
-        q: '¿Puedo comprimir varias imágenes a la vez?',
-        a: 'Sí. Usa el Compresor por Lotes o suelta varios archivos juntos, define límites globales o individuales y descárgalos todos en un archivo ZIP.',
+        q: '¿Puedo comprimir varias imágenes a la vez y bajar un ZIP?',
+        a: 'Sí. Abre el Compresor por Lotes o suelta varios archivos aquí, fija límites globales o individuales y descarga todo en un único archivo ZIP local.',
+      },
+      {
+        q: '¿Hay marcas de agua, cuentas obligatorias o límites diarios?',
+        a: 'Nunca. Todas las descargas salen limpias sin marcas de agua, sin registros de usuario y sin topes diarios de uso.',
+      },
+      {
+        q: '¿Funciona este compresor gratuito en Windows, Mac y teléfono móvil?',
+        a: 'Sí. Funciona directamente en navegadores modernos de escritorio y móvil (Chrome, Safari, Edge y Firefox) sin instalar programas.',
       },
     ],
     workflowsHeading: 'Flujos de Optimización Especializados',
@@ -383,36 +430,55 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
   },
 
   pt: {
-    title: 'ImageCompressPlus – Comprimir Imagens para KB ou MB Exatos Online',
+    title: 'Compressor de Imagens Grátis para KB – ImageCompressPlus',
     description:
-      'Compressor de imagens gratuito no navegador. Reduza JPG, JPEG, PNG e WebP para um tamanho exato em KB ou MB sem enviar arquivos para servidores.',
-    softwareName: 'ImageCompressPlus Compressor de Imagens Online',
-    eyebrow: 'Processamento local no navegador · Sem upload · Sem marca d’água',
-    h1: 'Comprima Imagens para KB ou MB Exatos Sem Enviar ao Servidor',
+      'Use nosso compressor de imagem online grátis para comprimir imagens online (JPG, PNG e WebP) para KB exatos no navegador sem upload e em lote.',
+    softwareName: 'ImageCompressPlus Compressor de Imagens Grátis',
+    eyebrow: 'Compressor de imagem online grátis · Processamento local · Sem marca d’água',
+    h1: 'Compressor de Imagens Grátis – Reduza para KB Online',
     subtitle:
-      'Reduza arquivos JPG, JPEG, PNG e WebP para um tamanho exato diretamente no navegador. Feedback transparente de qualidade, exportação em ZIP e comparação Antes/Depois.',
+      'Precisa comprimir imagem online (JPG, JPEG, PNG ou WebP) para um tamanho exato em KB com total privacidade? Nosso compressor de imagens grátis trabalha direto na memória do navegador com comparação Antes/Depois, qualidade honesta e exportação ZIP.',
     targetSizePagesLabel: 'Páginas por tamanho alvo:',
     benefits: [
       {
         title: 'Precisão de tamanho alvo',
-        desc: 'Escolha 20 KB, 50 KB, 100 KB, 1 MB ou qualquer valor personalizado com busca iterativa da melhor nitidez.',
+        desc: 'Escolha 20 KB, 50 KB, 100 KB, 1 MB ou qualquer valor livre com busca iterativa pela máxima nitidez possível.',
       },
       {
         title: '100% privado no dispositivo',
-        desc: 'Sem APIs de upload. Documentos, assinaturas e fotos confidenciais nunca saem da memória do seu navegador.',
+        desc: 'Sem APIs de upload. Documentos, passaportes, assinaturas e fotos confidenciais nunca saem da memória do navegador.',
       },
       {
         title: 'Transparência técnica',
-        desc: 'Mostramos claramente se o limite foi atingido, aproximado ou se exige redução proporcional de dimensões.',
+        desc: 'Mostramos claramente se a meta foi atingida, aproximada ou se precisou reduzir dimensões—sem métricas falsas.',
       },
       {
         title: 'Gratuito e sem cadastro',
-        desc: 'Sem login, sem limites diários e sem marcas d’água. Processe uma imagem ou dezenas em um único ZIP.',
+        desc: 'Sem login, sem limites diários e sem marcas d’água. Processe uma imagem ou dezenas juntas em um único ZIP.',
       },
     ],
-    howToHeading: 'Como Comprimir Imagens para um Tamanho Exato',
+    targetGridHeading: 'Escolha Seu Tamanho Alvo em KB ou MB',
+    targetGridSubtitle:
+      'Acesse diretamente uma ferramenta pré-configurada para editais, concursos, vistos ou páginas web muito mais rápidas.',
+    targetGridCta: 'Abrir guia de redução em KB',
+    targetSizeCards: [
+      { kb: 10, label: '10 KB', note: 'Assinaturas digitalizadas, selos e microavatares' },
+      { kb: 20, label: '20 KB', note: 'Fotos 3x4, vestibulares e editais públicos' },
+      { kb: 25, label: '25 KB', note: 'Carteirinhas e cadastros institucionais' },
+      { kb: 30, label: '30 KB', note: 'Verificações KYC e miniaturas compactas' },
+      { kb: 40, label: '40 KB', note: 'Portais de emprego e cards de site' },
+      { kb: 50, label: '50 KB', note: 'Vistos, currículos e miniaturas móveis' },
+      { kb: 75, label: '75 KB', note: 'Banners de newsletter e vitrines online' },
+      { kb: 100, label: '100 KB', note: 'Posts no WordPress e portais com limite de 100 KB' },
+      { kb: 150, label: '150 KB', note: 'Imagens Open Graph e catálogos de loja' },
+      { kb: 200, label: '200 KB', note: 'Zoom de produto e-commerce e folhas A4' },
+      { kb: 300, label: '300 KB', note: 'Banners largos de desktop e documentos' },
+      { kb: 500, label: '500 KB', note: 'Arquivos DSLR, portfólios e sinistros' },
+      { kb: 1024, label: '1 MB', note: 'Provas de estúdio reduzidas de 10 MB+' },
+    ],
+    howToHeading: 'Como Comprimir Imagem Online para um Tamanho Exato em KB',
     howToIntro:
-      'Em vez de adivinhar porcentagens de qualidade manualmente, deixe o motor do navegador convergir para o limite exato em bytes.',
+      'Em vez de exportar dez cópias chutando porcentagens para comprimir imagens online, deixe o motor local convergir automaticamente para o limite em bytes.',
     howToCta: 'Explorar controle de qualidade',
     steps: [
       {
@@ -423,7 +489,7 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
       {
         tag: '02. Defina KB ou MB',
         title: 'Escolha um preset ou valor próprio',
-        desc: 'Defina um alvo único (ex.: 100 KB) ou personalize cada arquivo individualmente na fila.',
+        desc: 'Defina um alvo único (ex.: 50 KB ou 100 KB) ou personalize cada arquivo individualmente na fila.',
       },
       {
         tag: '03. Busca iterativa',
@@ -436,42 +502,47 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         desc: 'Confira o comparador Antes/Depois, veja a economia exata em bytes e baixe individualmente ou em ZIP.',
       },
     ],
-    formatsHeading: 'Formatos Suportados e Compressão Dedicada',
+    formatsHeading: 'Formatos Suportados e Arquitetura no Navegador',
     formatsSubheading:
-      'Nunca convertemos formatos escondido de você. Cada formato usa regras específicas no navegador.',
+      'Nunca convertemos formatos escondido de você. Escolha a codificação ideal para velocidade na web, transparência ou editais.',
     supportedBadge: 'Suportado',
     formatCards: [
       {
         href: '/compress-jpg',
         title: 'Compressor JPG',
-        desc: 'Ajuste iterativo com perdas ideal para fotos de câmera, retratos e portais oficiais.',
+        desc: 'Ajuste iterativo com perdas ideal para fotos de câmera, retratos, redes sociais e portais oficiais.',
       },
       {
         href: '/compress-jpeg',
         title: 'Compressor JPEG',
-        desc: 'Suporte completo ao padrão ISO JPEG para arquivos .jpeg com remoção de metadados EXIF.',
+        desc: 'Suporte completo ao padrão ISO JPEG para arquivos .jpeg com remoção automática de metadados EXIF.',
       },
       {
         href: '/compress-png',
         title: 'Compressor PNG',
-        desc: 'Preservação sem perdas com otimização opcional de paleta e canal alfa transparente.',
+        desc: 'Preservação da transparência alfa com otimização opcional de paleta de cores e escala inteligente.',
       },
       {
         href: '/compress-webp',
         title: 'Compressor WebP',
-        desc: 'Formato moderno de 25% a 35% menor que JPG mantendo transparência para sites rápidos.',
+        desc: 'Formato moderno 25% a 35% menor que JPG mantendo transparência para lojas, blogs e Core Web Vitals.',
       },
     ],
     formatsNote:
-      'Suporte adicional: otimização XML de SVG, codificação AVIF (com alternativa WebP), conversão de BMP e GIF estático de quadro único também funcionam localmente. GIFs animados, HEIC no desktop e TIFF exibem orientação honesta.',
+      'Suporte adicional: otimização XML de SVG, codificação AVIF (com alternativa WebP), conversão de BMP e GIF estático de quadro único funcionam localmente. GIFs animados, HEIC no desktop e TIFF exibem orientação honesta.',
     batchTitle: 'Compressão em Lote com Exportação ZIP',
     batchDesc:
       'Precisa otimizar 20 fotos de produtos ou documentos de uma só vez? Coloque todos na fila, defina alvos globais ou individuais e baixe um único arquivo ZIP local.',
     batchCta: 'Abrir compressor em lote',
     resizerTitle: 'Redimensionador Dedicado de Imagens',
     resizerDesc:
-      'Altere largura e altura em pixels, escale por porcentagem ou use presets de redes sociais mantendo a proporção e aplicando compressão.',
+      'Altere largura e altura em pixels, escale por porcentagem ou use presets sociais mantendo a proporção antes de comprimir.',
     resizerCta: 'Abrir redimensionador',
+    architectureHeading: 'Compressão Local no Navegador vs. Servidores Externos',
+    architectureParagraphs: [
+      'Quem busca um compressor de imagem online grátis costuma comparar ferramentas em nuvem com editores locais. Enquanto plataformas remotas exigem envio pela internet e guardam arquivos temporariamente em servidores terceiros, o processamento via Canvas e Web Workers mantém passaportes, assinaturas e contratos dentro do seu próprio aparelho.',
+      'Além disso, ao remover automaticamente tags EXIF ocultas (coordenadas GPS, modelo da câmera e data de captura) antes do download, você protege sua privacidade antes de publicar em blogs, redes ou portais.',
+    ],
     referenceHeading: 'Guia Técnico de Comparação de Formatos',
     referenceSubheading:
       'Resumo rápido para escolher entre JPG, PNG sem perdas e WebP moderno antes de comprimir.',
@@ -488,24 +559,32 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         a: 'É a técnica de reduzir o tamanho em bytes de uma imagem eliminando redundâncias (sem perdas) ou variações sutis invisíveis ao olho humano (com perdas), acelerando sites e envios.',
       },
       {
-        q: 'Como comprimir uma imagem para 50 KB ou 100 KB?',
+        q: 'Como comprimir imagem online para 50 KB ou 100 KB?',
         a: 'Solte a imagem na ferramenta acima, escolha 50 KB ou 100 KB (ou digite o valor desejado) e clique em Comprimir imagem.',
       },
       {
-        q: 'As imagens são enviadas para algum servidor?',
-        a: 'Não. Todo o processamento ocorre 100% dentro do seu navegador via HTML5 Canvas e Web Workers. Seus arquivos nunca deixam o dispositivo.',
+        q: 'Este compressor de imagem online grátis envia fotos para servidor?',
+        a: 'Não. Todo o processamento ocorre 100% dentro do seu navegador via HTML5 Canvas, OffscreenCanvas e Web Workers. Seus arquivos nunca deixam o dispositivo.',
       },
       {
-        q: 'Comprimir reduz a resolução da imagem?',
-        a: 'Somente quando necessário. Se ajustar a qualidade já atingir seu limite em KB, largura e altura permanecem intactas.',
+        q: 'Comprimir reduz sempre a resolução em pixels?',
+        a: 'Somente quando necessário. Se ajustar a qualidade já atingir seu limite em KB, largura e altura originais permanecem intactas.',
       },
       {
         q: 'Por que um PNG costuma ser maior que um JPG?',
-        a: 'O PNG preserva cada pixel exatamente sem perdas, enquanto o JPG otimiza gradientes fotográficos descartando microvariações imperceptíveis.',
+        a: 'O PNG preserva cada pixel exatamente sem perdas e o canal transparente, enquanto o JPG otimiza fotos de câmera com economia de 60%–85%.',
       },
       {
-        q: 'Posso comprimir várias fotos juntas?',
-        a: 'Sim. Use nosso Compressor em Lote ou arraste vários arquivos juntos e baixe tudo compactado em um único arquivo ZIP.',
+        q: 'Posso comprimir várias fotos juntas e baixar ZIP?',
+        a: 'Sim. Use nosso Compressor em Lote ou arraste vários arquivos juntos e baixe tudo compactado em um único arquivo ZIP local.',
+      },
+      {
+        q: 'Existe limite diário, cadastro obrigatório ou marca d’água?',
+        a: 'Nenhum. Todos os downloads saem limpos sem marca d’água, sem login e sem cota diária.',
+      },
+      {
+        q: 'Funciona em Windows, macOS, Android e iPhone?',
+        a: 'Sim. Basta abrir no Chrome, Safari, Edge ou Firefox atualizado para usar diretamente no computador ou celular.',
       },
     ],
     workflowsHeading: 'Fluxos Especializados de Otimização',
@@ -1088,36 +1167,55 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
   },
 
   hi: {
-    title: 'ImageCompressPlus – इमेज को सटीक KB या MB में ऑनलाइन कंप्रेस करें',
+    title: 'फ्री इमेज कंप्रेसर – फोटो KB में बदलें | ImageCompressPlus',
     description:
-      'मुफ़्त ब्राउज़र-आधारित इमेज कंप्रेसर। बिना सर्वर अपलोड किए JPG, JPEG, PNG और WebP इमेज को सटीक KB या MB साइज में बदलें और क्वालिटी प्रीव्यू देखें।',
-    softwareName: 'ImageCompressPlus ऑनलाइन इमेज कंप्रेसर',
-    eyebrow: '100% ब्राउज़र में प्रोसेसिंग · कोई सर्वर अपलोड नहीं · बिना वॉटरमार्क',
-    h1: 'बिना अपलोड किए इमेज को सटीक KB या MB में कंप्रेस करें',
+      'इस free image compressor से सीधे ब्राउज़र में ऑनलाइन इमेज कंप्रेस करें (image compress online)। बिना सर्वर अपलोड JPG, PNG और WebP को सही KB/MB में बदलें।',
+    softwareName: 'ImageCompressPlus फ्री इमेज कंप्रेसर',
+    eyebrow: 'फ्री इमेज कंप्रेसर · 100% ब्राउज़र प्रोसेसिंग · बिना वॉटरमार्क',
+    h1: 'फ्री इमेज कंप्रेसर – बिना अपलोड इमेज KB में कम करें',
     subtitle:
-      'सीधे अपने ब्राउज़र में JPG, JPEG, PNG और WebP फाइलों को मनचाहे टारगेट साइज तक कम करें। स्पष्ट क्वालिटी फीडबैक, बैच ZIP डाउनलोड और तुरंत पहले/बाद का प्रीव्यू।',
+      'इस free image compressor के ज़रिए सीधे अपने ब्राउज़र में JPG, JPEG, PNG और WebP को तय KB या MB लक्ष्य तक कंप्रेस करें। ऑनलाइन इमेज कंप्रेस करें और स्पष्ट Before/After प्रीव्यू, ईमानदार क्वालिटी स्टेटस तथा बैच ZIP डाउनलोड पाएं।',
     targetSizePagesLabel: 'टारगेट साइज पेज:',
     benefits: [
       {
         title: 'सटीक टारगेट साइज',
-        desc: '20KB, 50KB, 100KB, 1MB या कोई भी कस्टम मान चुनें। हमारा इंजन सीमित साइज में सबसे साफ क्वालिटी ढूंढता है।',
+        desc: '20KB, 50KB, 100KB, 1MB या कोई भी कस्टम मान चुनें। हमारा बाइनरी इंजन सीमित साइज में सबसे साफ क्वालिटी ढूंढता है।',
       },
       {
         title: '100% प्राइवेट और सुरक्षित',
-        desc: 'कोई बैकएंड अपलोड API नहीं। आपके दस्तावेज़, हस्ताक्षर, पासपोर्ट फोटो और फाइलें कभी आपके डिवाइस से बाहर नहीं जातीं।',
+        desc: 'कोई बैकएंड अपलोड API नहीं। आपके दस्तावेज़, हस्ताक्षर, पासपोर्ट फोटो और निजी फाइलें कभी आपके डिवाइस से बाहर नहीं जातीं।',
       },
       {
-        title: 'स्पष्ट क्वालिटी जानकारी',
-        desc: 'हम साफ बताते हैं कि टारगेट पूरा हुआ, करीब पहुंचा या डाइमेंशन स्केलिंग की जरूरत पड़ी—कोई झूठा डेटा नहीं।',
+        title: 'ईमानदार क्वालिटी फीडबैक',
+        desc: 'हम साफ बताते हैं कि टारगेट पूरा हुआ, करीब पहुंचा या डाइमेंशन स्केलिंग की जरूरत पड़ी—कोई झूठे दावे नहीं।',
       },
       {
         title: 'मुफ़्त और बिना रजिस्ट्रेशन',
-        desc: 'कोई अकाउंट नहीं, कोई दैनिक सीमा नहीं और कोई वॉटरमार्क नहीं। एक या अनेक फाइलें मुफ़्त में प्रोसेस करें।',
+        desc: 'कोई अकाउंट नहीं, कोई दैनिक अपलोड सीमा नहीं और कोई वॉटरमार्क नहीं। एक या अनेक फाइलें मुफ़्त में प्रोसेस करें।',
       },
     ],
-    howToHeading: 'इमेज को सटीक फाइल साइज में कैसे कंप्रेस करें',
+    targetGridHeading: 'अपना टारगेट साइज चुनें (KB या MB)',
+    targetGridSubtitle:
+      'सरकारी परीक्षा फॉर्म, वीज़ा अपलोड या तेज़ वेबसाइट पेजों के लिए सीधे प्री-सेट KB व MB टूल खोलें।',
+    targetGridCta: 'फोटो का साइज KB में कम करने वाला पेज खोलें',
+    targetSizeCards: [
+      { kb: 10, label: '10 KB', note: 'छोटे हस्ताक्षर, मुहर और प्रोफ़ाइल आइकन' },
+      { kb: 20, label: '20 KB', note: 'परीक्षा फॉर्म के पासपोर्ट फोटो व साइन' },
+      { kb: 25, label: '25 KB', note: 'सख्त भर्ती व सदस्यता आईडी कार्ड' },
+      { kb: 30, label: '30 KB', note: 'KYC सत्यापन और पोर्टल प्रोफ़ाइल फोटो' },
+      { kb: 40, label: '40 KB', note: 'जॉब पोर्टल और वेब थंबनेल कार्ड' },
+      { kb: 50, label: '50 KB', note: 'UPSC, SSC, वीज़ा, रिज्यूमे और पेन/आधार फोटो' },
+      { kb: 75, label: '75 KB', note: 'ईमेल बैनर और प्रोडक्ट लिस्टिंग स्वैच' },
+      { kb: 100, label: '100 KB', note: 'ब्लॉग हेडर, WordPress व 100 KB फॉर्म अपलोड' },
+      { kb: 150, label: '150 KB', note: 'Open Graph बैनर व कैटलॉग डिटेल फोटो' },
+      { kb: 200, label: '200 KB', note: 'ई-कॉमर्स ज़ूम फोटो व साफ A4 दस्तावेज़ स्कैन' },
+      { kb: 300, label: '300 KB', note: 'वाइडस्क्रीन डेस्कटॉप बैनर व प्रॉपर्टी स्कैन' },
+      { kb: 500, label: '500 KB', note: 'DSLR आर्काइव, पोर्टफोलियो और इंश्योरेंस प्रूफ' },
+      { kb: 1024, label: '1 MB', note: '10 MB+ कैमरा फाइलें हाई रिज़ॉल्यूशन में 1 MB तक' },
+    ],
+    howToHeading: 'ऑनलाइन इमेज कंप्रेस करें: सटीक KB आकार पाने की विधि',
     howToIntro:
-      'बार-बार क्वालिटी प्रतिशत का अंदाजा लगाने के बजाय, ब्राउज़र इंजन को अपने आप सही KB सीमा तक पहुंचने दें।',
+      'बार-बार क्वालिटी प्रतिशत का अंदाजा लगाने के बजाय, हमारे फ्री इमेज कंप्रेसर के ब्राउज़र इंजन को अपने आप सही KB सीमा तक पहुंचने दें।',
     howToCta: 'मैन्युअल क्वालिटी कंट्रोल देखें',
     steps: [
       {
@@ -1128,7 +1226,7 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
       {
         tag: '02. KB / MB तय करें',
         title: 'प्रीसेट या कस्टम साइज चुनें',
-        desc: 'सभी के लिए एक सीमा (जैसे 100 KB) रखें या कतार में हर फोटो के लिए अलग टारगेट सेट करें।',
+        desc: 'सभी के लिए एक सीमा (जैसे 50 KB या 100 KB) रखें या कतार में हर फोटो के लिए अलग टारगेट सेट करें।',
       },
       {
         tag: '03. स्मार्ट खोज',
@@ -1141,9 +1239,9 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         desc: 'Before/After स्लाइडर से शार्पनेस जांचें और अलग-अलग फाइल या लोकल ZIP डाउनलोड करें।',
       },
     ],
-    formatsHeading: 'समर्थित फॉर्मेट और फॉर्मेट-विशिष्ट कम्प्रेशन',
+    formatsHeading: 'समर्थित फॉर्मेट और ब्राउज़र-आधारित आर्किटेक्चर',
     formatsSubheading:
-      'हम आपकी जानकारी के बिना फॉर्मेट नहीं बदलते। हर फॉर्मेट ब्राउज़र में अपनी सही एन्कोडिंग विधि अपनाता है।',
+      'हम आपकी जानकारी के बिना फॉर्मेट नहीं बदलते। वेब स्पीड, ट्रांसपेरेंसी या फॉर्म अपलोड के लिए सही फॉर्मेट चुनें।',
     supportedBadge: 'समर्थित',
     formatCards: [
       {
@@ -1168,15 +1266,20 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
       },
     ],
     formatsNote:
-      'अतिरिक्त फॉर्मेट सपोर्ट: SVG XML ऑप्टिमाइज़ेशन, AVIF एन्कोडिंग (WebP फॉलबैक सहित), BMP कन्वर्ज़न और स्टैटिक सिंगल-फ्रेम GIF भी ब्राउज़र में लोकल चलते हैं। एनिमेटेड GIF, डेस्कटॉप HEIC और TIFF के लिए स्पष्ट गाइड दिखाया जाता है।',
+      'अतिरिक्त फॉर्मेट सपोर्ट: SVG XML ऑप्टिमाइज़ेशन, AVIF एन्कोडिंग (WebP फॉलबैक सहित), BMP कन्वर्ज़न और स्टैटिक सिंगल-फ्रेम GIF ब्राउज़र में लोकल चलते हैं। एनिमेटेड GIF, डेस्कटॉप HEIC और TIFF के लिए स्पष्ट गाइड दिखाया जाता है।',
     batchTitle: 'ZIP एक्सपोर्ट के साथ बल्क इमेज कम्प्रेशन',
     batchDesc:
       'एक साथ 20 प्रोडक्ट फोटो या परीक्षा फॉर्म दस्तावेज़ छोटे करने हैं? सभी को कतार में डालें, अलग-अलग KB लक्ष्य दें और एक ही ZIP फाइल डाउनलोड करें।',
     batchCta: 'बल्क कंप्रेसर खोलें',
     resizerTitle: 'समर्पित इमेज रीसाइज़र टूल',
     resizerDesc:
-      'आस्पेक्ट रेशियो लॉक रखते हुए पिक्सल चौड़ाई-ऊंचाई या प्रतिशत से JPG, PNG और WebP का आकार बदलें।',
+      'आस्पेक्ट रेशियो लॉक रखते हुए पिक्सल चौड़ाई-ऊंचाई या प्रतिशत से JPG, PNG और WebP का आकार बदलें और image compress online के साथ संयोजित करें।',
     resizerCta: 'इमेज रीसाइज़र खोलें',
+    architectureHeading: 'ब्राउज़र कम्प्रेशन बनाम सर्वर टूल्स और गोपनीयता',
+    architectureParagraphs: [
+      'इंटरनेट पर अधिकांश इमेज टूल्स पहले आपकी तस्वीर को किसी दूरस्थ क्लाउड सर्वर पर अपलोड करते हैं। आधार कार्ड, पैन कार्ड, पासपोर्ट फोटो या कंपनी के दस्तावेज़ बाहर भेजना जोखिम भरा हो सकता है और धीमे नेटवर्क में समय भी बर्बाद होता है।',
+      'ImageCompressPlus पूरी तरह आपके अपने ब्राउज़र की मेमोरी में HTML5 Canvas व Web Workers से काम करता है और आउटपुट से GPS लोकेशन व कैमरा EXIF मेटाडेटा भी अपने आप हटा देता है।',
+    ],
     referenceHeading: 'इमेज कम्प्रेशन संदर्भ गाइड',
     referenceSubheading:
       'कंप्रेस करने से पहले JPG, लॉसलेस PNG और आधुनिक WebP में अंतर समझने के लिए त्वरित तुलना।',
@@ -1193,11 +1296,11 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         a: 'इमेज कम्प्रेशन डिजिटल इमेज के अनावश्यक डेटा को हटाकर उसका फाइल साइज (KB/MB) कम करने की प्रक्रिया है, जिससे वेबसाइट तेज़ खुलती है और पोर्टल पर अपलोड आसान होता है।',
       },
       {
-        q: 'किसी इमेज को 50KB या 100KB में कैसे कंप्रेस करें?',
+        q: 'image compress online करके किसी इमेज को 50KB या 100KB कैसे करें?',
         a: 'ऊपर दिए गए टूल में इमेज ड्रॉप करें, 50 KB या 100 KB चुनें (या कस्टम नंबर डालें) और कंप्रेस बटन दबाएं। हमारा ब्राउज़र इंजन अपने आप सही क्वालिटी ढूंढ लेगा।',
       },
       {
-        q: 'क्या मेरी फोटो किसी सर्वर पर अपलोड होती है?',
+        q: 'क्या इस free image compressor में मेरी फोटो सर्वर पर अपलोड होती है?',
         a: 'नहीं। ImageCompressPlus आपके ब्राउज़र में HTML5 Canvas और Web Workers से 100% लोकल काम करता है। आपकी फोटो कभी डिवाइस से बाहर नहीं जाती।',
       },
       {
@@ -1209,8 +1312,16 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         a: 'PNG लॉसलेस फॉर्मेट है जो हर पिक्सल को हूबहू सहेजता है। फोटो जैसी PNG को WebP या JPG में बदलने से साइज 60%–85% तक घट सकता है।',
       },
       {
-        q: 'क्या मैं एक साथ कई फोटो कंप्रेस कर सकता हूँ?',
+        q: 'क्या मैं एक साथ कई फोटो कंप्रेस करके ZIP डाउनलोड कर सकता हूँ?',
         a: 'हाँ। बल्क इमेज कंप्रेसर में कई इमेज एक साथ डालें और परिणाम को एक ZIP फाइल में डाउनलोड करें।',
+      },
+      {
+        q: 'क्या इसमें कोई वॉटरमार्क, साइन-अप या दैनिक सीमा है?',
+        a: 'बिल्कुल नहीं। सभी डाउनलोड बिना वॉटरमार्क, बिना लॉगिन और बिना किसी दैनिक संख्या सीमा के बिल्कुल मुफ़्त हैं।',
+      },
+      {
+        q: 'क्या यह कंप्यूटर, लैपटॉप और मोबाइल फ़ोन पर चलता है?',
+        a: 'हाँ। यह Chrome, Safari, Edge और Firefox में बिना कोई ऐप इंस्टॉल किए आसानी से काम करता है।',
       },
     ],
     workflowsHeading: 'विशेष उपयोग वर्कफ़्लो',
@@ -1370,14 +1481,14 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
   },
 
   id: {
-    title: 'ImageCompressPlus – Kompres Gambar ke Ukuran KB atau MB Tepat Online',
+    title: 'Kompres Gambar Gratis ke Ukuran KB – ImageCompressPlus',
     description:
-      'Kompresor gambar gratis berbasis browser. Perkecil ukuran JPG, JPEG, PNG, dan WebP ke target KB atau MB secara tepat tanpa unggah ke server.',
-    softwareName: 'ImageCompressPlus Kompresor Gambar Online',
-    eyebrow: 'Kompresi Lokal di Browser · Tanpa Unggah Server · Tanpa Watermark',
-    h1: 'Kompres Gambar ke KB atau MB Tepat Tanpa Unggah ke Server',
+      'Gunakan aplikasi kompres foto online gratis untuk kompres gambar online dan kompres foto online (JPG, PNG, WebP) ke KB tepat tanpa unggah server.',
+    softwareName: 'ImageCompressPlus Kompres Gambar Gratis',
+    eyebrow: 'Kompres gambar gratis di browser · Tanpa unggah server · Tanpa watermark',
+    h1: 'Kompres Gambar Gratis Online – Perkecil ke Ukuran KB',
     subtitle:
-      'Perkecil ukuran file JPG, JPEG, PNG, dan WebP hingga batas ukuran tertentu langsung di browser Anda. Umpan balik kualitas jujur, ekspor ZIP massal, dan pratinjau Sebelum/Sesudah.',
+      'Butuh aplikasi kompres foto online gratis untuk kompres gambar online (JPG, JPEG, PNG, dan WebP) ke batas KB tertentu? Proses murni di memori browser dengan pratinjau Sebelum/Sesudah, umpan balik kualitas transparan, dan unduhan ZIP.',
     targetSizePagesLabel: 'Halaman Ukuran Target:',
     benefits: [
       {
@@ -1386,20 +1497,39 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
       },
       {
         title: '100% Privat di Perangkat',
-        desc: 'Tanpa API unggah ke server. KTP, tanda tangan, pasfoto, dan aset kerja tidak pernah meninggalkan memori browser.',
+        desc: 'Tanpa API unggah ke server. KTP, pasfoto CPNS, tanda tangan, dan aset kerja tidak pernah meninggalkan memori browser.',
       },
       {
         title: 'Informasi Kualitas Transparan',
-        desc: 'Kami menampilkan dengan jelas apakah target tercapai, mendekati, atau memerlukan penyesuaian dimensi.',
+        desc: 'Kami menampilkan dengan jelas apakah target tercapai, mendekati, atau memerlukan penyesuaian dimensi piksel.',
       },
       {
         title: 'Gratis & Tanpa Registrasi',
-        desc: 'Tanpa login, tanpa kuota harian, dan tanpa watermark. Proses satu foto atau banyak file dalam satu ZIP.',
+        desc: 'Tanpa login, tanpa kuota harian, dan tanpa watermark. Proses satu foto atau banyak file dalam satu arsip ZIP.',
       },
     ],
-    howToHeading: 'Cara Mengompres Gambar ke Ukuran File yang Tepat',
+    targetGridHeading: 'Pilih Target Ukuran KB atau MB Anda',
+    targetGridSubtitle:
+      'Langsung buka alat siap pakai sesuai batas unggahan portal CPNS, beasiswa, lamaran kerja, atau optimasi website cepat.',
+    targetGridCta: 'Buka pusat pengecilan ukuran KB',
+    targetSizeCards: [
+      { kb: 10, label: '10 KB', note: 'Tanda tangan kecil, stempel & avatar mikro' },
+      { kb: 20, label: '20 KB', note: 'Pasfoto 3x4, portal ujian & beasiswa' },
+      { kb: 25, label: '25 KB', note: 'Lencana anggota & kartu identitas ketat' },
+      { kb: 30, label: '30 KB', note: 'Foto verifikasi KYC & kartu profil UI' },
+      { kb: 40, label: '40 KB', note: 'Portal lowongan kerja & thumbnail bersih' },
+      { kb: 50, label: '50 KB', note: 'Pasfoto visa, CV & portal pendaftaran resmi' },
+      { kb: 75, label: '75 KB', note: 'Header buletin & foto varian produk' },
+      { kb: 100, label: '100 KB', note: 'Artikel WordPress & batas 100 KB portalkerja' },
+      { kb: 150, label: '150 KB', note: 'Gambar Open Graph & tampilan detail katalog' },
+      { kb: 200, label: '200 KB', note: 'Zoom produk toko online & scan A4 penuh' },
+      { kb: 300, label: '300 KB', note: 'Banner desktop layar lebar & berkas akta' },
+      { kb: 500, label: '500 KB', note: 'Arsip DSLR, portofolio & lampiran klaim' },
+      { kb: 1024, label: '1 MB', note: 'Foto kamera resolusi tinggi dipangkas dari 10 MB+' },
+    ],
+    howToHeading: 'Cara Kompres Foto Online ke Ukuran KB Tertentu',
     howToIntro:
-      'Daripada menebak persentase kualitas berulang kali, biarkan mesin browser menargetkan anggaran kilobyte Anda secara otomatis.',
+      'Daripada menebak persentase kualitas berulang kali saat ingin kompres foto online, biarkan mesin browser menargetkan anggaran kilobyte Anda secara otomatis.',
     howToCta: 'Buka kontrol kualitas manual',
     steps: [
       {
@@ -1410,7 +1540,7 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
       {
         tag: '02. Atur KB / MB',
         title: 'Pilih preset atau ukuran kustom',
-        desc: 'Gunakan satu batas bersama (mis. 100 KB) atau atur target berbeda untuk setiap gambar di antrean.',
+        desc: 'Gunakan satu batas bersama (mis. 50 KB atau 100 KB) atau atur target berbeda untuk setiap gambar di antrean.',
       },
       {
         tag: '03. Pencarian Iteratif',
@@ -1423,9 +1553,9 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         desc: 'Periksa slider Sebelum/Sesudah, lihat penghematan byte, lalu unduh satuan atau sebagai arsip ZIP.',
       },
     ],
-    formatsHeading: 'Format yang Didukung & Kompresi Khusus',
+    formatsHeading: 'Format yang Didukung & Arsitektur Lokal Browser',
     formatsSubheading:
-      'Kami tidak pernah mengubah format gambar secara diam-diam. Setiap format memakai aturan enkoding browser yang tepat.',
+      'Kami tidak pernah mengubah format gambar secara diam-diam. Setiap format memakai aturan enkoding browser yang paling efisien.',
     supportedBadge: 'Didukung',
     formatCards: [
       {
@@ -1436,7 +1566,7 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
       {
         href: '/compress-jpeg',
         title: 'Kompresor JPEG',
-        desc: 'Dukungan standar ISO JPEG identik untuk file .jpeg sekaligus menghapus metadata EXIF.',
+        desc: 'Dukungan standar ISO JPEG identik untuk file .jpeg sekaligus menghapus metadata EXIF tersembunyi.',
       },
       {
         href: '/compress-png',
@@ -1446,7 +1576,7 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
       {
         href: '/compress-webp',
         title: 'Kompresor WebP',
-        desc: 'Format web modern yang 25%–35% lebih ringan daripada JPG sekaligus mendukung transparansi.',
+        desc: 'Format web modern yang 25%–35% lebih ringan daripada JPG sekaligus mendukung transparansi untuk Core Web Vitals.',
       },
     ],
     formatsNote:
@@ -1459,6 +1589,11 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
     resizerDesc:
       'Ubah lebar dan tinggi piksel atau skala persentase untuk JPG, PNG, dan WebP dengan kunci rasio aspek serta opsi kompresi.',
     resizerCta: 'Buka Pengubah Ukuran',
+    architectureHeading: 'Kompresi Lokal di Browser vs. Layanan Unggah Cloud',
+    architectureParagraphs: [
+      'Saat mencari kompres gambar gratis yang cepat dan aman, banyak situs masih mewajibkan unggahan file ke server jarak jauh. Mengirimkan pindaian KTP, ijazah, atau tanda tangan digital ke server luar berisiko terhadap privasi dan melambat saat koneksi kurang stabil.',
+      'Dengan memproses gambar langsung di RAM browser memakai HTML5 Canvas dan Web Workers, tidak ada satu byte pun yang dikirim ke jaringan—dan tag EXIF seperti lokasi GPS kamera otomatis terhapus demi keamanan Anda.',
+    ],
     referenceHeading: 'Panduan Referensi Teknis Kompresi',
     referenceSubheading:
       'Perbandingan cepat untuk memilih antara JPG, PNG lossless, dan WebP modern sebelum mengompres.',
@@ -1475,11 +1610,11 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         a: 'Kompresi gambar adalah proses memperkecil ukuran byte file gambar dengan menghapus pola piksel berulang (lossless) atau detail warna halus yang tak tampak mata (lossy) agar lebih cepat diunggah dan dimuat di web.',
       },
       {
-        q: 'Bagaimana cara kompres gambar ke 50KB atau 100KB?',
+        q: 'Bagaimana cara kompres foto online ke 50KB atau 100KB?',
         a: 'Seret gambar Anda ke kotak di atas, pilih 50 KB atau 100 KB (atau isi angka sendiri), lalu klik Kompres Gambar.',
       },
       {
-        q: 'Apakah gambar saya diunggah ke server?',
+        q: 'Apakah aplikasi kompres foto online gratis ini mengunggah gambar ke server?',
         a: 'Tidak. ImageCompressPlus memproses 100% file secara lokal di browser Anda memakai HTML5 Canvas dan Web Workers. Tidak ada file yang keluar dari perangkat Anda.',
       },
       {
@@ -1491,8 +1626,16 @@ export const HOME_CONTENT: Record<LocaleCode, HomePageContent> = {
         a: 'PNG menggunakan kompresi lossless yang menyimpan setiap nilai piksel secara presisi, sedangkan JPG membuang variasi halus pada foto sehingga jauh lebih ringkas.',
       },
       {
-        q: 'Bisakah saya mengompres banyak gambar sekaligus?',
-        a: 'Ya. Buka halaman Kompresor Massal atau seret beberapa gambar sekaligus, lalu unduh semua hasilnya dalam satu file ZIP.',
+        q: 'Bisakah saya mengompres banyak gambar sekaligus ke ZIP?',
+        a: 'Ya. Buka halaman Kompresor Massal atau seret beberapa gambar sekaligus, lalu unduh semua hasilnya dalam satu file ZIP lokal.',
+      },
+      {
+        q: 'Apakah ada watermark, pendaftaran akun, atau batas harian?',
+        a: 'Tidak ada. Setiap hasil bebas watermark, tanpa perlu daftar akun, dan tanpa batasan jumlah penggunaan harian.',
+      },
+      {
+        q: 'Bisakah dijalankan di Windows, Mac, dan HP Android/iPhone?',
+        a: 'Bisa. Cukup buka lewat browser modern seperti Chrome, Safari, Edge, atau Firefox langsung tanpa instal aplikasi.',
       },
     ],
     workflowsHeading: 'Alur Kerja Optimasi Khusus',
@@ -1658,28 +1801,98 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
     },
     bulkCompressor: {
       breadcrumb: 'Compresor por Lotes',
-      title: 'Compresor de Imágenes por Lotes — Comprimir Varias y Descargar ZIP',
+      title: 'Compresor de Imágenes por Lotes ZIP – ImageCompressPlus',
       description:
-        'Comprime múltiples imágenes JPG, PNG y WebP localmente en tu navegador. Asigna objetivos globales o individuales en KB y descarga todo en ZIP.',
-      softwareName: 'ImageCompressPlus Compresor por Lotes',
-      h1: 'Compresor por Lotes con Exportación ZIP Local',
+        'Comprime varias imágenes JPG, PNG y WebP a la vez localmente para comprimir imágenes en masa, asignar límites en KB y descargar un ZIP privado.',
+      softwareName: 'ImageCompressPlus Compresor de Imágenes por Lotes',
+      h1: 'Compresor de Imágenes por Lotes con Exportación ZIP',
       intro:
-        'Suelta varias imágenes JPG, JPEG, PNG o WebP a la vez. Aplica un límite común o personaliza cada archivo en la cola y descarga un único ZIP generado en tu navegador.',
+        'Necesitas comprimir varias imágenes o comprimir imágenes en masa al instante sin depender de límites en la nube? Suelta carpetas completas o decenas de archivos JPG, PNG, WebP o SVG y exporta un único ZIP local.',
       headingHint: 'Cola multiarchivo en Web Workers',
-      sectionHeading: 'Por qué el procesamiento por lotes en el navegador es rápido',
+      sectionHeading: 'Cómo funciona para comprimir varias fotos a la vez en el navegador',
       sectionBody:
-        'Procesar decenas de fotos grandes en el hilo principal puede congelar la página. ImageCompressPlus ejecuta dos tareas en paralelo dentro de Web Workers en segundo plano y libera memoria temporal al terminar cada imagen.',
+        'Procesar decenas de fotos grandes en el hilo principal congela botones y desplazamientos. ImageCompressPlus actúa como un compresor de imágenes por lotes dedicado ejecutando dos trabajos simultáneos dentro de Web Workers en segundo plano y liberando mapas de bits temporales al concluir cada imagen.',
+      extraBody:
+        'Tanto si buscas comprimir varias imágenes para fichas de tienda online, entregas de clientes o copias ligeras por correo, obtienes seguimiento en vivo por archivo, comparador Antes/Después y un archivo ZIP que conserva la estructura original de subcarpetas.',
       bullets: [
         'Progreso individual por archivo y cancelación inmediata en cualquier momento.',
         'Objetivos en KB independientes al mezclar miniaturas, retratos y banners.',
         'Resumen en vivo del tamaño original, tamaño final y espacio ahorrado.',
         'Cero subidas a servidores: no dependes de la velocidad de subida de tu red.',
       ],
+      formatCards: [
+        {
+          title: 'Reducción JPG por Lotes',
+          desc: 'Comprime carpetas de cámara DSLR o móvil eliminando etiquetas EXIF pesadas para correo electrónico y portales.',
+        },
+        {
+          title: 'Optimización PNG en Masa',
+          desc: 'Reduce múltiples PNG conservando bordes nítidos UI y transparencias alfa con cuantización opcional de paleta.',
+        },
+        {
+          title: 'Conversión WebP Masiva',
+          desc: 'Transforma directorios enteros de productos en activos WebP ligeros (25%–35% menores) listos para WordPress y Shopify.',
+        },
+      ],
+      howToHeading: 'Cómo comprimir varias imágenes paso a paso',
+      howToIntro:
+        'Sigue estos cuatro pasos rápidos siempre que necesites comprimir varias fotos a la vez en una descarga limpia sin instalar aplicaciones de escritorio:',
+      steps: [
+        {
+          name: 'Suelta varias imágenes o selecciona una carpeta',
+          text: 'Arrastra un lote de archivos JPG, JPEG, PNG, WebP o SVG—o pulsa Seleccionar carpeta—dentro del compresor de imágenes por lotes.',
+        },
+        {
+          name: 'Elige un objetivo en KB común o nivel de calidad',
+          text: 'Aplica un límite global (por ejemplo 100 KB o 200 KB), fija un porcentaje visual o asigna metas por imagen en la cola.',
+        },
+        {
+          name: 'Ejecuta Web Workers en segundo plano',
+          text: 'Pulsa Comprimir todo para procesar dos imágenes a la vez localmente en tu navegador sin subir archivos a servidores.',
+        },
+        {
+          name: 'Revisa el ahorro y descarga un único ZIP',
+          text: 'Comprueba el total de kilobytes ahorrados, verifica muestras en Antes/Después y descarga todo en un archivo ZIP local.',
+        },
+      ],
+      tipText:
+        'Consejo: utiliza Control de Calidad (80%–84%) cuando necesites comprimir imágenes en masa con nitidez uniforme en catálogos, o Modo Tamaño Exacto para trámites con límite estricto en KB.',
+      faqHeading: 'Preguntas frecuentes sobre comprimir imágenes en masa',
       faqs: [
         {
-          q: '¿Puedo asignar diferentes KB a cada imagen del lote?',
-          a: 'Sí. Pulsa "Ajustar objetivo individual" en cualquier elemento de la cola antes de comprimir.',
+          q: '¿Cómo comprimir varias imágenes sin subirlas a internet?',
+          a: 'Suelta tus fotos o selecciona una carpeta en la zona superior. ImageCompressPlus procesa todo localmente con Web Workers y empaqueta un ZIP en tu navegador.',
         },
+        {
+          q: '¿Puedo asignar diferentes KB a cada imagen al comprimir varias fotos a la vez?',
+          a: 'Sí. Aunque un objetivo compartido agiliza galerías uniformes, puedes pulsar "Ajustar objetivo individual" en cualquier fila antes de iniciar.',
+        },
+        {
+          q: '¿Puedo mezclar archivos JPG, PNG y WebP en un mismo lote?',
+          a: 'Sí. Deja "Mantener formato original" para preservar transparencias PNG y fotos JPG, o elige salida WebP para homogeneizar un sitio web.',
+        },
+        {
+          q: '¿Existe algún límite diario de archivos o marcas de agua?',
+          a: 'No hay cuentas, cupos diarios ni marcas de agua. La concurrencia controlada permite procesar decenas de fotos de hasta 50 MB sin saturar la memoria.',
+        },
+        {
+          q: '¿El archivo ZIP conserva las subcarpetas originales?',
+          a: 'Sí. Cuando arrastras un directorio entero desde Windows o Mac, el generador ZIP local mantiene intactas las rutas relativas.',
+        },
+        {
+          q: '¿Cuándo conviene usar tamaño exacto frente a calidad manual por lotes?',
+          a: 'Usa tamaño exacto si cada archivo debe pasar un tope de portal (como 100 KB), y calidad manual (78%–85%) cuando priorices estética uniforme.',
+        },
+      ],
+      relatedHeading: 'Herramientas Relacionadas y Preajustes KB',
+      relatedLinks: [
+        { href: '/reduce-image-size-in-kb', label: 'Todos los Preajustes KB', highlight: true },
+        { href: '/compress-jpg', label: 'Compresor JPG' },
+        { href: '/compress-png', label: 'Compresor PNG' },
+        { href: '/compress-webp', label: 'Compresor WebP' },
+        { href: '/compress-image-to-50kb', label: 'Comprimir a 50 KB' },
+        { href: '/compress-image-to-100kb', label: 'Comprimir a 100 KB' },
+        { href: '/guides/how-to-compress-multiple-images-at-once', label: 'Guía de Flujo por Lotes' },
       ],
     },
     imageResizer: {
@@ -1778,28 +1991,98 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
     },
     bulkCompressor: {
       breadcrumb: 'Compressor em Lote',
-      title: 'Compressor de Imagens em Lote — Comprimir Várias e Baixar ZIP',
+      title: 'Compressor de Imagens em Lote ZIP – ImageCompressPlus',
       description:
-        'Comprima várias imagens JPG, PNG e WebP localmente no navegador. Defina metas compartilhadas ou individuais em KB e baixe um arquivo ZIP.',
-      softwareName: 'ImageCompressPlus Compressor em Lote',
-      h1: 'Compressor em Lote com Exportação ZIP Local',
+        'Use nosso compressor de imagens em lote para comprimir imagens em massa e comprimir várias fotos de uma vez no navegador com exportação ZIP local.',
+      softwareName: 'ImageCompressPlus Compressor de Imagens em Lote',
+      h1: 'Compressor de Imagens em Lote com Exportação ZIP',
       intro:
-        'Solte várias imagens JPG, JPEG, PNG ou WebP juntas. Defina um tamanho comum ou personalize cada arquivo na fila e baixe tudo em um único arquivo ZIP.',
+        'Precisa comprimir várias imagens ou comprimir imagens em massa sem limites de nuvem? Solte pastas inteiras ou dezenas de arquivos JPG, PNG, WebP e SVG e gere um único ZIP no próprio navegador.',
       headingHint: 'Fila multiarquivo em Web Workers',
-      sectionHeading: 'Como a compressão em lote no navegador continua rápida',
+      sectionHeading: 'Como comprimir várias fotos de uma vez sem travar o navegador',
       sectionBody:
-        'Processar dezenas de fotos grandes na thread principal pode travar a página. O ImageCompressPlus executa dois arquivos simultaneamente em Web Workers em segundo plano e libera a memória após cada conclusão.',
+        'Processar dezenas de fotos grandes na thread principal pode travar a página. Nosso compressor de imagens em lote executa dois arquivos simultaneamente dentro de Web Workers em segundo plano e libera a memória temporária assim que cada imagem termina.',
+      extraBody:
+        'Quer você precise comprimir várias imagens para catálogos virtuais, entregas para clientes ou envios por e-mail, o painel mostra progresso por item, comparação Antes/Depois, economia total em megabytes e pacote ZIP com preservação das subpastas.',
       bullets: [
         'Progresso individual e cancelamento com um clique no meio do lote.',
         'Meta personalizada por arquivo ao misturar miniaturas, retratos e banners.',
         'Resumo instantâneo do tamanho original, final e economia acumulada.',
         'Sem envio ao servidor: lotes grandes não dependem da velocidade de upload.',
       ],
+      formatCards: [
+        {
+          title: 'Redução JPG em Lote',
+          desc: 'Comprima lotes direto da câmera DSLR ou celular removendo EXIF oculto para e-mails e portais.',
+        },
+        {
+          title: 'Compressão PNG em Massa',
+          desc: 'Reduza vários PNG mantendo contornos nítidos de interface e fundo transparente com otimização de paleta.',
+        },
+        {
+          title: 'Otimização WebP em Lote',
+          desc: 'Converta pastas inteiras para WebP leve (25%–35% menor que JPG) pronto para WordPress, Shopify e Core Web Vitals.',
+        },
+      ],
+      howToHeading: 'Como comprimir várias imagens passo a passo',
+      howToIntro:
+        'Siga estas quatro etapas práticas para comprimir várias fotos de uma vez em um único download limpo sem instalar programas:',
+      steps: [
+        {
+          name: 'Solte várias imagens ou escolha uma pasta',
+          text: 'Arraste um lote de JPG, JPEG, PNG, WebP ou SVG—ou clique em Selecionar pasta—para dentro da área de upload local.',
+        },
+        {
+          name: 'Defina uma meta compartilhada em KB ou qualidade',
+          text: 'Escolha um teto único (como 100 KB ou 200 KB), uma porcentagem de qualidade ou metas individuais por item.',
+        },
+        {
+          name: 'Processe em paralelo nos Web Workers',
+          text: 'Clique em Comprimir tudo para processar duas fotos por vez em segundo plano sem enviar nada para fora do dispositivo.',
+        },
+        {
+          name: 'Confira a economia e baixe um arquivo ZIP',
+          text: 'Analise o total economizado em bytes, faça checagem visual Antes/Depois e baixe tudo em um único ZIP local.',
+        },
+      ],
+      tipText:
+        'Dica: escolha Controle de Qualidade (80%–84%) ao comprimir imagens em massa para vitrines visuais, ou Modo Tamanho Alvo para atender limites rígidos de portais em KB.',
+      faqHeading: 'Perguntas frequentes sobre comprimir várias fotos de uma vez',
       faqs: [
         {
-          q: 'Posso definir KB diferentes para cada imagem no lote?',
-          a: 'Sim. Clique em "Definir alvo individual" em qualquer item da fila antes de iniciar.',
+          q: 'Como comprimir várias imagens sem fazer upload para servidor?',
+          a: 'Solte suas fotos ou pasta acima. O ImageCompressPlus processa cada item dentro de Web Workers no navegador e gera o ZIP localmente.',
         },
+        {
+          q: 'Posso definir KB diferentes para cada foto ao comprimir várias imagens?',
+          a: 'Sim. Clique em "Definir alvo individual" em qualquer linha da fila antes de iniciar—por exemplo 20 KB na assinatura e 100 KB no documento.',
+        },
+        {
+          q: 'Funciona misturando JPG, PNG e WebP no mesmo lote?',
+          a: 'Sim. Deixe "Manter formato original" para preservar PNG transparente e fotos JPG, ou mude para WebP para otimizar todo o site.',
+        },
+        {
+          q: 'Existe cota diária, limite de quantidade ou marca d’água?',
+          a: 'Não. Sem login, sem limites diários e sem marcas d’água. A fila liberada por etapa processa dezenas de arquivos de até 50 MB com fluidez.',
+        },
+        {
+          q: 'O arquivo ZIP preserva as subpastas originais?',
+          a: 'Sim. Ao arrastar uma pasta do Windows ou macOS, nosso empacotador ZIP preserva os caminhos relativos das subpastas.',
+        },
+        {
+          q: 'Qual modo escolher para lotes: meta em KB ou porcentagem de qualidade?',
+          a: 'Use meta em KB se cada arquivo precisar respeitar um teto obrigatório (como 100 KB); use 78%–85% de qualidade para consistência visual em galerias.',
+        },
+      ],
+      relatedHeading: 'Ferramentas Relacionadas e Metas em KB',
+      relatedLinks: [
+        { href: '/reduce-image-size-in-kb', label: 'Todas as Metas KB', highlight: true },
+        { href: '/compress-jpg', label: 'Compressor JPG' },
+        { href: '/compress-png', label: 'Compressor PNG' },
+        { href: '/compress-webp', label: 'Compressor WebP' },
+        { href: '/compress-image-to-50kb', label: 'Comprimir para 50 KB' },
+        { href: '/compress-image-to-100kb', label: 'Comprimir para 100 KB' },
+        { href: '/guides/how-to-compress-multiple-images-at-once', label: 'Guia de Lote' },
       ],
     },
     imageResizer: {
@@ -2378,28 +2661,98 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
     },
     bulkCompressor: {
       breadcrumb: 'बल्क इमेज कंप्रेसर',
-      title: 'बल्क इमेज कंप्रेसर — एक साथ कई इमेज कंप्रेस करें व ZIP डाउनलोड करें',
+      title: 'एक साथ कई इमेज कंप्रेस करें (ZIP) – ImageCompressPlus',
       description:
-        'अपने ब्राउज़र में एक साथ कई JPG, PNG और WebP इमेज लोकल रूप से कंप्रेस करें। अलग-अलग KB लक्ष्य तय करें और ZIP के रूप में सेव करें।',
+        'इस bulk image compressor से सीधे ब्राउज़र में कई फोटो एक साथ कंप्रेस करें (multiple photos compress), बिना सर्वर अपलोड तुरंत लोकल ZIP डाउनलोड पाएं।',
       softwareName: 'ImageCompressPlus बल्क इमेज कंप्रेसर',
-      h1: 'लोकल ZIP एक्सपोर्ट के साथ बल्क इमेज कंप्रेसर',
+      h1: 'एक साथ कई इमेज कंप्रेस करें व लोकल ZIP डाउनलोड पाएं',
       intro:
-        'एक साथ कई JPG, JPEG, PNG या WebP इमेज डालें। सभी के लिए एक या हर इमेज के लिए अलग KB टारगेट सेट करें और ब्राउज़र में बनी एक ZIP फाइल डाउनलोड करें।',
+        'क्या आपको एक साथ कई फोटो या पूरा फोल्डर हल्का करना है? यह bulk image compressor सीधे ब्राउज़र में multiple photos compress करता है—बिना सर्वर अपलोड JPG, PNG, WebP या SVG डालें और एक क्लिक में ZIP सेव करें।',
       headingHint: 'मल्टी-फाइल Web Worker कतार',
-      sectionHeading: 'ब्राउज़र में बैच कम्प्रेशन तेज़ कैसे रहता है',
+      sectionHeading: 'ब्राउज़र में कई फोटो एक साथ कंप्रेस करें तेज़ी से (बिना सर्वर अपलोड)',
       sectionBody:
-        'मुख्य थ्रेड पर दर्जनों बड़े फोटो प्रोसेस करने से पेज हैंग हो सकता है। ImageCompressPlus बैकग्राउंड Web Workers में एक साथ दो फाइलें प्रोसेस करता है और मेमोरी तुरंत मुक्त कर देता है।',
+        'मुख्य ब्राउज़र थ्रेड पर दर्जनों बड़े फोटो एक साथ चलाने से स्क्रीन अटक सकती है। ImageCompressPlus बैकग्राउंड Web Workers में एक बार में दो फाइलें प्रोसेस करता है और प्रत्येक चरण के बाद अस्थायी मेमोरी तुरंत मुक्त कर देता है ताकि एक साथ कई इमेज कंप्रेस करें बिल्कुल स्मूद रहे।',
+      extraBody:
+        'ई-कॉमर्स कैटलॉग, क्लाइंट दस्तावेज़, या परीक्षा पोर्टल के लिए अलग-अलग साइज तैयार करते समय आपको हर फाइल का लाइव स्टेटस, Before/After तुलना, कुल KB बचत और मूल सब-फ़ोल्डर संरचना वाली ZIP फाइल मिलती है।',
       bullets: [
         'हर फाइल की लाइव प्रगति और बीच में एक-क्लिक से रद्द करने की सुविधा।',
         'थंबनेल, पासपोर्ट फोटो और बैनर मिलाते समय प्रति-फाइल अलग KB लक्ष्य।',
         'कुल मूल साइज, नया साइज और कुल बचत का तुरंत हिसाब।',
         'कोई सर्वर अपलोड नहीं—धीमे इंटरनेट अपलोड स्पीड का इंतज़ार नहीं।',
       ],
+      formatCards: [
+        {
+          title: 'बल्क JPG साइज कम्प्रेशन',
+          desc: 'कैमरा या मोबाइल फोटो से भारी EXIF डेटा हटाकर ईमेल व सरकारी पोर्टल के लिए कई JPG एक साथ कम करें।',
+        },
+        {
+          title: 'बैच PNG ऑप्टिमाइज़ेशन',
+          desc: 'लोगो, स्क्रीनशॉट और पारदर्शी बैकग्राउंड को सुरक्षित रखते हुए एक साथ कई PNG फाइलें हल्की करें।',
+        },
+        {
+          title: 'थोक WebP रूपांतरण',
+          desc: 'WordPress और Shopify वेबसाइट्स की गति बढ़ाने के लिए भारी JPG/PNG फोल्डरों को तुरंत हल्के WebP में बदलें।',
+        },
+      ],
+      howToHeading: 'स्टेप-बाय-स्टेप: कई फोटो एक साथ कैसे कंप्रेस करें',
+      howToIntro:
+        'कोई सॉफ्टवेयर इंस्टॉल किए बिना कई फोटो एक साथ कंप्रेस करें और एक साफ ZIP में सेव करने के लिए ये चार आसान कदम अपनाएं:',
+      steps: [
+        {
+          name: 'कई इमेज ड्रॉप करें या फ़ोल्डर चुनें',
+          text: 'JPG, JPEG, PNG, WebP या SVG फाइलों का बैच खींचकर डालें—या "फ़ोल्डर चुनें" पर क्लिक करें।',
+        },
+        {
+          name: 'समान टारगेट KB या क्वालिटी स्तर चुनें',
+          text: 'सबके लिए एक KB सीमा (जैसे 100 KB या 200 KB) चुनें या कतार में हर फाइल के लिए अलग लक्ष्य तय करें।',
+        },
+        {
+          name: 'बैकग्राउंड Web Workers में कम्प्रेशन चलाएं',
+          text: '"सभी कंप्रेस करें" दबाएं ताकि आपका ब्राउज़र बिना सर्वर भेजे दो-दो फाइलें स्थानीय मेमोरी में प्रोसेस करे।',
+        },
+        {
+          name: 'बचत जांचें और एक ZIP फाइल डाउनलोड करें',
+          text: 'Before/After प्रीव्यू में शार्पनेस देखें और सभी तैयार तस्वीरों को एक ही ZIP फाइल में सेव करें।',
+        },
+      ],
+      tipText:
+        'सुझाव: जब फोटो गैलरी के लिए समान स्पष्टता चाहिए तब क्वालिटी कंट्रोल (80%–84%) चुनें, और सख्त KB पोर्टल सीमा के लिए Target Size मोड अपनाएं।',
+      faqHeading: 'बल्क इमेज कम्प्रेशन से जुड़े अक्सर पूछे जाने वाले प्रश्न',
       faqs: [
         {
-          q: 'क्या मैं एक बैच में हर इमेज का अलग KB टारगेट सेट कर सकता हूँ?',
-          a: 'हाँ। कम्प्रेशन शुरू करने से पहले किसी भी कतार आइटम पर "अलग टारगेट सेट करें" पर क्लिक करें।',
+          q: 'बिना सर्वर अपलोड किए multiple photos compress कैसे करें?',
+          a: 'ऊपर दिए गए bulk image compressor में अपनी तस्वीरें या पूरा फ़ोल्डर डालें। सारा काम ब्राउज़र में Web Workers से होता है और परिणाम लोकल ZIP में मिलते हैं।',
         },
+        {
+          q: 'क्या एक बैच में हर इमेज का अलग KB टारगेट सेट कर सकता हूँ?',
+          a: 'हाँ। किसी भी कतार आइटम पर "अलग टारगेट सेट करें" क्लिक करें—जैसे साइन के लिए 20 KB और फोटो के लिए 100 KB।',
+        },
+        {
+          q: 'क्या JPG, PNG और WebP फाइलों को एक साथ एक बैच में कंप्रेस कर सकते हैं?',
+          a: 'जी हाँ। पारदर्शिता बचाने हेतु "मूल फ़ॉर्मेट रखें" चुनें या पूरी वेबसाइट के लिए WebP आउटपुट चुनें।',
+        },
+        {
+          q: 'क्या इस बल्क कंप्रेसर में कोई दैनिक सीमा या वॉटरमार्क है?',
+          a: 'नहीं। न कोई अकाउंट ज़रूरी है, न कोई अपलोड सीमा और न कोई वॉटरमार्क। आप आसानी से दर्जनों इमेज प्रोसेस कर सकते हैं।',
+        },
+        {
+          q: 'क्या ZIP डाउनलोड करने पर असली सब-फ़ोल्डर संरचना बनी रहती है?',
+          a: 'हाँ। जब आप कंप्यूटर से पूरा फ़ोल्डर जोड़ते हैं, तो ZIP आर्काइव अंदर के सब-फ़ोल्डर क्रम को सुरक्षित रखता है।',
+        },
+        {
+          q: 'बैच के लिए टारगेट KB और क्वालिटी % में से क्या चुनना बेहतर है?',
+          a: 'जब पोर्टल पर तय KB सीमा (जैसे 100 KB) पार करनी हो तो टारगेट KB चुनें, और फोटो एल्बम में एक जैसी क्वालिटी के लिए 78%–85% क्वालिटी कंट्रोल चुनें।',
+        },
+      ],
+      relatedHeading: 'संबंधित टूल्स और KB प्रीसेट',
+      relatedLinks: [
+        { href: '/reduce-image-size-in-kb', label: 'सभी KB टारगेट पेज', highlight: true },
+        { href: '/compress-jpg', label: 'JPG कंप्रेसर' },
+        { href: '/compress-png', label: 'PNG कंप्रेसर' },
+        { href: '/compress-webp', label: 'WebP कंप्रेसर' },
+        { href: '/compress-image-to-50kb', label: '50 KB में कंप्रेस करें' },
+        { href: '/compress-image-to-100kb', label: '100 KB में कंप्रेस करें' },
+        { href: '/guides/how-to-compress-multiple-images-at-once', label: 'बल्क वर्कफ़्लो गाइड' },
       ],
     },
     imageResizer: {
@@ -2618,28 +2971,98 @@ export const TOOL_PAGES_CONTENT: Record<LocaleCode, ToolPagesContent> = {
     },
     bulkCompressor: {
       breadcrumb: 'Kompresor Massal',
-      title: 'Kompresor Gambar Massal — Kompres Banyak Gambar & Unduh ZIP',
+      title: 'Kompres Banyak Gambar Sekaligus ZIP – ImageCompressPlus',
       description:
-        'Kompres banyak gambar JPG, PNG, dan WebP secara lokal di browser. Tetapkan target bersama atau per gambar lalu unduh satu arsip ZIP.',
-      softwareName: 'ImageCompressPlus Kompresor Massal',
-      h1: 'Kompresor Gambar Massal dengan Ekspor ZIP Lokal',
+        'Gunakan alat kompres gambar massal untuk kompres banyak gambar sekaligus atau kompres beberapa foto sekaligus langsung di browser dan unduh arsip ZIP.',
+      softwareName: 'ImageCompressPlus Kompres Banyak Gambar Sekaligus',
+      h1: 'Kompres Banyak Gambar Sekaligus & Unduh Arsip ZIP',
       intro:
-        'Seret banyak gambar JPG, JPEG, PNG, atau WebP sekaligus. Atur satu target ukuran bersama atau atur per gambar, lalu unduh semuanya dalam satu file ZIP lokal.',
+        'Perlu kompres gambar massal atau kompres beberapa foto sekaligus tanpa batas unggah cloud? Seret satu folder foto atau puluhan file JPG, PNG, WebP, dan SVG untuk diproses lokal menjadi satu file ZIP.',
       headingHint: 'Antrean Web Worker multi-file',
-      sectionHeading: 'Mengapa Kompresi Massal di Browser Tetap Cepat',
+      sectionHeading: 'Cara Kompres Foto Banyak di Browser Tanpa Mengunggah ke Server',
       sectionBody:
-        'Memproses puluhan foto beresolusi tinggi di thread utama dapat membekukan halaman. ImageCompressPlus menjalankan tugas di latar belakang lewat Web Workers dua gambar sekaligus dan segera melepas memori bitmap.',
+        'Memproses puluhan foto resolusi tinggi sekaligus di thread utama dapat membekukan halaman web. ImageCompressPlus menjalankan tugas di latar belakang lewat Web Workers dua gambar bersamaan dan langsung melepas memori sementara agar proses kompres banyak gambar sekaligus tetap mulus.',
+      extraBody:
+        'Baik Anda perlu kompres foto banyak untuk katalog toko online, lampiran berkas, atau cadangan ringan, tersedia pemantauan status per item, pratinjau Sebelum/Sesudah, ringkasan penghematan megabyte, serta ZIP yang mempertahankan struktur subfolder.',
       bullets: [
         'Progres per file dan pembatalan satu klik di tengah proses.',
         'Target KB individual per file saat mencampur thumbnail, pasfoto, dan banner.',
         'Ringkasan ukuran asli, hasil kompresi, dan total ruang yang dihemat.',
         'Tanpa unggah server—tidak menunggu kecepatan upload internet.',
       ],
+      formatCards: [
+        {
+          title: 'Kompresi Massal JPG',
+          desc: 'Perkecil folder foto kamera DSLR atau ponsel sambil menghapus metadata EXIF demi email dan portal cepat.',
+        },
+        {
+          title: 'Pengecilan Batch PNG',
+          desc: 'Kompres banyak screenshot dan logo PNG tanpa merusak ketajaman tepi maupun latar belakang transparan.',
+        },
+        {
+          title: 'Optimasi WebP Massal',
+          desc: 'Ubah folder produk JPG/PNG menjadi aset WebP ringan (25%–35% lebih kecil) untuk WordPress, Shopify, dan SEO.',
+        },
+      ],
+      howToHeading: 'Langkah Kompres Beberapa Foto Sekaligus Secara Batch',
+      howToIntro:
+        'Ikuti empat langkah cepat berikut setiap kali ingin kompres foto banyak menjadi satu unduhan ZIP rapi tanpa memasang aplikasi tambahan:',
+      steps: [
+        {
+          name: 'Seret banyak gambar atau pilih satu folder',
+          text: 'Masukkan kumpulan file JPG, JPEG, PNG, WebP, atau SVG—atau klik Pilih Folder—ke area kompresor massal di atas.',
+        },
+        {
+          name: 'Pilih target ukuran bersama atau persentase kualitas',
+          text: 'Terapkan batas umum (mis. 100 KB atau 200 KB), pilih level kualitas, atau atur batas masing-masing file.',
+        },
+        {
+          name: 'Jalankan antrean Web Worker di latar belakang',
+          text: 'Klik Kompres Semua agar browser memproses dua foto sekaligus secara lokal di RAM perangkat tanpa keluar jaringan.',
+        },
+        {
+          name: 'Tinjau hasil penghematan dan unduh satu file ZIP',
+          text: 'Cek perbandingan Sebelum/Sesudah pada beberapa sampel lalu simpan seluruh aset dalam satu arsip ZIP lokal.',
+        },
+      ],
+      tipText:
+        'Tips: gunakan Kontrol Kualitas (80%–84%) jika mengutamakan kejernihan seragam pada galeri produk, atau Mode Ukuran Target bila setiap file harus patuh batas portal KB.',
+      faqHeading: 'Pertanyaan Seputar Kompres Banyak Gambar Sekaligus',
       faqs: [
         {
-          q: 'Bisakah saya mengatur target KB berbeda untuk tiap gambar?',
-          a: 'Ya. Klik "Atur target per gambar" pada baris file di antrean sebelum memulai kompresi.',
+          q: 'Bagaimana cara kompres beberapa foto sekaligus tanpa diunggah ke server?',
+          a: 'Masukkan foto atau folder ke kotak kompresor massal di atas. Seluruh proses berlangsung lokal di browser via Web Workers lalu dikemas ke satu ZIP.',
         },
+        {
+          q: 'Bisakah saya mengatur target KB berbeda untuk tiap gambar dalam satu batch?',
+          a: 'Ya. Klik "Atur target per gambar" pada baris file di antrean sebelum memulai kompresi—misal 20 KB untuk tanda tangan dan 100 KB untuk KTP.',
+        },
+        {
+          q: 'Apakah bisa mencampur JPG, PNG, dan WebP dalam antrean yang sama?',
+          a: 'Bisa. Biarkan Format Output pada "Pertahankan format asli" untuk menjaga PNG transparan dan JPG, atau pilih WebP untuk satu website.',
+        },
+        {
+          q: 'Apakah ada batas kuota harian atau watermark pada kompres gambar massal?',
+          a: 'Tidak ada akun, batas harian, maupun watermark. Pemrosesan berurutan dua-demi-dua menjaga memori tetap aman untuk puluhan foto hingga 50 MB.',
+        },
+        {
+          q: 'Apakah unduhan ZIP mempertahankan urutan subfolder?',
+          a: 'Ya. Saat Anda menjatuhkan folder dari Windows Explorer atau macOS Finder, pembuat ZIP menjaga jalur relatif subfoldernya.',
+        },
+        {
+          q: 'Kapan memakai mode Target KB vs Kualitas % untuk kompres foto banyak?',
+          a: 'Gunakan Target KB bila situs mengharuskan batas ketat (mis. 100 KB); pilih Kualitas (78%–85%) untuk tampilan fotografi yang konsisten.',
+        },
+      ],
+      relatedHeading: 'Alat Terkait & Preset Ukuran KB',
+      relatedLinks: [
+        { href: '/reduce-image-size-in-kb', label: 'Semua Preset Ukuran KB', highlight: true },
+        { href: '/compress-jpg', label: 'Kompresor JPG' },
+        { href: '/compress-png', label: 'Kompresor PNG' },
+        { href: '/compress-webp', label: 'Kompresor WebP' },
+        { href: '/compress-image-to-50kb', label: 'Kompres ke 50 KB' },
+        { href: '/compress-image-to-100kb', label: 'Kompres ke 100 KB' },
+        { href: '/guides/how-to-compress-multiple-images-at-once', label: 'Panduan Alur Massal' },
       ],
     },
     imageResizer: {

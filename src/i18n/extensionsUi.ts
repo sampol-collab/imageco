@@ -114,9 +114,9 @@ export const EXTENSIONS_UI: Record<LocaleCode, ExtensionsUiDictionary> = {
     },
     calculatorPage: {
       breadcrumb: 'Compression Ratio Calculator',
-      title: 'Image Compression Ratio & File Size Calculator | ImageCompressPlus',
+      title: 'Image Compression Ratio & File Size Calculator',
       description:
-        'Calculate exact image compression ratio (X:1), percentage reduction, space saved, and estimate compressed file size from pixel resolution and format.',
+        'Calculate exact image compression ratio (X:1), percentage reduction, bandwidth savings, and estimate target KB file sizes from pixel resolution.',
       softwareName: 'ImageCompressPlus Compression Ratio & File Size Calculator',
       h1: 'Image Compression Ratio & Quality Calculator',
       intro:
